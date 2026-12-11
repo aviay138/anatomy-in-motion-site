@@ -224,3 +224,26 @@ th{color:var(--ink)}
 .banner img,img.pose,.band img{background:#fff}
 .stepping .banner img{display:none}
 .stepping .banner h1{margin-bottom:4px;font-size:52px}
+
+/* colour */
+.top{border-bottom:0}
+.top::after{content:"";position:absolute;inset-inline:0;bottom:-6px;height:6px;background:linear-gradient(90deg,#06736d 0 17%,#2b45e8 0 34%,#7a2fd0 0 51%,#c4164d 0 68%,#ffc62b 0 84%,#03b2a8 0)}
+.ana-outline{color:var(--sun);-webkit-text-stroke:2px #171613}
+.ana-stamp{background:#ff6f9f}
+.search{border-color:var(--line);box-shadow:-4px 4px 0 var(--teal)}
+.ana-unit{background:var(--t);border-color:var(--c);box-shadow:-6px 6px 0 var(--c)}
+.ana-unit>img{display:block;width:calc(100% + 28px);max-width:none;height:170px;object-fit:contain;margin:-12px -14px 12px;padding:8px;background:#fff;border-radius:0;border-bottom:6px solid var(--c)}
+.ana-unit ol,.lessonlink{border-color:color-mix(in srgb,var(--c) 40%,transparent)}
+.lessonlink span{background:var(--card)}
+.ana-unit .ana-button{background:var(--c);border-color:var(--c);color:#fff}
+.lessoncard{background:var(--t);border-color:var(--c);box-shadow:-5px 5px 0 var(--c)}
+.lessoncard span{background:var(--c);border-color:var(--c);color:#fff}
+.lessoncard.done span{background:var(--sun);color:#171613}
+.band.quizband{background:#2b45e8;color:#fff}
+.bybody{background:color-mix(in srgb,var(--sun) 28%,var(--card))}
+.resume{background:var(--sun)}
+.quiz details:nth-of-type(3n+1){border-inline-start:8px solid #2b45e8}
+.quiz details:nth-of-type(3n+2){border-inline-start:8px solid #c4164d}
+.quiz details:nth-of-type(3n){border-inline-start:8px solid #03b2a8}
+.tabs a:nth-child(1) svg{color:#03a39a}.tabs a:nth-child(2) svg{color:#4d66ff}.tabs a:nth-child(3) svg{color:#9b55ee}.tabs a:nth-child(4) svg{color:#e0336a}
+.tabs a[aria-current] svg{color:#171613}

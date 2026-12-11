@@ -47,9 +47,7 @@ def quiz(number):
                     for n, q, a in QUESTIONS if n == str(number))
     return f'<section class="quiz"><h2>בדקו את עצמכם</h2>{items}</section>'
 
-BONES, MUSCLES, MOVE = ("#2b45e8",), ("#c4164d",), ("#06736d",)
-YOGA_COLOR = ("#6a22d6",)
-COLORS = [MOVE, BONES, BONES, BONES, BONES, MUSCLES, MUSCLES, MUSCLES, MUSCLES, MOVE, YOGA_COLOR]
+COLORS = [(c,) for c in ("#06736d", "#2b45e8", "#7a2fd0", "#b0189a", "#c4164d", "#0b6fa4", "#1f7a2e", "#a3206a", "#4a3fb5", "#00707f", "#6a22d6")]
 MEDIA = json.loads((ROOT / "content" / "media.json").read_text(encoding="utf-8"))
 PRACTICE = json.loads((ROOT / "content" / "practice.json").read_text(encoding="utf-8"))
 
@@ -307,6 +305,7 @@ def card(i, t, body):
     lessons = "".join(
         f'<li><a class="lessonlink" data-lesson="{i}-{n}" href="units/lesson-{i:02}-{n}.html"><span>{n}</span>{LESSONS[i, n]["title"]}</a></li>' for n in (1, 2, 3))
     return (f'<article class="ana-unit" style="{paint(i)}" data-unit="{i}" data-search="{html.escape(search)}">'
+            f'<img src="assets/art/unit-{i:02}.svg" alt="" width="360" height="280" loading="lazy">'
             f'<p class="meta"><span class="num">יחידה {i}</span><span class="best"></span></p>'
             f'<h3><a href="units/unit-{i:02}.html">{t}</a></h3><ol>{lessons}</ol>'
             f'<a class="ana-button" href="units/lesson-{i:02}-1.html#steps">צעד אחר צעד</a></article>')
