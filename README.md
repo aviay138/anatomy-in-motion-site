@@ -11,6 +11,8 @@
 - `assets/` – העיצוב (`skeleton.css` מהשלד, `style.css` לדפי התוכן) ורישיונות הגופנים
 - `content/` – הטקסטים. **כאן עורכים.**
 - `build.py` – בונה את דפי ה-HTML מתוך `content/`
+- `practice.html` – תרגול ממאגר של 500 שאלות (`content/practice.json` ו-`content/facts.txt`)
+- `content/media.json` – הסרטונים והמודלים של כל יחידה; `art.py` – הציורים
 
 ## עריכה
 

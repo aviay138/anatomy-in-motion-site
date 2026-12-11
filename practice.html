@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תרגול | אנטומיה בתנועה</title>
+<link rel="stylesheet" href="assets/skeleton.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="ana-room">
+<nav class="ana-nav" aria-label="ניווט בחדר הלימוד"><a class="ana-home" href="index.html">חדר הלימוד</a><div class="ana-navlinks"><a class="ana-button" href="index.html#units">יחידות</a><a class="ana-button" href="start.html">מתחילים כאן</a><a class="ana-button" href="practice.html" aria-current="page">תרגול</a><a class="ana-button" href="questions.html">שאלות</a><a class="ana-button" href="explorations.html">תנועה</a><a class="ana-button" href="about.html">אודות</a></div></nav>
+<main>
+<article class="ana-page"><h1>תרגול</h1><p>בוחרים נושא ומספר שאלות. השאלות נשלפות באקראי ממאגר של 500.</p>
+<div class="picker"><label>נושא <select id="topic"><option value="all">כל היחידות</option><option value="1">יחידה 1: יסודות האנטומיה והתנועה</option><option value="2">יחידה 2: כף הרגל, השוק והקרסול</option><option value="3">יחידה 3: ירך, אגן וברך</option><option value="4">יחידה 4: עמוד השדרה והצלעות</option><option value="5">יחידה 5: שכמות, זרועות ומפרקים</option><option value="6">יחידה 6: מבוא לשרירים</option><option value="7">יחידה 7: שרירי הרגליים</option><option value="8">יחידה 8: שרירי מרכז הגוף</option><option value="9">יחידה 9: שרירי הכתפיים והזרועות</option><option value="10">יחידה 10: מחברים מבנה ותנועה</option></select></label>
+<label>שאלות <select id="size"><option>10</option><option selected>20</option><option>50</option></select></label></div>
+<div class="game" id="exam" data-quiz="all" data-size="20"><h3>מבחן</h3></div></article>
+</main>
+<footer class="ana-footer">אתר לימוד עצמאי. <a href="about.html">על האתר והמקורות</a></footer>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

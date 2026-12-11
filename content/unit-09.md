@@ -1,0 +1,56 @@
+# שרירי הכתף והזרוע
+
+### שרירים שמזיזים את השכמה
+
+[מודל תלת מימד: השרירים שמחברים את היד לגו](https://caskanatomy.info/open3dviewer/?model=upper-limb-axio-appendicular-muscles)
+
+- **טרפז:** יריעה גדולה מבסיס הגולגולת עד אמצע הגב. החלק העליון מרים את השכמה, האמצעי מקרב והתחתון מוריד. [איור](https://rad.uw.edu/muscle-atlas/trapezius)
+- **מעוינים:** בין השדרה לשכמה, מקרבים אותה. [איור](https://rad.uw.edu/muscle-atlas/rhomboid-major-and-minor)
+- **מרים השכמה:** מהצוואר לפינה העליונה של השכמה. [איור](https://rad.uw.edu/muscle-atlas/levator-scapulae)
+- **המשור הקדמי:** "אצבעות" על צד הצלעות. מצמיד את השכמה לבית החזה ושולח אותה קדימה. [איור](https://rad.uw.edu/muscle-atlas/serratus-anterior)
+- **חזה קטן:** מתחת לחזה הגדול, מטה את השכמה קדימה ולמטה. [איור](https://rad.uw.edu/muscle-atlas/pectoralis-minor)
+
+### שרירים שמזיזים את הזרוע
+
+- **חזה גדול:** מביא את הזרוע לפנים ואל מרכז הגוף, כמו בחיבוק. [איור](https://rad.uw.edu/muscle-atlas/pectoralis-major)
+- **רחב גבי:** מהגב התחתון לזרוע. מושך את היד למטה ואחורה, כמו בעליית מתח. [איור](https://rad.uw.edu/muscle-atlas/latissimus-dorsi)
+- **דלתא:** "הכיפה" של הכתף. מרימה את היד קדימה, לצד ואחורה. [איור](https://rad.uw.edu/muscle-atlas/deltoid)
+- **עגול גדול:** עוזר לרחב הגבי. [איור](https://rad.uw.edu/muscle-atlas/teres-major)
+- **קורקו-ברכיאליס:** קטן, בפנים הזרוע, עוזר להרים ולקרב. [איור](https://rad.uw.edu/muscle-atlas/coracobrachialis)
+
+### השרוול המסובב
+
+ארבעה שרירים שעוטפים את ראש ההומרוס ומחזיקים אותו במרכז השקע הרדוד. [מודל תלת מימד](https://caskanatomy.info/open3dviewer/?model=rotator-cuff)
+
+- **סופרה-ספינטוס:** מעל רכס השכמה, מתחיל את ההרחקה. [איור](https://rad.uw.edu/muscle-atlas/supraspinatus)
+- **אינפרה-ספינטוס:** מתחת לרכס, מסובב החוצה. [איור](https://rad.uw.edu/muscle-atlas/infraspinatus)
+- **עגול קטן:** מסובב החוצה. [איור](https://rad.uw.edu/muscle-atlas/teres-minor)
+- **תת-שכמתי:** בצד הקדמי של השכמה, מסובב פנימה. [איור](https://rad.uw.edu/muscle-atlas/subscapularis)
+
+### המרפק
+
+[מודל תלת מימד: שרירי הזרוע](https://caskanatomy.info/open3dviewer/?model=upper-limb-arm-muscles)
+
+- **דו-ראשי:** מכופף את המרפק ומסובב את כף היד כלפי מעלה. [איור](https://rad.uw.edu/muscle-atlas/biceps-brachii)
+- **ברכיאליס:** מתחת לדו-ראשי, המכופף העיקרי. [איור](https://rad.uw.edu/muscle-atlas/brachialis)
+- **ברכיורדיאליס:** בצד האגודל של האמה, מכופף. [איור](https://rad.uw.edu/muscle-atlas/brachioradialis)
+- **תלת-ראשי:** בגב הזרוע, מיישר. [איור](https://rad.uw.edu/muscle-atlas/triceps-brachii)
+- **אנקונאוס:** קטן, עוזר ליישר. [איור](https://rad.uw.edu/muscle-atlas/anconeus)
+
+### האמה
+
+**מסובבים:** [פרונטור עגול](https://rad.uw.edu/muscle-atlas/pronator-teres) ו[פרונטור מרובע](https://rad.uw.edu/muscle-atlas/pronator-quadratus) מפנים את כף היד למטה. [סופינטור](https://rad.uw.edu/muscle-atlas/supinator) מפנה אותה למעלה.
+
+**מכופפים**, בצד כף היד ([מודל](https://caskanatomy.info/open3dviewer/?model=upper-limb-forearm-anterior-compartment-muscles)): של שורש היד [בצד האגודל](https://rad.uw.edu/muscle-atlas/flexor-carpi-radialis) ו[בצד הזרת](https://rad.uw.edu/muscle-atlas/flexor-carpi-ulnaris), [המתוח הארוך של כף היד](https://rad.uw.edu/muscle-atlas/palmaris-longus), ושל האצבעות [השטחי](https://rad.uw.edu/muscle-atlas/flexor-digitorum-superficialis), [העמוק](https://rad.uw.edu/muscle-atlas/flexor-digitorum-profundus) ו[של האגודל](https://rad.uw.edu/muscle-atlas/flexor-pollicis-longus).
+
+**פושטים**, בצד גב היד: של שורש היד [ארוך](https://rad.uw.edu/muscle-atlas/extensor-carpi-radialis-longus), [קצר](https://rad.uw.edu/muscle-atlas/extensor-carpi-radialis-brevis) ו[בצד הזרת](https://rad.uw.edu/muscle-atlas/extensor-carpi-ulnaris). של האצבעות [המשותף](https://rad.uw.edu/muscle-atlas/extensor-digitorum), [של האצבע המורה](https://rad.uw.edu/muscle-atlas/extensor-indicis) ו[של הזרת](https://rad.uw.edu/muscle-atlas/extensor-digiti-minimi). של האגודל [ארוך](https://rad.uw.edu/muscle-atlas/extensor-pollicis-longus), [קצר](https://rad.uw.edu/muscle-atlas/extensor-pollicis-brevis) ו[המרחיק הארוך](https://rad.uw.edu/muscle-atlas/abductor-pollicis-longus).
+
+### כף היד
+
+שרירים קטנים לתנועות עדינות. [מודל תלת מימד](https://caskanatomy.info/open3dviewer/?model=hand)
+
+- **כרית האגודל:** [מרחיק קצר](https://rad.uw.edu/muscle-atlas/abductor-pollicis-brevis), [מכופף קצר](https://rad.uw.edu/muscle-atlas/flexor-pollicis-brevis), [מנגיד](https://rad.uw.edu/muscle-atlas/opponens-pollicis), [מקרב](https://rad.uw.edu/muscle-atlas/adductor-pollicis)
+- **כרית הזרת:** [מרחיק](https://rad.uw.edu/muscle-atlas/abductor-digiti-minimi), [מכופף](https://rad.uw.edu/muscle-atlas/flexor-digiti-minimi-brevis), [מנגיד](https://rad.uw.edu/muscle-atlas/opponens-digiti-minimi)
+- **בין עצמות המסרק:** [בגב היד](https://rad.uw.edu/muscle-atlas/interosseous-muscles-dorsal), [בכף](https://rad.uw.edu/muscle-atlas/interosseous-muscles-palmar)
+
+**נסו בעצמכם:** בעמידת שש, דחפו את הרצפה והרחיקו את השכמות, ואז תנו להן להתקרב. המרפקים נשארים ישרים.

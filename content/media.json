@@ -1,0 +1,210 @@
+[
+ {
+  "videos": [
+   {
+    "id": "3KpQHae6LGI",
+    "title": "מונחים וכיוונים באנטומיה",
+    "credit": "AnatomyZone"
+   }
+  ],
+  "models": [
+   {
+    "model": "overview-skeleton",
+    "title": "השלד השלם"
+   }
+  ]
+ },
+ {
+  "videos": [
+   {
+    "id": "FP9NTjYDQNA",
+    "title": "מבנה כף הרגל",
+    "credit": "3D Anatomy Lyon"
+   },
+   {
+    "id": "RuaUj8I6boo",
+    "title": "מפרק הקרסול",
+    "credit": "3D Anatomy Lyon"
+   }
+  ],
+  "models": [
+   {
+    "model": "zone-ankle",
+    "title": "קרסול וכף רגל"
+   }
+  ]
+ },
+ {
+  "videos": [
+   {
+    "id": "4AAFV86wwGg",
+    "title": "האגן",
+    "credit": "3D Anatomy Lyon"
+   },
+   {
+    "id": "ZWcdMj8wRos",
+    "title": "מפרק הירך",
+    "credit": "AnatomyZone"
+   },
+   {
+    "id": "ve448qTT_-4",
+    "title": "הברך, חלק 1",
+    "credit": "AnatomyZone"
+   },
+   {
+    "id": "58g4nWqbHAc",
+    "title": "הברך, חלק 2",
+    "credit": "AnatomyZone"
+   }
+  ],
+  "models": [
+   {
+    "model": "zone-hip",
+    "title": "ירך"
+   },
+   {
+    "model": "zone-knee",
+    "title": "ברך"
+   }
+  ]
+ },
+ {
+  "videos": [
+   {
+    "id": "QbP3zzX0znI",
+    "title": "בית החזה והצלעות בנשימה",
+    "credit": "3D Anatomy Lyon"
+   }
+  ],
+  "models": [
+   {
+    "model": "vertebrae",
+    "title": "חוליות"
+   }
+  ]
+ },
+ {
+  "videos": [
+   {
+    "id": "UKT7wb903v8",
+    "title": "חגורת הכתפיים",
+    "credit": "3D Anatomy Lyon"
+   },
+   {
+    "id": "KVeuebT0PZs",
+    "title": "השכמה",
+    "credit": "3D Anatomy Lyon"
+   },
+   {
+    "id": "SNZApu_-2es",
+    "title": "תנועות הכתף",
+    "credit": "3D Anatomy Lyon"
+   }
+  ],
+  "models": [
+   {
+    "model": "shoulder-and-pectoral-girdle-joints",
+    "title": "מפרקי הכתף"
+   },
+   {
+    "model": "zone-elbow",
+    "title": "מרפק"
+   },
+   {
+    "model": "hand-and-wrist-bones-and-cartilages",
+    "title": "עצמות כף היד"
+   }
+  ]
+ },
+ {
+  "videos": [],
+  "models": [
+   {
+    "model": "insertions-and-origins",
+    "title": "איפה שרירים נאחזים בעצמות"
+   }
+  ]
+ },
+ {
+  "videos": [
+   {
+    "id": "yEWzJsoYf2c",
+    "title": "העכוז הגדול והרצועה הצדדית",
+    "credit": "3D Anatomy Lyon"
+   },
+   {
+    "id": "Bh1Cbsy__4o",
+    "title": "שלושת המדורים של הירך",
+    "credit": "3D Anatomy Lyon"
+   }
+  ],
+  "models": [
+   {
+    "model": "lower-limb",
+    "title": "הרגל כולה"
+   }
+  ]
+ },
+ {
+  "videos": [
+   {
+    "id": "SsadLmGyNEk",
+    "title": "דופן הבטן",
+    "credit": "Leiden University"
+   },
+   {
+    "id": "VsgT38tRG_U",
+    "title": "שרירי דפנות האגן",
+    "credit": "3D Anatomy Lyon"
+   }
+  ],
+  "models": [
+   {
+    "model": "pelvicfloor",
+    "title": "רצפת האגן"
+   }
+  ]
+ },
+ {
+  "videos": [
+   {
+    "id": "SNZApu_-2es",
+    "title": "תנועות הכתף",
+    "credit": "3D Anatomy Lyon"
+   }
+  ],
+  "models": [
+   {
+    "model": "upper-limb-axio-appendicular-muscles",
+    "title": "שרירים מהגו ליד"
+   },
+   {
+    "model": "rotator-cuff",
+    "title": "השרוול המסובב"
+   },
+   {
+    "model": "upper-limb-arm-muscles",
+    "title": "שרירי הזרוע"
+   },
+   {
+    "model": "hand",
+    "title": "כף היד"
+   }
+  ]
+ },
+ {
+  "videos": [
+   {
+    "id": "DP5-um6SvQI",
+    "title": "מחזור ההליכה",
+    "credit": "Nicole Comninellis"
+   }
+  ],
+  "models": [
+   {
+    "model": "lower-limb",
+    "title": "הרגל בהליכה"
+   }
+  ]
+ }
+]
