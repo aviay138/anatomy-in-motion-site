@@ -1,0 +1,17 @@
+{
+  "name": "אנטומיה בתנועה",
+  "short_name": "אנטומיה",
+  "description": "לומדים אנטומיה מאפס, מתרגלים ומחברים לתנועה",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf2",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "assets/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -94,3 +94,16 @@ iframe.viewer{aspect-ratio:3/4;background:#fff}
 .more{margin-top:36px;border-top:4px solid var(--c);padding-top:4px}
 .more h3{color:var(--c);font-size:19px;margin:24px 0 8px}
 .more table{font-size:14px}
+.lessons{display:grid;gap:12px}
+.lessoncard{display:block;background:var(--t);border:2px solid var(--ana-ink);border-radius:18px;box-shadow:-5px 5px 0 var(--c);padding:14px;font-weight:700;font-size:20px;color:var(--ana-ink)!important;text-decoration:none!important}
+.lessoncard span{display:block;font-size:13px;color:var(--c)}
+details.more{border:2px solid var(--ana-ink);border-radius:18px;padding:12px;margin-top:28px;background:#fff}
+details.more>summary{cursor:pointer;font-weight:700;color:var(--c)}
+.banner .kicker a{color:var(--c)}
+#read ul,#read ol{padding-inline-start:22px}
+.bigpractice.yoga{background:#0a7d8c;margin-top:-10px}
+.install{display:block;width:100%;font:inherit;font-weight:700;padding:12px;border-radius:16px;border:3px dashed #7c3aed;background:#eee5ff;color:#4c1d95;cursor:pointer;margin-bottom:22px}
+.install[hidden]{display:none}
+.installhelp{background:#fff4c7;border-radius:14px;padding:12px;margin-top:-12px}
+img.pose{display:block;width:100%;max-width:420px;height:auto;margin:10px auto;border-radius:18px;background:#fff}
+#read>h2{margin-top:36px}

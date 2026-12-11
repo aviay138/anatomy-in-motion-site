@@ -6,7 +6,7 @@
 ## מבנה
 
 - `index.html` – דף הבית עם חיפוש
-- `units/` – עשר היחידות
+- `units/` – עשר היחידות ו-30 השיעורים (`content/lessons/`)
 - `start.html`, `questions.html`, `explorations.html`, `about.html` – דפים נוספים
 - `assets/` – העיצוב (`skeleton.css` מהשלד, `style.css` לדפי התוכן) ורישיונות הגופנים
 - `content/` – הטקסטים. **כאן עורכים.**

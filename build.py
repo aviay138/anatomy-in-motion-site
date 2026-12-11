@@ -1,5 +1,5 @@
 """Builds the site from content/*.md.  Run:  pip install markdown && python build.py"""
-import html, json, random, re
+import hashlib, html, json, random, re
 from pathlib import Path
 import markdown
 import art
@@ -97,11 +97,40 @@ def practice(i):
             f'<div class="game" data-match="{i}"><h3>משחק התאמה</h3></div>'
             f'<div class="game" data-cards="{i}"><h3>כרטיסיות</h3></div></section>')
 
-def page(path, title, main, home=False, color=None, scripts=False):
+URL = "https://aviay138.github.io/anatomy-in-motion-site/"
+ABOUT = "לומדים אנטומיה מאפס: 30 שיעורים, אנטומיה ביוגה, סרטונים, מודלים בתלת מימד ו-500 שאלות."
+
+def head(path, title, description):
+    up = "../" if "/" in path else ""
+    full = html.escape(f"{title} | {SITE}")
+    description = html.escape(description)
+    address = URL + ("" if path == "index.html" else path)
+    return f"""<meta name="description" content="{description}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="{SITE}">
+<meta property="og:title" content="{full}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{address}">
+<meta property="og:image" content="{URL}assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="{up}manifest.webmanifest">
+<meta name="theme-color" content="#7c3aed">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="אנטומיה">
+<link rel="icon" href="{up}assets/icon-192.png">
+<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("{up}sw.js").catch(() => {{}});</script>"""
+
+def page(path, title, main, home=False, color=None, scripts=False, description=ABOUT):
     up = "../" if "/" in path else ""
     links = [("index.html#units", "יחידות"), ("start.html", "מתחילים כאן"),
              ("questions.html", "שאלות"), ("explorations.html", "תנועה"), ("about.html", "אודות")]
     links.insert(2, ("practice.html", "תרגול"))
+    links.insert(2, ("yoga.html", "יוגה"))
     nav = "".join(f'<a class="ana-button" href="{up}{h}"' + (' aria-current="page"' if h == path else "") + f'>{l}</a>'
                   for h, l in links)
     body = main if home else f'<article class="ana-page">{main}</article>'
@@ -113,6 +142,7 @@ def page(path, title, main, home=False, color=None, scripts=False):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | {SITE}</title>
+{head(path, title, description)}
 <link rel="stylesheet" href="{up}assets/skeleton.css">
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
@@ -146,19 +176,81 @@ buttons.forEach(b => b.addEventListener("click", () => {
 </script>"""
 
 (ROOT / "units").mkdir(exist_ok=True)
+
+VIDEOS = {v["id"]: v for m in MEDIA for v in m["videos"]}
+MODELS = {d["model"]: d["title"] for m in MEDIA for d in m["models"]}
+MODELS.setdefault("zone-hip", "ירך")
+
+def sections(i):
+    """The unit's flowing summary, split by its ### headings."""
+    parts = re.split(r"^### ", read(f"unit-{i:02}")[1], flags=re.M)
+    out = {"_intro": parts[0].strip()} if parts[0].strip() else {}
+    for part in parts[1:]:
+        heading, text = part.split("\n", 1)
+        out[heading.strip()] = f"### {heading.strip()}\n{text}"
+    return out
+
+def lesson(i, n):
+    text = (ROOT / "content" / "lessons" / f"{i:02}-{n}.md").read_text(encoding="utf-8")
+    head, body = text.split("\n---\n", 1)
+    title, *fields = head.splitlines()
+    meta = dict(f.split(": ", 1) for f in fields)
+    questions = re.findall(r"^\?\?\? (.+?) \| (.+)$", body, flags=re.M)
+    body = re.sub(r"^\?\?\? .*$", "", body, flags=re.M)
+    split = lambda key, sep: [x.strip() for x in meta.get(key, "").split(sep) if x.strip()]
+    return {"title": title.lstrip("# "), "body": body, "questions": questions, "sections": split("sections", ";"),
+            "videos": split("videos", ","), "models": split("models", ",")}
+
+LESSONS = {(i, n): lesson(i, n) for i in range(1, 11) for n in (1, 2, 3)}
+for i in range(1, 11):  # every section of the summary must land in exactly one lesson
+    used = [h for n in (1, 2, 3) for h in LESSONS[i, n]["sections"] if h != "_intro" or "_intro" in sections(i)]
+    assert sorted(used) == sorted(sections(i)), (i, used, list(sections(i)))
+
+def lesson_media(data, text):
+    players = "".join(
+        f'<figure><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="{html.escape(VIDEOS[v]["title"])}" loading="lazy" '
+        f'allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption><strong>{VIDEOS[v]["title"]}</strong> · {VIDEOS[v]["credit"]} · '
+        f'<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v={v}">לצפייה ביוטיוב</a></figcaption></figure>'
+        for v in data["videos"] if v not in text)
+    models = "".join(
+        f'<div class="model"><button type="button" class="load3d" data-model="{m}">{MODELS[m]}<small>להצגת המודל בתלת מימד</small></button>'
+        f'<a target="_blank" rel="noopener" href="https://caskanatomy.info/open3dviewer/?model={m}">לפתיחה בחלון מלא</a></div>'
+        for m in data["models"])
+    out = f'<h2>צופים</h2><div class="videos">{players}</div>' if players else ""
+    if models:
+        out += f'<h2>מסובבים בתלת מימד</h2><div class="models">{models}</div><p class="note">המודלים: Open 3D Model, ברישיון CC BY-SA.</p>'
+    return f'<section class="media" id="media">{out}</section>' if out else ""
+
+for (i, n), data in LESSONS.items():
+    parts = sections(i)
+    text = "\n\n".join(parts[h] for h in data["sections"] if h in parts) + "\n\n" + data["body"]
+    checks = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in data["questions"])
+    prev = (f'<a href="lesson-{i:02}-{n-1}.html">→ השיעור הקודם</a>' if n > 1 else
+            f'<a href="lesson-{i-1:02}-3.html">→ השיעור הקודם</a>' if i > 1 else "<span></span>")
+    nxt = (f'<a href="lesson-{i:02}-{n+1}.html">השיעור הבא ←</a>' if n < 3 else
+           f'<a href="lesson-{i+1:02}-1.html">השיעור הבא ←</a>' if i < 10 else '<a href="../practice.html">לתרגול ←</a>')
+    page(f"units/lesson-{i:02}-{n}.html", data["title"],
+         f'<header class="banner"><p class="kicker"><a href="unit-{i:02}.html">יחידה {i}: {META[i-1]["title"]}</a> · שיעור {n} מתוך 3</p>'
+         f'<h1>{data["title"]}</h1><img src="../assets/art/unit-{i:02}.svg" alt="" width="360" height="280"></header>'
+         f'<div id="read">{videos(md(text))}</div>{lesson_media(data, text)}{KNEE_CHECK if (i, n) == (3, 3) else ""}'
+         f'<section class="quiz"><h2>בדקו את עצמכם</h2>{checks}</section>'
+         f'<p><a href="unit-{i:02}.html#practice">חידון, התאמה וכרטיסיות של היחידה ←</a></p><nav class="pager">{prev}{nxt}</nav>',
+         color=i, scripts=True, description=f"שיעור {n} ביחידה {i}: {META[i-1]['title']}")
 for i, title, body in UNITS:
     _, idea, move = EXPLORE[str(i)]
     prev = f'<a href="unit-{i-1:02}.html">→ יחידה {i-1}</a>' if i > 1 else "<span></span>"
     nxt = f'<a href="unit-{i+1:02}.html">יחידה {i+1} ←</a>' if i < 10 else '<a href="../questions.html">לבנק השאלות ←</a>'
+    cards_ = "".join(
+        f'<a class="lessoncard" href="lesson-{i:02}-{n}.html"><span>שיעור {n}</span>{LESSONS[i, n]["title"]}</a>' for n in (1, 2, 3))
+    more = md((ROOT / "content" / f"more-{i:02}.md").read_text(encoding="utf-8"))
     page(f"units/unit-{i:02}.html", title,
          f'<header class="banner"><p class="kicker">יחידה {i} מתוך 10</p><h1>{title}</h1>'
          f'<img src="../assets/art/unit-{i:02}.svg" alt="ציור סכמטי: {title}" width="360" height="280"></header>'
-         f'<nav class="jump"><a href="#read">קוראים</a><a href="#more">הרחבה</a><a href="#media">צופים ותלת מימד</a><a href="#practice">מתרגלים</a></nav>'
-         f'<div id="read">{videos(md(body))}</div>'
-         f'<section class="more" id="more"><h2>הרחבה: טבלאות וסיכום</h2>{md((ROOT / "content" / f"more-{i:02}.md").read_text(encoding="utf-8"))}</section>'
+         f'<h2>שלושה שיעורים</h2><div class="lessons">{cards_}</div>'
+         f'<details class="more" id="more"><summary>דף סיכום וטבלאות של היחידה</summary>{more}</details>'
          f'<section class="explore"><h2>חקירה בתנועה</h2><p><strong>{idea}.</strong> {move}.</p>'
          f'<p class="note">לאט, בטווח קטן ובלי כאב.</p></section>'
-         f'{media(i, body)}{KNEE_CHECK if i == 3 else ""}{practice(i)}{quiz(i)}<nav class="pager">{prev}{nxt}</nav>',
+         f'{practice(i)}{quiz(i)}<nav class="pager">{prev}{nxt}</nav>',
          color=i, scripts=True)
 
 for name in ["start", "about", "explorations"]:
@@ -179,22 +271,32 @@ page("practice.html", "תרגול", f"""<h1>תרגול</h1><p>בוחרים נו�
 <div class="game" id="exam" data-quiz="all" data-size="20"><h3>מבחן</h3></div>""", scripts=True)
 
 (ROOT / "assets" / "data.js").write_text("window.BANK=" + json.dumps(BANK, ensure_ascii=False) + ";\nwindow.CARDS="
-    + json.dumps(PRACTICE["cards"], ensure_ascii=False) + ";\n", encoding="utf-8")
+    + json.dumps(PRACTICE["cards"], ensure_ascii=False) + ";\nwindow.YOGA="
+    + json.dumps(json.loads((ROOT / "content" / "yoga-quiz.json").read_text(encoding="utf-8")), ensure_ascii=False) + ";\n", encoding="utf-8")
 art.write(ROOT / "assets" / "art")
+
+yoga_title, yoga_body = read("yoga")
+yoga_html = md(yoga_body).replace('<img alt=', '<img class="pose" width="360" height="280" loading="lazy" alt=')
+page("yoga.html", yoga_title,
+     f'<header class="banner"><p class="kicker">שיעור נוסף</p><h1>{yoga_title}</h1><img src="assets/art/yoga-tree.svg" alt="" width="360" height="280"></header>'
+     f'<div id="read">{yoga_html}</div><section class="practice" id="practice"><h2>מתרגלים</h2>'
+     f'<div class="game" data-quiz="yoga" data-size="10"><h3>חידון יוגה: 10 שאלות מתוך 20</h3></div></section>',
+     color=4, scripts=True, description="מה קורה בגוף בתנוחות יוגה: נשימה, עקרונות, שרירים, מפרקים, התאמות ורצף לתרגול.")
 
 def plain(text):
     text = re.sub(r"\]\([^)]*\)", "]", text)
     return " ".join(re.sub(r"[#*|\[\]]", " ", text).split())
 
 cards = "".join(
-    f'<article class="ana-unit" style="{paint(i)}" data-unit="{i}" data-search="{html.escape(" ".join([t, META[i-1]["summary"], META[i-1]["keywords"], plain(body), plain((ROOT / "content" / f"more-{i:02}.md").read_text(encoding="utf-8"))]))}">'
-    f'<img src="assets/art/unit-{i:02}.svg" alt="" width="360" height="280" loading="lazy"><div class="ana-unit-meta"><span dir="ltr">{i:02}</span><span class="best"></span></div>'
+    f'<article class="ana-unit" style="{paint(i)}" data-unit="{i}" data-search="{html.escape(" ".join([t, META[i-1]["summary"], META[i-1]["keywords"], plain(body), plain((ROOT / "content" / f"more-{i:02}.md").read_text(encoding="utf-8")),
+                                          *[LESSONS[i, n]["title"] + " " + plain(LESSONS[i, n]["body"]) for n in (1, 2, 3)]]))}">'
+    f'<img src="assets/art/unit-{i:02}.svg" alt="" width="360" height="280" loading="lazy"><div class="ana-unit-meta"><span dir="ltr">{i:02}</span><span>3 שיעורים</span><span class="best"></span></div>'
     f'<h3><a href="units/unit-{i:02}.html">{t}</a></h3><p>{META[i-1]["summary"]}</p></article>'
     for i, t, body in UNITS)
 
 page("index.html", "חדר הלימוד", f"""<header class="ana-hero">
 <p class="ana-kicker">חדר לימוד עצמאי</p>
-<div class="ana-stamp">10<br>יחידות</div>
+<div class="ana-stamp">30<br>שיעורים</div>
 <h1><span>אנטומיה</span><span class="ana-outline">בתנועה</span></h1>
 <img class="heroart" src="assets/art/hero.svg" alt="" width="360" height="280">
 <p class="ana-intro">להבין איך הגוף בנוי, ואז לראות את זה בתנועה. בוחרים נושא, לומדים מאפס ומתרגלים.</p>
@@ -202,6 +304,9 @@ page("index.html", "חדר הלימוד", f"""<header class="ana-hero">
 <button type="button" class="ana-button ana-search-button" id="go">חיפוש</button></div>
 </header>
 <a class="bigpractice" href="practice.html">500 שאלות לתרגול ←</a>
+<a class="bigpractice yoga" href="yoga.html">שיעור נוסף: אנטומיה ביוגה ←</a>
+<button type="button" class="install" id="install">להתקנה כאפליקציה בטלפון</button>
+<p class="installhelp" id="installhelp" hidden><strong>אייפון (Safari):</strong> כפתור השיתוף, ואז "הוספה למסך הבית".<br><strong>אנדרואיד (Chrome):</strong> תפריט שלוש הנקודות, ואז "התקנת האפליקציה" או "הוספה למסך הבית".</p>
 <section class="ana-section" id="units">
 <div class="ana-section-head"><h2>יחידות הלימוד</h2><span role="status" id="count">10 נושאים</span></div>
 <div class="ana-grid">{cards}</div>
@@ -220,3 +325,23 @@ function search() {{
 q.addEventListener("input", search);
 document.getElementById("go").addEventListener("click", () => {{ search(); document.getElementById("units").scrollIntoView(); }});
 </script>""", home=True, scripts=True)
+
+
+files = sorted(str(f.relative_to(ROOT)).replace("\\", "/") for pattern in ("*.html", "units/*.html", "assets/*.css", "assets/*.js",
+               "assets/art/*.svg", "assets/*.png", "manifest.webmanifest") for f in ROOT.glob(pattern))
+version = hashlib.sha1(b"".join((ROOT / f).read_bytes() for f in files)).hexdigest()[:10]
+(ROOT / "sw.js").write_text(f"""// Written by build.py. Network first, cached copy when offline.
+const CACHE = "anatomy-{version}";
+const FILES = {json.dumps(["./"] + files)};
+self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
+self.addEventListener("activate", e => e.waitUntil(caches.keys()
+  .then(keys => Promise.all(keys.filter(k => k.startsWith("anatomy-") && k !== CACHE).map(k => caches.delete(k))))
+  .then(() => self.clients.claim())));
+self.addEventListener("fetch", e => {{
+  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith(fetch(e.request, {{ cache: "no-cache" }}).then(response => {{
+    if (response.ok) {{ const copy = response.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }}
+    return response;
+  }}).catch(() => caches.match(e.request, {{ ignoreSearch: true }})));
+}});
+""", encoding="utf-8")

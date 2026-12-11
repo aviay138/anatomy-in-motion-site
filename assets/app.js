@@ -29,7 +29,7 @@
 
   function quiz(box) {
     const unit = box.dataset.quiz;
-    const pool = unit === "all" ? Object.values(BANK).flat() : BANK[unit];
+    const pool = unit === "all" ? Object.values(BANK).flat() : unit === "yoga" ? YOGA : BANK[unit];
     const questions = shuffle(pool).slice(0, Number(box.dataset.size));
     const area = body(box);
     let index = 0, score = 0;
@@ -135,6 +135,18 @@
     frame.className = "viewer";
     b.replaceWith(frame);
   }));
+
+  const install = document.getElementById("install");
+  if (install) {
+    let prompt = null;
+    if (matchMedia("(display-mode: standalone)").matches) install.hidden = true;
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); prompt = e; });
+    window.addEventListener("appinstalled", () => { install.hidden = true; });
+    install.addEventListener("click", () => {
+      if (prompt) { prompt.prompt(); prompt = null; return; }
+      document.getElementById("installhelp").hidden = false;
+    });
+  }
 
   document.querySelectorAll(".ana-unit[data-unit]").forEach(card => {
     const best = load("best-" + card.dataset.unit);
