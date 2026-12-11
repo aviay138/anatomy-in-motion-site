@@ -391,10 +391,12 @@ def rotate():
     v = View(325, np.concatenate([every(scene(k)) for k in (0, .5, 1)]), top_=20, bottom_=120)
     frames = []
     ks = swing()
-    for k in ks:
+    for i, k in enumerate(ks):
         im = v.picture(scene(k))
-        write(im, (W / 2, H - 88), "הזרוע מסתובבת סביב עצמה", INK, 38)
-        write(im, (W / 2, H - 40), "צהוב: תת-שכמתי  |  ירוק: אינפרה-ספינטוס", INK, 24)
+        inward = i < len(ks) // 2
+        write(im, (W / 2, H - 88), "סיבוב פנימה: עובד התת-שכמתי (צהוב)" if inward else "סיבוב החוצה: עובד האינפרה-ספינטוס (ירוק)",
+              (140, 92, 0) if inward else CGREEN, 30)
+        write(im, (W / 2, H - 40), "הזרוע מסתובבת סביב עצמה", INK, 28)
         frames.append(im)
     save("rotate", frames, 120, hold=(0, 10, 11))
 

@@ -290,7 +290,9 @@ def pointing(markup, seen, up=""):
         shown = sorted(found)[:3]
         seen.update(f[1] for f in shown)
         return match.group(0) + "".join(figure_of(*f[1:], up) for f in shown)
-    return re.sub(r"<(p|ul|ol|table)\b[^>]*>.*?</\1>", add, markup, flags=re.S)
+    parts = re.split(r"(<aside\b.*?</aside>)", markup, flags=re.S)
+    return "".join(part if part.startswith("<aside") else re.sub(r"<(p|ul|ol|table)\b[^>]*>.*?</\1>", add, part, flags=re.S)
+                   for part in parts)
 
 INTROS = {part.split("\n", 1)[0]: part.strip().split("\n")[1:]
           for part in (ROOT / "content" / "intros.txt").read_text(encoding="utf-8").split("== ")[1:]}
@@ -427,9 +429,9 @@ page("movement.html", "שרירים בתנועה",
 
 page("pictures.html", "מילון בתמונות",
      f'<h1>מילון בתמונות</h1><p>{len(TERMS)} מילים. בכל אחת תמונת תלת מימד שמראה "זה כאן", והסבר במילים פשוטות.</p>'
-     '<input class="search" id="pq" type="search" aria-label="חיפוש מילה" placeholder="איזו מילה לא ברורה?">'
+     '<input class="search" id="pq" type="search" aria-label="חיפוש מילה" placeholder="איזו מילה לא ברורה?"><p role="status" id="pcount"></p>'
      + "".join(figure_of(p, n, x) for p, n, x, _ in sorted(TERMS, key=lambda t: t[1].removeprefix("ה")))
-     + """<script>document.getElementById("pq").addEventListener("input",e=>{const q=e.target.value.trim();document.querySelectorAll("figure.point").forEach(f=>{f.hidden=!f.textContent.includes(q)})})</script>""",
+     + """<script>document.getElementById("pq").addEventListener("input",e=>{const q=e.target.value.trim();let n=0;document.querySelectorAll("figure.point").forEach(f=>{f.hidden=!f.textContent.includes(q);if(!f.hidden)n++});document.getElementById("pcount").textContent=q?(n?"נמצאו "+n+" תמונות":"לא נמצא. נסו מילה אחרת, למשל ברך."):""})</script>""",
      description="כל מונח באנטומיה עם תמונת תלת מימד שמראה איפה הוא בגוף.")
 
 def practice_bank():
@@ -542,6 +544,12 @@ def place(steps, first, heading, words, fallback):
     wanted = {w[-4:] for w in re.findall(r"[א-ת]{3,}", words)}
     return max(found, key=lambda f: len(wanted & {w[-4:] for w in re.findall(r"[א-ת]{3,}", re.sub(r"<[^>]+>", " ", f[2]))}))[:2]
 
+def untitled(steps):
+    """The slide already has its title, so a part must not repeat it."""
+    for step in steps:
+        step["parts"] = [part.replace(f"<h2>{step['h']}</h2>", "", 1) for part in step["parts"]]
+    return steps
+
 def journey():
     """The data of learn.html: one chapter per unit, built from its three lessons."""
     games = json.loads((ROOT / "content" / "games.json").read_text(encoding="utf-8"))
@@ -577,12 +585,12 @@ def journey():
                     heading = names[ASKS[f"{i}-{n}"][k]]
                     at, part = place(steps, first, data["title"] if heading == "_intro" else heading, question + " " + right, (i, n, k))
                     asked.append({"l": i, "s": at, "p": part, "h": steps[at]["h"], "q": item[0], "a": item[1], "e": item[2]})
-        chapters.append({"id": f"u{i}", "l": i, "t": title, "intro": "", "st": steps})
+        chapters.append({"id": f"u{i}", "l": i, "t": title, "intro": "", "st": untitled(steps)})
     steps = []
     for n, data in YOGA.items():
         first = len(steps)
         steps.append({"h": data["title"], "d": "", "parts": [intro(f"y-{n}", data["title"])]})
-        steps.append({"h": data["title"], "d": "", "parts": [hook(f"y-{n}")]})
+        steps.append({"h": "נתחיל מחידה", "d": "", "parts": [hook(f"y-{n}")]})
         seen = set()
         for heading, notes in chunks(with_life(f"y-{n}", data["body"], "##")):
             notes = [pointing(note, seen) for note in notes]
@@ -599,7 +607,7 @@ def journey():
                 heading = YOGA_ASKS[n][k] or data["title"]
                 at, part = place(steps, first, heading, question + " " + right, (n, k))
                 asked.append({**item, "s": at, "p": part, "h": steps[at]["h"], "q": question})
-    chapters.append({"id": "u11", "l": 11, "t": YOGA_TITLE, "intro": "", "st": steps})
+    chapters.append({"id": "u11", "l": 11, "t": YOGA_TITLE, "intro": "", "st": untitled(steps)})
     tables = []
     for section in re.split(r"^## ", (ROOT / "content" / "facts.txt").read_text(encoding="utf-8"), flags=re.M)[1:]:
         number, body = section.split("\n", 1)
@@ -678,7 +686,7 @@ cards = "".join(card(*u) for u in UNITS)
 titles = {f"{i}-{n}": data["title"] for (i, n), data in LESSONS.items()}
 
 page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hidden>
-<img class="spin" src="assets/art/spin.webp" alt="גוף תלת מימדי מסתובב: שלד ושרירים" width="340" height="640">
+<img class="spin" src="assets/art/spin.webp" alt="גוף תלת מימדי מסתובב: שלד ושרירים" width="260" height="490">
 <p class="logo" role="img" aria-label="{SITE}">{wordmark()}</p>
 <button type="button">יאללה, נכנסים</button>
 </div>

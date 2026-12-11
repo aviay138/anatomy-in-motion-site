@@ -407,10 +407,13 @@ img.pose{background:none;aspect-ratio:800/620}
 .today .hint{margin:6px 0 0;font-size:13px;color:var(--muted)}
 .updated{font-weight:700}
 figure.move b.short{color:#d6005f}figure.move b.long{color:#2b45e8}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) figure.move b.short{color:#ff6f9f}:root:not([data-theme=light]) figure.move b.long{color:#8aa2ff}}
-:root[data-theme=dark] figure.move b.short{color:#ff6f9f}:root[data-theme=dark] figure.move b.long{color:#8aa2ff}
 figure>iframe[src*="sketchfab"]{width:100%;aspect-ratio:1/1;border:0}
 
 /* the turning 3D body */
 .spin{display:block;margin:12px auto 0;height:auto;width:min(58%,230px);background:#f4f2fb;border-radius:20px;padding:10px 0}
 .splash .spin{width:min(60%,240px,28vh)}
+
+/* colours that several blocks rely on */
+:root{--yoga:#6a22d6;--bones:#2b45e8;--muscles:#c4164d;--move:#06736d}
+/* pointing pictures stay small enough to read around them */
+figure.point:not(.move) img:not([src*="idea-"]){width:100%;max-height:250px;object-fit:contain}
