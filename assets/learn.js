@@ -25,10 +25,10 @@ function home(){
   <div class="stats"><div><b>${CH.filter(c=>done.has(c.id)).length}/${CH.length}</b><span>פרקים</span></div><div><b>${stats.ans}</b><span>תשובות</span></div><div><b>${acc}</b><span>דיוק</span></div><div><b>${stats.best}</b><span>רצף שיא</span></div></div>
   <h2 class="hand big2">מסע הלימוד</h2>
   <p class="note" style="margin-top:0">עוברים לפי הסדר, או בוחרים פרק. כל פתק הוא רעיון אחד, ובכל כמה פתקים יש שאלה קטנה.</p>
-  <div class="journey">${CH.map(c=>`<button data-go="learn/${c.id}" style="--c:var(--t${c.l})"><img src="assets/art/unit-${String(c.l).padStart(2,'0')}.webp" alt=""><span><b>${c.l}. ${c.t}</b><small>${done.has(c.id)?'✓ הושלם':pos[c.id]?'ממשיכים מפתק '+(pos[c.id]+1):'עוד לא התחלתי'}</small></span></button>`).join('')}</div>
+  <div class="journey">${CH.map(c=>`<button data-go="learn/${c.id}" style="--c:var(--t${c.l})"><img src="assets/art/${c.l===11?'yoga-tree':'unit-'+String(c.l).padStart(2,'0')}.webp" alt=""><span><b>${c.l}. ${c.t}</b><small>${done.has(c.id)?'✓ הושלם':pos[c.id]?'ממשיכים מפתק '+(pos[c.id]+1):'עוד לא התחלתי'}</small></span></button>`).join('')}</div>
   <h2 class="hand big2">זירת האימון</h2>
   <div class="tiles">
-   <button class="tile wide" data-go="play/exam"><span class="k">סימולציה</span><span class="n">מבחן קצר: 20 שאלות</span><span class="d">שאלות אמריקאיות מכל עשר היחידות, עם הסבר אחרי כל תשובה.</span></button>
+   <button class="tile wide" data-go="play/exam"><span class="k">סימולציה</span><span class="n">מבחן קצר: 20 שאלות</span><span class="d">שאלות אמריקאיות מכל היחידות, עם הסבר אחרי כל תשובה.</span></button>
    <button class="tile" data-go="play/mix"><span class="k">אתגר</span><span class="n">מיקס מהיר</span><span class="d">12 שאלות סיווג ויישום. כמה ברצף?</span></button>
    <button class="tile" data-go="cards"><span class="k">שינון</span><span class="n">כרטיסיות</span><span class="d">${CARDS.length} מושגים עם הסבר ודוגמה</span></button>
    <button class="tile" data-go="matrix"><span class="k">טבלאות</span><span class="n">הסתר וגלה</span><span class="d">כל המושגים, במצב שינון</span></button>

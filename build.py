@@ -298,6 +298,27 @@ for name in ["start", "about", "explorations"]:
     title, body = read(name)
     page(f"{name}.html", title, f"<h1>{title}</h1>{md(body)}")
 
+def yoga_lessons():
+    """content/yoga/N.md: the lesson, then after %%% its questions as question|right|wrong|wrong|wrong|why."""
+    out = {}
+    for n in range(1, 10):
+        text, rows = (ROOT / "content" / "yoga" / f"{n}.md").read_text(encoding="utf-8").split("\n%%%\n")
+        title, body = text.split("\n", 1)
+        questions = [row.split("|") for row in rows.splitlines() if row.strip()]
+        assert all(len(q) == 6 and len(set(q[1:5])) == 4 for q in questions), n
+        out[n] = {"title": title.lstrip("# "), "body": body, "questions": questions}
+    return out
+
+YOGA = yoga_lessons()
+YOGA_TITLE = "אנטומיה ביוגה"
+YOGA_VIDEOS = {2: [("OE7A6L-wB_A", "הסרעפת, עם לסלי קמינוף")], 8: [("dKgod4GwBhI", "האנטומיה של כלב מביט מטה")]}
+
+def yoga_video(n):
+    return "".join(
+        f'<figure><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="{t}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+        f'<figcaption>{t} (באנגלית) · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v={v}">לצפייה ביוטיוב</a></figcaption></figure>'
+        for v, t in YOGA_VIDEOS.get(n, []))
+
 def practice_bank():
     """The questions of the practice page: situation questions (hard) and concept questions (easy), all explained."""
     out = []
@@ -314,13 +335,17 @@ def practice_bank():
             term, meaning = next(f for f in facts if (right == f[0] and f[1] in question) or (right == f[1] and f[0] in question))
             out.append({"id": f"e{number}-{k}", "l": int(number), "d": 1, "q": question, "a": [right, *wrong], "e": f"{term}: {meaning}",
                         "r": {"u": f"units/unit-{int(number):02}.html", "t": f"יחידה {number}"}})
+    for n, data in YOGA.items():
+        for k, (question, right, *rest) in enumerate(data["questions"]):
+            out.append({"id": f"y{n}-{k}", "l": 11, "d": 2, "q": question, "a": [right, *rest[:-1]], "e": rest[-1],
+                        "r": {"u": f"yoga-{n}.html", "t": data["title"]}})
     return out
 
 QUESTIONS = practice_bank()
 (ROOT / "assets" / "bank.json").write_text(json.dumps(QUESTIONS, ensure_ascii=False), encoding="utf-8")
 SETTINGS = {"key": "anatomy", "title": "מאגר שאלות", "partWord": "יחידה", "partsLabel": "יחידות",
             "intro": f"{len(QUESTIONS)} שאלות אמריקאיות, מושגים ומצבים מהחיים. אחרי כל תשובה מופיע הסבר. אפשר לתרגל, או לעשות מבחן ולקבל ציון בסוף.",
-            "parts": {str(i): t for i, t, _ in UNITS}, "bank": "assets/bank.json", "counts": [10, 20, 40, "all"], "defaultCount": 10, "secPerQ": 60}
+            "parts": {**{str(i): t for i, t, _ in UNITS}, "11": YOGA_TITLE}, "bank": "assets/bank.json", "counts": [10, 20, 40, "all"], "defaultCount": 10, "secPerQ": 60}
 page("practice.html", "מאגר שאלות",
      f'<div id="quizapp" class="quizapp"></div><script>window.QUIZ={json.dumps(SETTINGS, ensure_ascii=False)};</script><script src="assets/quiz.js"></script>')
 (ROOT / "questions.html").write_text('<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><title>מאגר שאלות</title>'
@@ -412,12 +437,28 @@ def journey():
                 else:
                     asked.append({"l": i, "s": min(first + 1 + k, len(steps) - 1), "q": item[0], "a": item[1], "e": item[2]})
         chapters.append({"id": f"u{i}", "l": i, "t": title, "intro": "", "st": steps})
+    steps = []
+    for n, data in YOGA.items():
+        first = len(steps)
+        for heading, notes in chunks(data["body"]):
+            notes = [note.replace("<img alt=", '<img class="pose" loading="lazy" alt=') for note in notes]
+            if notes:
+                steps.append({"h": heading or data["title"], "d": "", "parts": notes})
+        if yoga_video(n):
+            steps.append({"h": "צופים: " + data["title"], "d": "", "parts": [yoga_video(n)]})
+        for k, (question, right, *rest) in enumerate(data["questions"]):
+            item = {"l": 11, "a": [right, *rest[:-1]], "e": rest[-1]}
+            if k == 3:
+                life.append({**item, "s": question})
+            else:
+                asked.append({**item, "s": min(first + 1 + k, len(steps) - 1), "q": question})
+    chapters.append({"id": "u11", "l": 11, "t": YOGA_TITLE, "intro": "", "st": steps})
     tables = []
     for section in re.split(r"^## ", (ROOT / "content" / "facts.txt").read_text(encoding="utf-8"), flags=re.M)[1:]:
         number, body = section.split("\n", 1)
         tables.append({"t": f"יחידה {number}", "l": int(number), "h": ["מושג", "הסבר"], "r": [line.split("|") for line in body.splitlines() if "|" in line]})
     cards_ = [{"l": int(u), "f": term, "b": meaning, "x": ""} for u, pairs in PRACTICE["cards"].items() for term, meaning in pairs]
-    data = {"LES": {str(i): t for i, t, _ in UNITS}, "GAMES": games["games"], "LIFE": life, "ORDER": games["order"],
+    data = {"LES": {**{str(i): t for i, t, _ in UNITS}, "11": YOGA_TITLE}, "GAMES": games["games"], "LIFE": life, "ORDER": games["order"],
             "MX": tables, "CARDS": cards_, "CH": chapters, "QB": asked}
     (ROOT / "assets" / "learn-data.js").write_text("".join(f"const {k}={json.dumps(v, ensure_ascii=False)};\n" for k, v in data.items()), encoding="utf-8")
     (ROOT / "learn.html").write_text(f"""<!doctype html>
@@ -450,15 +491,27 @@ journey()
     + json.dumps(json.loads((ROOT / "content" / "yoga-quiz.json").read_text(encoding="utf-8")), ensure_ascii=False) + ";\nwindow.HARD="
     + json.dumps({**{f"l-{i}-{n}": v for (i, n), v in HARD.items()},
                   **{f"c-{i}": HARD[i, 1] + HARD[i, 2] + HARD[i, 3] for i in range(1, 11)}}, ensure_ascii=False) + ";\n", encoding="utf-8")
+cards_ = "".join(f'<a class="lessoncard" href="yoga-{n}.html"><span>{n}</span><div>{d["title"]}<small>שיעור {n}</small></div></a>' for n, d in YOGA.items())
+page("yoga.html", YOGA_TITLE,
+     f'<header class="banner"><p class="kicker">קורס נוסף, 9 שיעורים</p><h1>{YOGA_TITLE}</h1><img src="assets/art/yoga-tree.webp" alt="" width="800" height="620"></header>'
+     '<p>שיעורים שמחברים את כל מה שלמדנו אל המזרן. לא צריך ניסיון ביוגה. המטרה היא להבין מה קורה בגוף בכל תנוחה, כדי להתאים את התנוחה לגוף ולא את הגוף לתנוחה.</p>'
+     f'<p><a class="ana-button primary" href="learn.html#learn/u11">ללמוד את היוגה צעד אחר צעד</a></p><div class="lessons">{cards_}</div>'
+     '<section class="practice" id="practice"><h2>מתרגלים</h2><p><a href="practice.html#p=11&d=0">שאלות יוגה במאגר השאלות</a></p>'
+     '<div class="game" data-quiz="yoga" data-size="10"><h3>חידון מושגים: 10 שאלות מתוך 20</h3></div></section>',
+     color=11, scripts=True, description="אנטומיה ביוגה: תשעה שיעורים על תנוחות, נשימה ושרירים.")
+for n, data in YOGA.items():
+    body = md(data["body"]).replace("<img alt=", '<img class="pose" width="800" height="620" loading="lazy" alt=')
+    watch = f'<h2>צופים</h2><div class="videos">{yoga_video(n)}</div>' if yoga_video(n) else ""
+    quiz_ = "".join(f"<details><summary>{q[0]}</summary><p><strong>{q[1]}.</strong> {q[5]}</p></details>" for q in data["questions"])
+    prev = f'<a href="yoga-{n-1}.html">→ השיעור הקודם</a>' if n > 1 else "<span></span>"
+    nxt = f'<a href="yoga-{n+1}.html">השיעור הבא ←</a>' if n < len(YOGA) else '<a href="practice.html#p=11&d=0">לשאלות ←</a>'
+    page(f"yoga-{n}.html", data["title"],
+         f'<header class="banner"><p class="kicker">אנטומיה ביוגה, שיעור {n} מתוך {len(YOGA)}</p><h1>{data["title"]}</h1></header>'
+         f'<div id="read">{body}</div>{watch}<section class="quiz"><h2>בדקו את עצמכם</h2>{quiz_}</section><nav class="pager">{prev}{nxt}</nav>',
+         color=11, description=f"אנטומיה ביוגה, שיעור {n}: {data['title']}", back=("yoga.html", YOGA_TITLE))
+
 art.write(ROOT / "assets" / "art")
 
-yoga_title, yoga_body = read("yoga")
-yoga_html = md(yoga_body).replace('<img alt=', '<img class="pose" width="360" height="280" loading="lazy" alt=')
-page("yoga.html", yoga_title,
-     f'<header class="banner"><p class="kicker">שיעור נוסף</p><h1>{yoga_title}</h1><img src="assets/art/yoga-tree.webp" alt="" width="800" height="620"></header>'
-     f'<div id="read">{yoga_html}</div><section class="practice" id="practice"><h2>מתרגלים</h2>'
-     f'<div class="game" data-quiz="yoga" data-size="10"><h3>חידון יוגה: 10 שאלות מתוך 20</h3></div></section>',
-     color=11, scripts=True, description="מה קורה בגוף בתנוחות יוגה: נשימה, עקרונות, שרירים, מפרקים, התאמות ורצף לתרגול.")
 
 def plain(text):
     text = re.sub(r"\]\([^)]*\)", "]", text)

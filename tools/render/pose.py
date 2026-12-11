@@ -282,6 +282,20 @@ POSES = {
     "rest": (dict(pelvis=trunk(-90), chest=trunk(-90), head=trunk(-90),
                   right=dict(thigh=(v(.12, 1, 0), UP), shin=(v(.1, 1, -.02), UP), foot=(v(.45, 0, 1), v(0, -1, 0)), arm=(v(.28, 1, -.1), UP), forearm=(v(.22, 1, 0), UP)),
                   left=dict(thigh=(v(-.12, 1, 0), UP), shin=(v(-.1, 1, -.02), UP), foot=(v(-.45, 0, 1), v(0, -1, 0)), arm=(v(-.28, 1, -.1), UP), forearm=(v(-.22, 1, 0), UP))), 68, 38),
+    "chair": (dict(pelvis=trunk(25), chest=trunk(32), head=trunk(8),
+                   **both(thigh=side_pose(102), shin=side_pose(204), foot=flat_foot, arm=side_pose(30), forearm=side_pose(28))), 90, 8),
+    "plank": (dict(pelvis=trunk(76), chest=trunk(76), head=trunk(86),
+                   **both(thigh=side_pose(256), shin=side_pose(256), foot=(S(170), S(80)), arm=side_pose(180), forearm=side_pose(180), hand=(S(90), S(0)))), 90, 8),
+    "warrior1": (dict(right=dict(thigh=side_pose(98), shin=side_pose(180), foot=flat_foot, arm=side_pose(6), forearm=side_pose(4)),
+                      left=dict(thigh=side_pose(238), shin=side_pose(238), foot=flat_foot, arm=side_pose(6), forearm=side_pose(4))), 78, 8),
+    "boat": (dict(pelvis=trunk(-36), chest=trunk(-28), head=trunk(-4),
+                  **both(thigh=side_pose(46), shin=side_pose(46), foot=(S(40), S(-50)), arm=side_pose(90), forearm=side_pose(90))), 90, 10),
+    "seated": (dict(pelvis=trunk(42), chest=trunk(74), head=trunk(92),
+                    **both(thigh=side_pose(91), shin=side_pose(90), foot=(S(5), S(-85)), arm=side_pose(112), forearm=side_pose(93))), 90, 12),
+    "legsup": (dict(pelvis=trunk(-90), chest=trunk(-90), head=trunk(-90),
+                    **both(thigh=side_pose(2), shin=side_pose(0), foot=(S(95), S(5)), arm=(S(96), S(6)), forearm=(S(93), S(3)))), 90, 12),
+    "camel": (dict(pelvis=trunk(-6), chest=trunk(-48), head=trunk(-74),
+                   **both(thigh=side_pose(178), shin=side_pose(270), foot=(S(268), S(0)), arm=side_pose(196), forearm=side_pose(188))), 90, 10),
 }
 MAT = (.55, .30, .85)
 
