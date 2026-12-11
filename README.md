@@ -37,3 +37,11 @@ python build.py
 
 ## צעד אחר צעד
 `learn.html` (`assets/learn.js`, `learn.css`) לפי חדר הלימוד. הנתונים נבנים מהשיעורים ל-`assets/learn-data.js`; המשחקים ב-`content/games.json`, הסרטונים הנוספים ב-`content/videos.json`.
+
+## 3D pictures
+All pictures are rendered from the BodyParts3D meshes (set BODYPARTS to the folder with the meshes and RENDERER to the compiled tools/render/r.c).
+
+- tools/render/make.py: the unit banners
+- tools/render/move.py: the moving joints (assets/point/move-*.webp)
+- tools/render/ideas.py: pictures for ideas (assets/point/idea-*.webp)
+- tools/render/brand.py: the turning body, logo, icons and share card (run once on a clean checkout of the icons)

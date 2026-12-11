@@ -463,3 +463,5 @@ body.app-mem{--bg:var(--paper);--card:var(--paper);--line:var(--ink);--back:var(
 .app-learn .segs i.q{flex:1 1 0;max-width:7px}
 
 figure.move b.short{color:#d6005f}figure.move b.long{color:#2b45e8}.st.bite iframe[src*="sketchfab"]{aspect-ratio:1/1}
+
+.themebtn{min-height:40px}

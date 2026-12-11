@@ -417,3 +417,10 @@ figure>iframe[src*="sketchfab"]{width:100%;aspect-ratio:1/1;border:0}
 :root{--yoga:#6a22d6;--bones:#2b45e8;--muscles:#c4164d;--move:#06736d}
 /* pointing pictures stay small enough to read around them */
 figure.point:not(.move) img:not([src*="idea-"]){width:100%;max-height:250px;object-fit:contain}
+
+/* fingers need room */
+footer a,.glossary dd a,.entry dd a{display:inline-block;padding-block:9px}
+summary{padding-block:9px}
+.mini{min-height:36px}
+a[aria-label^="שיעור"]{position:relative}
+a[aria-label^="שיעור"]::before{content:"";position:absolute;inset:-14px 0}

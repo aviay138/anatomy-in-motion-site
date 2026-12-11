@@ -184,7 +184,7 @@ def planes():
 
 def tissues():
     leg = [r"^right (tibia|fibula)$", FOOT_R]
-    shown = (whole(leg, IVORY) + whole([r"right soleus", r"right tibialis posterior"], PINK) + whole([r"right calcaneal tendon"], BLUE)
+    shown = (whole(leg, IVORY) + whole([r"right soleus"], PINK) + whole([r"right calcaneal tendon"], BLUE)
              + whole([r"^right long plantar ligament$"], GREEN))
     v = View(90, every(shown), 520, 680, 20, 20)
     a = v.picture(shown)

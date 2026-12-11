@@ -274,8 +274,21 @@ def term_list():
 
 TERMS = term_list()
 
+def sizes(path):
+    """width and height of a webp, read from its header."""
+    b = path.read_bytes()[:30]
+    if b[12:16] == b"VP8X":
+        w, h = (int.from_bytes(b[i:i + 3], "little") + 1 for i in (24, 27))
+    elif b[12:16] == b"VP8L":
+        bits = int.from_bytes(b[21:25], "little")
+        w, h = (bits & 0x3FFF) + 1, (bits >> 14 & 0x3FFF) + 1
+    else:
+        w, h = (int.from_bytes(b[i:i + 2], "little") & 0x3FFF for i in (26, 28))
+    return w, h
+
 def figure_of(picture, name, simple, up=""):
-    return (f'<figure class="point"><img src="{up}assets/point/{picture}" alt="{html.escape(name)}: תמונת תלת מימד שמראה איפה זה" width="640" height="560" loading="lazy">'
+    w, h = sizes(ROOT / "assets" / "point" / picture)
+    return (f'<figure class="point"><img src="{up}assets/point/{picture}" alt="{html.escape(name)}: תמונת תלת מימד שמראה איפה זה" width="{w}" height="{h}" loading="lazy">'
             f'<figcaption><strong>{name}</strong>{simple}</figcaption></figure>')
 
 def pointing(markup, seen, up=""):
