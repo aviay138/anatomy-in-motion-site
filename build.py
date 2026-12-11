@@ -47,14 +47,14 @@ def quiz(number):
                     for n, q, a in QUESTIONS if n == str(number))
     return f'<section class="quiz"><h2>בדקו את עצמכם</h2>{items}</section>'
 
-BONES, MUSCLES, MOVE = ("#2b45e8", "#e6e9ff"), ("#d41c55", "#ffe4ec"), ("#007a68", "#daf5ef")
-YOGA_COLOR = ("#6a22d6", "#eee5ff")
+BONES, MUSCLES, MOVE = ("#2b45e8",), ("#c4164d",), ("#06736d",)
+YOGA_COLOR = ("#6a22d6",)
 COLORS = [MOVE, BONES, BONES, BONES, BONES, MUSCLES, MUSCLES, MUSCLES, MUSCLES, MOVE, YOGA_COLOR]
 MEDIA = json.loads((ROOT / "content" / "media.json").read_text(encoding="utf-8"))
 PRACTICE = json.loads((ROOT / "content" / "practice.json").read_text(encoding="utf-8"))
 
 def paint(i):
-    return f"--c:{COLORS[i - 1][0]};--t:{COLORS[i - 1][1]}"
+    return f"--c:{COLORS[(i - 1) % len(COLORS)][0]}"
 
 def bank():
     """50 questions per unit: 10 written ones, plus every concept in facts.txt asked in both directions.
@@ -119,7 +119,7 @@ def head(path, title, description):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="{up}manifest.webmanifest">
-<meta name="theme-color" content="#f6f5fd">
+<meta name="theme-color" content="#f0ede4">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="אנטומיה">
@@ -140,7 +140,7 @@ def page(path, title, main, home=False, color=None, scripts=False, description=A
         f'<a href="{up}{h}"' + (' aria-current="page"' if h == path else "") +
         f'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>{label}</a>' for h, (label, icon) in ICONS.items())
     style = f' style="{paint(color)}"' if color else ""
-    js = f'<script src="{up}assets/data.js"></script>\n<script src="{up}assets/app.js"></script>\n' if scripts else ""
+    js = (f'<script src="{up}assets/data.js"></script>\n' if scripts else "") + f'<script src="{up}assets/app.js"></script>\n'
     back_link = f'<a class="back" href="{up}{back[0]}">{back[1]} ‹</a>' if back else ""
     (ROOT / path).write_text(f"""<!doctype html>
 <html lang="he" dir="rtl">
@@ -149,11 +149,12 @@ def page(path, title, main, home=False, color=None, scripts=False, description=A
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title} | {SITE}</title>
 {head(path, title, description)}
+<script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="stylesheet" href="{up}assets/fonts.css">
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
-<body{style}>
-<header class="top"><a class="brand" href="{up}index.html">{SITE}</a>{back_link}</header>
+<body{style} class="{"home" if home else "inner"}">
+<header class="top"><a class="brand" href="{up}index.html">{SITE}</a><div class="tools">{back_link}<button type="button" class="theme">מצב כהה</button></div></header>
 <main class="wrap">
 {main}
 </main>
@@ -243,6 +244,7 @@ for (i, n), data in LESSONS.items():
          f'<div class="progress" aria-hidden="true"></div><header class="banner"><div class="steps">{steps}</div>'
          f'<p class="kicker">שיעור {n} מתוך 3, כ-{minutes} דקות קריאה</p>'
          f'<h1>{data["title"]}</h1><img src="../assets/art/unit-{i:02}.svg" alt="" width="360" height="280"></header>'
+         f'<div class="modes" role="group" aria-label="דרך הלמידה"><button type="button" data-mode="all" aria-pressed="true">קריאה רציפה</button><button type="button" data-mode="steps" aria-pressed="false">צעד אחר צעד</button></div>'
          f'<div id="read">{videos(md(text))}</div>{lesson_media(data, text)}{KNEE_CHECK if (i, n) == (3, 3) else ""}'
          f'<section class="quiz"><h2>בדקו את עצמכם</h2>{checks}</section>'
          f'<button type="button" class="donebtn" data-lesson="{i}-{n}" aria-pressed="false">סיימתי את השיעור</button>'
@@ -258,7 +260,7 @@ for i, title, body in UNITS:
     page(f"units/unit-{i:02}.html", title,
          f'<header class="banner"><p class="kicker">יחידה {i} מתוך 10</p><h1>{title}</h1>'
          f'<img src="../assets/art/unit-{i:02}.svg" alt="ציור סכמטי: {title}" width="360" height="280"></header>'
-         f'<h2>שלושה שיעורים</h2><div class="lessons">{cards_}</div>'
+         f'<h2>שלושה שיעורים</h2><p><a class="ana-button primary" href="lesson-{i:02}-1.html#steps">ללמוד את הנושא צעד אחר צעד</a></p><div class="lessons">{cards_}</div>'
          f'<details class="more" id="more"><summary>דף סיכום וטבלאות של היחידה</summary>{more}</details>'
          f'<section class="explore"><h2>חקירה בתנועה</h2><p><strong>{idea}.</strong> {move}.</p>'
          f'<p class="note">לאט, בטווח קטן ובלי כאב.</p></section>'
@@ -299,33 +301,32 @@ def plain(text):
     text = re.sub(r"\]\([^)]*\)", "]", text)
     return " ".join(re.sub(r"[#*|\[\]]", " ", text).split())
 
-def row(i, t, body):
+def card(i, t, body):
     search = " ".join([t, META[i-1]["summary"], META[i-1]["keywords"], plain(body), plain((ROOT / "content" / f"more-{i:02}.md").read_text(encoding="utf-8")),
                        *[LESSONS[i, n]["title"] + " " + plain(LESSONS[i, n]["body"]) for n in (1, 2, 3)]])
-    dots = "".join(f'<i data-lesson="{i}-{n}"></i>' for n in (1, 2, 3))
+    lessons = "".join(
+        f'<li><a class="lessonlink" data-lesson="{i}-{n}" href="units/lesson-{i:02}-{n}.html"><span>{n}</span>{LESSONS[i, n]["title"]}</a></li>' for n in (1, 2, 3))
     return (f'<article class="ana-unit" style="{paint(i)}" data-unit="{i}" data-search="{html.escape(search)}">'
-            f'<img src="assets/art/unit-{i:02}.svg" alt="" width="104" height="84" loading="lazy"><div><h3><a href="units/unit-{i:02}.html">{t}</a></h3>'
-            f'<p class="meta"><span>יחידה {i}</span><span class="dots" aria-hidden="true">{dots}</span><span class="best"></span></p></div></article>')
+            f'<p class="meta"><span class="num">יחידה {i}</span><span class="best"></span></p>'
+            f'<h3><a href="units/unit-{i:02}.html">{t}</a></h3><ol>{lessons}</ol>'
+            f'<a class="ana-button" href="units/lesson-{i:02}-1.html#steps">צעד אחר צעד</a></article>')
 
-SYSTEMS = [("יסודות", [1]), ("עצמות ומפרקים", [2, 3, 4, 5]), ("שרירים", [6, 7, 8, 9]), ("תנועה", [10])]
-groups = "".join(
-    f'<section class="system" style="{paint(ids[0])}"><h2>{name}</h2>' + "".join(row(*UNITS[k - 1]) for k in ids) + "</section>"
-    for name, ids in SYSTEMS)
+cards = "".join(card(*u) for u in UNITS)
 titles = {f"{i}-{n}": data["title"] for (i, n), data in LESSONS.items()}
 
-page("index.html", "חדר הלימוד", f"""<a class="resume" id="resume" hidden><small></small><strong></strong></a>
-<header class="hero">
-<h1><span>אנטומיה</span><span style="color:var(--bones)">בתנועה</span></h1>
-<p>נוגעים באזור בגוף ומתחילים ללמוד אותו, מאפס.</p>
-<div class="layers" role="group" aria-label="שכבה בציור הגוף"><button type="button" data-show="bones" aria-pressed="true">עצמות</button><button type="button" data-show="muscles" aria-pressed="false">שרירים</button></div>
-{bodymap.svg("bones")}{bodymap.svg("muscles", hidden=True)}
-<div class="ends"><a href="units/unit-01.html">להתחיל מהיסודות</a><a href="units/unit-10.html">לחבר הכל לתנועה</a></div>
+page("index.html", "חדר הלימוד", f"""<header class="ana-hero">
+<p class="ana-stamp">30<br>שיעורים</p>
+<h1><span>אנטומיה</span><span class="ana-outline">בתנועה</span></h1>
+<p class="ana-intro">עשר יחידות, שלושה שיעורים בכל אחת. אפשר לקרוא ברצף או להתקדם צעד אחר צעד.</p>
+<input class="search" id="q" type="search" aria-label="חיפוש בנושאי הלימוד" placeholder="מה לחפש? למשל ברך או נשימה">
 </header>
+<a class="resume" id="resume" hidden><small></small><strong></strong></a>
+<section id="units"><div class="sectionhead"><h2>השיעורים</h2><p role="status" id="count"></p></div><div class="ana-grid">{cards}</div></section>
+<details class="bybody" open><summary>ללמוד לפי אזור בגוף</summary>
+<div class="layers" role="group" aria-label="שכבה בציור הגוף"><button type="button" data-show="bones" aria-pressed="true">עצמות</button><button type="button" data-show="muscles" aria-pressed="false">שרירים</button></div>
+{bodymap.svg("bones")}{bodymap.svg("muscles", hidden=True)}</details>
 <a class="band" href="yoga.html"><div><strong>אנטומיה ביוגה</strong>מה קורה בגוף על המזרן</div><img src="assets/art/yoga-tree.svg" alt="" width="360" height="280"></a>
 <a class="band quizband" href="practice.html"><div><strong>תרגול</strong>שאלות אקראיות, עם ניקוד</div><b>500</b></a>
-<input class="search" id="q" type="search" aria-label="חיפוש בנושאי הלימוד" placeholder="מה לחפש? למשל ברך או נשימה">
-<p role="status" id="count"></p>
-<div id="units">{groups}</div>
 <button type="button" class="install" id="install">להתקנה כאפליקציה בטלפון</button>
 <p class="installhelp" id="installhelp" hidden><strong>אייפון (Safari):</strong> כפתור השיתוף, ואז "הוספה למסך הבית".<br><strong>אנדרואיד (Chrome):</strong> תפריט שלוש הנקודות, ואז "התקנת האפליקציה" או "הוספה למסך הבית".</p>
 <script>window.TITLES = {json.dumps(titles, ensure_ascii=False)};</script>""", home=True, scripts=True)

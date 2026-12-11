@@ -140,7 +140,7 @@
   const read = key => { try { return localStorage.getItem(key) || ""; } catch (e) { return ""; } };
   const done = new Set(read("done").split(",").filter(Boolean));
   const mark = () => {
-    document.querySelectorAll(".dots i, .lessoncard").forEach(x => x.classList.toggle("done", done.has(x.dataset.lesson)));
+    document.querySelectorAll(".lessonlink, .lessoncard").forEach(x => x.classList.toggle("done", done.has(x.dataset.lesson)));
     const b = document.querySelector(".donebtn");
     if (b) {
       const is = done.has(b.dataset.lesson);
@@ -201,6 +201,92 @@
       document.querySelectorAll(".system").forEach(g => { g.hidden = !g.querySelector(".ana-unit:not([hidden])"); });
       document.getElementById("count").textContent = words.length ? (shown ? `נמצאו ${shown} יחידות` : "לא נמצא. נסו מילה אחרת, למשל ברך.") : "";
     });
+  }
+
+  // Light / dark. Follows the device until the visitor chooses.
+  const root = document.documentElement;
+  const themeButton = document.querySelector(".theme");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const showTheme = () => {
+    themeButton.textContent = isDark() ? "מצב בהיר" : "מצב כהה";
+    document.querySelector('meta[name="theme-color"]').content = isDark() ? "#171613" : "#f0ede4";
+  };
+  themeButton.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    save("theme", root.dataset.theme);
+    showTheme();
+  });
+  showTheme();
+
+  // Step by step: one small piece of the lesson at a time, then on to the next lesson.
+  const modes = document.querySelector(".modes");
+  if (modes) {
+    const main = document.querySelector("main");
+    const steps = [];
+    let size = 0, headingOnly = false;
+    [...document.getElementById("read").children].forEach(n => {
+      const heading = /^H[234]$/.test(n.tagName);
+      const attached = n.matches(".videos, .table, ul, ol, figure, img");
+      if (!steps.length || heading && !headingOnly || !heading && !attached && !headingOnly && size > 260) {
+        steps.push([]);
+        size = 0;
+      }
+      steps[steps.length - 1].push(n);
+      size += n.textContent.length;
+      headingOnly = heading;
+    });
+    let after = document.getElementById("read").nextElementSibling;
+    const tail = [];
+    while (after && !after.matches(".donebtn")) {
+      if (after.matches("section, div")) steps.push([after]);
+      else tail.push(after);
+      after = after.nextElementSibling;
+    }
+    const nav = el("div", "stepnav");
+    const prev = button("ana-button", "הקודם", () => go(at - 1));
+    const count = el("span");
+    const next = button("ana-button primary", "", () => {
+      if (at < steps.length - 1) return go(at + 1);
+      const id = doneButton.dataset.lesson;
+      done.add(id);
+      save("done", [...done].join(","));
+      const [u, n] = id.split("-");
+      const pad = u.padStart(2, "0");
+      location.href = Number(n) < 3 ? `lesson-${pad}-${Number(n) + 1}.html#steps` : `unit-${pad}.html#practice`;
+    });
+    nav.append(prev, count, next);
+    main.append(nav);
+    const line = el("div", "stepline");
+    line.append(el("i"));
+    modes.after(line);
+    let at = 0, on = false;
+    const rest = [...main.querySelectorAll(":scope > .donebtn, :scope > .pager, :scope > p")].concat(tail);
+    const paint = () => {
+      steps.forEach((group, k) => group.forEach(n => { n.hidden = on && k !== at; }));
+      rest.forEach(n => { n.hidden = on; });
+      nav.hidden = line.hidden = !on;
+      document.body.classList.toggle("stepping", on);
+      modes.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.mode === "steps") === on));
+      prev.disabled = at === 0;
+      count.textContent = `צעד ${at + 1} מתוך ${steps.length}`;
+      line.firstChild.style.width = 100 * (at + 1) / steps.length + "%";
+      const lastLesson = doneButton.dataset.lesson.endsWith("-3");
+      next.textContent = at < steps.length - 1 ? "הבא" : lastLesson ? "לתרגול הנושא" : "לשיעור הבא";
+    };
+    const go = k => {
+      at = Math.max(0, Math.min(steps.length - 1, k));
+      paint();
+      modes.scrollIntoView();
+    };
+    modes.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      on = b.dataset.mode === "steps";
+      save("mode", b.dataset.mode);
+      history.replaceState(null, "", on ? "#steps" : location.pathname);
+      at = 0;
+      paint();
+    }));
+    on = location.hash === "#steps" || read("mode") === "steps";
+    paint();
   }
 
   const install = document.getElementById("install");

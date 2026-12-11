@@ -16,18 +16,19 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f6f5fd">
+<meta name="theme-color" content="#f0ede4">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="אנטומיה">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
-<header class="top"><a class="brand" href="index.html">אנטומיה בתנועה</a></header>
+<body class="inner">
+<header class="top"><a class="brand" href="index.html">אנטומיה בתנועה</a><div class="tools"><button type="button" class="theme">מצב כהה</button></div></header>
 <main class="wrap">
 <h1>תרגול</h1><p>בוחרים נושא ומספר שאלות. השאלות נשלפות באקראי ממאגר של 500.</p>
 <div class="picker"><label>נושא <select id="topic"><option value="all">כל היחידות</option><option value="1">יחידה 1: יסודות האנטומיה והתנועה</option><option value="2">יחידה 2: כף הרגל, השוק והקרסול</option><option value="3">יחידה 3: ירך, אגן וברך</option><option value="4">יחידה 4: עמוד השדרה והצלעות</option><option value="5">יחידה 5: שכמות, זרועות ומפרקים</option><option value="6">יחידה 6: מבוא לשרירים</option><option value="7">יחידה 7: שרירי הרגליים</option><option value="8">יחידה 8: שרירי מרכז הגוף</option><option value="9">יחידה 9: שרירי הכתפיים והזרועות</option><option value="10">יחידה 10: מחברים מבנה ותנועה</option></select></label>
