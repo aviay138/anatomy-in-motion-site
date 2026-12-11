@@ -125,7 +125,8 @@ SCENES = {
     9: ("#4a3fb5", [(skel(RIBS, SPINE, HEAD, r"^(right|left) (scapula|clavicle|humerus)$") + UPPER_M, az) for az in (0, 180)]),
     10: ("#00707f", [(bones + ALL_M, 35), (bones + ALL_M, 100), (bones + ALL_M, 215)]),
 }
-only = [int(a) for a in sys.argv[1:]]
-for i, (colour, views) in SCENES.items():
-    if not only or i in only:
-        card(f"unit-{i:02}", colour, views)
+if __name__ == "__main__":
+    only = [int(a) for a in sys.argv[1:]]
+    for i, (colour, views) in SCENES.items():
+        if not only or i in only:
+            card(f"unit-{i:02}", colour, views)

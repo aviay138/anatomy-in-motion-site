@@ -30,3 +30,7 @@ python build.py
 `assets/style.css` ו-`assets/fonts.css` הם קבצי העיצוב בשימוש. `bodymap.py` מצייר את מפת הגוף בדף הבית. הצבע מסמן מערכת: ירוק ליסודות ולתנועה, כחול לעצמות, ארגמן לשרירים, סגול ליוגה.
 
 איורי היחידות (`assets/art/unit-*.webp`) מרונדרים ממודלים של BodyParts3D (CC BY-SA 2.1 JP) בעזרת `tools/render/`.
+
+## מאגר השאלות
+`practice.html` עם `assets/quiz.js` (לפי מנוע התרגול של חדר הלימוד). השאלות נבנות ל-`assets/bank.json` מתוך `content/challenge.txt` ו-`content/facts.txt`.
+`python3 tools/render/pose.py` מייצר את תנוחות היוגה ואת מפת הגוף.

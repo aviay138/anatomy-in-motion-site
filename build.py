@@ -137,7 +137,7 @@ def head(path, title, description):
 <meta name="theme-color" content="#f0ede4">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="אנטומיה">
+<meta name="apple-mobile-web-app-title" content="אנטומיה בתנועה">
 <link rel="icon" href="{up}assets/icon-192.png">
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("{up}sw.js").catch(() => {{}});</script>"""
@@ -145,9 +145,8 @@ def head(path, title, description):
 ICONS = {
     "index.html": ("בית", "M3 11l9-7 9 7M5 10v10h14V10"),
     "glossary.html": ("מילון", "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a1.5 1.5 0 0 0 1.5 1H19v-3M9 8h6"),
-    "practice.html": ("תרגול", "M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h10"),
+    "practice.html": ("שאלות", "M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h10"),
     "yoga.html": ("יוגה", "M12 3a2 2 0 1 0 .01 0M12 9v6M4 9l8 3 8-3M5 20l7-5 7 5"),
-    "questions.html": ("שאלות", "M12 3a9 9 0 1 0 .01 0M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7M12 17h.01"),
 }
 
 def wordmark():
@@ -277,7 +276,7 @@ for (i, n), data in LESSONS.items():
 for i, title, body in UNITS:
     _, idea, move = EXPLORE[str(i)]
     prev = f'<a href="unit-{i-1:02}.html">→ יחידה {i-1}</a>' if i > 1 else "<span></span>"
-    nxt = f'<a href="unit-{i+1:02}.html">יחידה {i+1} ←</a>' if i < 10 else '<a href="../questions.html">לבנק השאלות ←</a>'
+    nxt = f'<a href="unit-{i+1:02}.html">יחידה {i+1} ←</a>' if i < 10 else '<a href="../practice.html">למאגר השאלות ←</a>'
     cards_ = "".join(
         f'<a class="lessoncard" data-lesson="{i}-{n}" href="lesson-{i:02}-{n}.html"><span>{n}</span><div>{LESSONS[i, n]["title"]}<small>שיעור {n}</small></div></a>' for n in (1, 2, 3))
     more = md((ROOT / "content" / f"more-{i:02}.md").read_text(encoding="utf-8"))
@@ -295,18 +294,33 @@ for name in ["start", "about", "explorations"]:
     title, body = read(name)
     page(f"{name}.html", title, f"<h1>{title}</h1>{md(body)}")
 
-def listing(i, title):
-    items = "".join(f"<details><summary>{q[0]}</summary><p>{q[1]}</p></details>" for q in BANK[str(i)])
-    return f'<details class="unitbank" style="{paint(i)}"><summary>יחידה {i}: {title} · 50 שאלות</summary><div class="quiz">{items}</div></details>'
+def practice_bank():
+    """The questions of the practice page: situation questions (hard) and concept questions (easy), all explained."""
+    out = []
+    for (i, n), questions in sorted(HARD.items()):
+        for k, (question, right, *rest) in enumerate(questions):
+            out.append({"id": f"h{i}-{n}-{k}", "l": i, "d": 2, "q": question, "a": [right, *rest[:-1]], "e": rest[-1],
+                        "r": {"u": f"units/lesson-{i:02}-{n}.html", "t": LESSONS[i, n]["title"]}})
+    sections = re.split(r"^## ", (ROOT / "content" / "facts.txt").read_text(encoding="utf-8"), flags=re.M)[1:]
+    for section in sections:
+        number, body = section.split("\n", 1)
+        facts = [line.split("|") for line in body.splitlines() if "|" in line]
+        concept = BANK[number][len(PRACTICE["quiz"][number]):]
+        for k, (question, right, *wrong) in enumerate(concept):
+            term, meaning = next(f for f in facts if (right == f[0] and f[1] in question) or (right == f[1] and f[0] in question))
+            out.append({"id": f"e{number}-{k}", "l": int(number), "d": 1, "q": question, "a": [right, *wrong], "e": f"{term}: {meaning}",
+                        "r": {"u": f"units/unit-{int(number):02}.html", "t": f"יחידה {number}"}})
+    return out
 
-page("questions.html", "מאגר 500 שאלות", "<h1>מאגר 500 שאלות</h1><p>50 שאלות בכל יחידה. פותחים יחידה, ולוחצים על שאלה כדי לראות את התשובה. "
-     'לתרגול עם ניקוד עוברים ל<a href="practice.html">תרגול</a>.</p>' + "".join(listing(i, t) for i, t, _ in UNITS))
-
-options = '<option value="all">כל היחידות</option>' + "".join(f'<option value="{i}">יחידה {i}: {t}</option>' for i, t, _ in UNITS)
-page("practice.html", "תרגול", f"""<h1>תרגול</h1><p>בוחרים נושא ומספר שאלות. השאלות נשלפות באקראי ממאגר של 500.</p>
-<div class="picker"><label>נושא <select id="topic">{options}</select></label>
-<label>שאלות <select id="size"><option>10</option><option selected>20</option><option>50</option></select></label></div>
-<div class="game" id="exam" data-quiz="all" data-size="20"><h3>מבחן</h3></div>""", scripts=True)
+QUESTIONS = practice_bank()
+(ROOT / "assets" / "bank.json").write_text(json.dumps(QUESTIONS, ensure_ascii=False), encoding="utf-8")
+SETTINGS = {"key": "anatomy", "title": "מאגר שאלות", "partWord": "יחידה", "partsLabel": "יחידות",
+            "intro": f"{len(QUESTIONS)} שאלות אמריקאיות, מושגים ומצבים מהחיים. אחרי כל תשובה מופיע הסבר. אפשר לתרגל, או לעשות מבחן ולקבל ציון בסוף.",
+            "parts": {str(i): t for i, t, _ in UNITS}, "bank": "assets/bank.json", "counts": [10, 20, 40, "all"], "defaultCount": 10, "secPerQ": 60}
+page("practice.html", "מאגר שאלות",
+     f'<div id="quizapp" class="quizapp"></div><script>window.QUIZ={json.dumps(SETTINGS, ensure_ascii=False)};</script><script src="assets/quiz.js"></script>')
+(ROOT / "questions.html").write_text('<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><title>מאגר שאלות</title>'
+    '<meta http-equiv="refresh" content="0; url=practice.html"><a href="practice.html">למאגר השאלות</a></html>\n', encoding="utf-8")
 
 def glossary():
     """One alphabetical page of every term in the question banks and flashcards."""
@@ -355,7 +369,7 @@ art.write(ROOT / "assets" / "art")
 yoga_title, yoga_body = read("yoga")
 yoga_html = md(yoga_body).replace('<img alt=', '<img class="pose" width="360" height="280" loading="lazy" alt=')
 page("yoga.html", yoga_title,
-     f'<header class="banner"><p class="kicker">שיעור נוסף</p><h1>{yoga_title}</h1><img src="assets/art/yoga-tree.svg" alt="" width="360" height="280"></header>'
+     f'<header class="banner"><p class="kicker">שיעור נוסף</p><h1>{yoga_title}</h1><img src="assets/art/yoga-tree.webp" alt="" width="800" height="620"></header>'
      f'<div id="read">{yoga_html}</div><section class="practice" id="practice"><h2>מתרגלים</h2>'
      f'<div class="game" data-quiz="yoga" data-size="10"><h3>חידון יוגה: 10 שאלות מתוך 20</h3></div></section>',
      color=11, scripts=True, description="מה קורה בגוף בתנוחות יוגה: נשימה, עקרונות, שרירים, מפרקים, התאמות ורצף לתרגול.")
@@ -407,15 +421,15 @@ page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hi
 <details class="bybody" open><summary>ללמוד לפי אזור בגוף</summary>
 <div class="layers" role="group" aria-label="שכבה בציור הגוף"><button type="button" data-show="bones" aria-pressed="true">עצמות</button><button type="button" data-show="muscles" aria-pressed="false">שרירים</button></div>
 {bodymap.svg("bones")}{bodymap.svg("muscles", hidden=True)}</details>
-<a class="band" href="yoga.html"><div><strong>אנטומיה ביוגה</strong>מה קורה בגוף על המזרן</div><img src="assets/art/yoga-tree.svg" alt="" width="360" height="280"></a>
-<a class="band quizband" href="practice.html"><div><strong>תרגול</strong>שאלות אקראיות, עם ניקוד</div><b>500</b></a>
+<a class="band" href="yoga.html"><div><strong>אנטומיה ביוגה</strong>מה קורה בגוף על המזרן</div><img src="assets/art/yoga-tree.webp" alt="" width="800" height="620"></a>
+<a class="band quizband" href="practice.html"><div><strong>מאגר שאלות</strong>תרגול או מבחן, עם הסברים</div><b>{len(QUESTIONS)}</b></a>
 <button type="button" class="install" id="install">להתקנה כאפליקציה בטלפון</button>
 <p class="installhelp" id="installhelp" hidden><strong>אייפון (Safari):</strong> כפתור השיתוף, ואז "הוספה למסך הבית".<br><strong>אנדרואיד (Chrome):</strong> תפריט שלוש הנקודות, ואז "התקנת האפליקציה" או "הוספה למסך הבית".</p>
 <script>window.TITLES = {json.dumps(titles, ensure_ascii=False)};</script>""", home=True, scripts=True)
 
 
 files = sorted(str(f.relative_to(ROOT)).replace("\\", "/") for pattern in ("*.html", "units/*.html", "assets/*.css", "assets/*.js",
-               "assets/art/*.svg", "assets/art/*.webp", "assets/*.png", "manifest.webmanifest") for f in ROOT.glob(pattern))
+               "assets/art/*.svg", "assets/art/*.webp", "assets/*.png", "assets/bank.json", "manifest.webmanifest") for f in ROOT.glob(pattern))
 version = hashlib.sha1(b"".join((ROOT / f).read_bytes() for f in files)).hexdigest()[:10]
 (ROOT / "sw.js").write_text(f"""// Written by build.py. Network first, cached copy when offline.
 const CACHE = "anatomy-{version}";

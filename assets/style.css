@@ -40,8 +40,6 @@ footer a{color:var(--muted)}
 .layers button[data-show=muscles][aria-pressed=true]{background:var(--muscles)}
 .bodymap{display:block;width:100%;max-width:350px;height:auto;margin:0 auto}
 .region{cursor:pointer;outline:none}
-.region:hover rect,.region:focus-visible rect{filter:brightness(1.12)}
-.region:focus-visible rect{stroke:var(--sun);stroke-width:4}
 .ends{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .ends a{display:block;background:var(--move);color:#fff;text-decoration:none;font-weight:700;border-radius:16px;padding:12px;line-height:1.35}
 .resume{display:block;margin-top:14px;background:var(--sun);color:var(--ink);text-decoration:none;border-radius:20px;padding:14px 18px}
@@ -325,3 +323,68 @@ footer .credit{flex-basis:100%;margin:0;font-size:12px;color:var(--muted)}
 .dictlink{display:block;margin-top:18px;padding:12px 16px;background:#7a2fd0;color:#fff;text-decoration:none;border:2px solid var(--line);box-shadow:-5px 5px 0 var(--line)}
 .dictlink strong{display:block;font:700 36px/1 var(--display)}
 .tabs a:nth-child(5) svg{color:#c98a00}.tabs a[aria-current]:nth-child(5) svg{color:#171613}
+
+/* ---------- question bank (same flow as the study room) ---------- */
+.quizapp [hidden]{display:none!important}
+.quizapp .panel{border:2px solid var(--line);background:var(--card);padding:16px;display:flex;flex-direction:column;gap:18px;margin:16px 0}
+.quizapp .field{display:flex;flex-direction:column;gap:8px}
+.quizapp .fieldhead,.quizapp .row,.quizapp .chips,.quizapp .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.quizapp .label{font-weight:700;color:var(--muted);font-size:14px}
+.quizapp .chip{position:relative}
+.quizapp .chip input{position:absolute;opacity:0;inset:0}
+.quizapp .chip>span{display:inline-block;padding:7px 13px;border:2px solid var(--line);cursor:pointer;font-size:15px;line-height:1.4}
+.quizapp .chip input:checked+span{background:var(--ink);color:var(--paper)}
+.quizapp .chip input:focus-visible+span{outline:3px solid #03b2a8}
+.quizapp .qmodes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.quizapp .mode>span{display:flex;flex-direction:column;height:100%}
+.quizapp .mode small{font-size:13px;opacity:.85}
+.quizapp button{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px}
+.quizapp button.primary{background:#03b2a8;color:#171613;font-weight:700}
+.quizapp button:disabled{opacity:.45;cursor:default}
+.quizapp .mini{padding:2px 10px;font-size:13px}
+.quizapp .spacer{flex:1}
+.quizapp .summary,.quizapp .note{color:var(--muted);font-size:14px}
+.quizapp .bar{height:8px;background:var(--paper);border:1px solid var(--line)}
+.quizapp .bar i{display:block;height:100%;background:#03b2a8}
+.quizapp .tag{border:1px solid var(--line);padding:1px 9px;font-size:13px}
+.quizapp .q{font-weight:700;font-size:20px;line-height:1.45;margin:0}
+.quizapp .opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.quizapp .opt{width:100%;text-align:start;display:flex;gap:12px;align-items:flex-start;min-height:50px;line-height:1.5}
+.quizapp .opt .k{flex:none;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:13px}
+.quizapp .opt.sel{background:rgba(3,178,168,.2)}
+.quizapp .opt.ok{background:#d9f5e3;color:#0e3b22;border-color:#1f9d55;opacity:1}
+.quizapp .opt.no{background:#fde0da;color:#5a140b;border-color:#e0442a;opacity:1}
+.quizapp .opt:disabled:not(.ok):not(.no){opacity:.6}
+.quizapp .explain{border-inline-start:5px solid #1f9d55;background:#d9f5e3;color:#0e3b22;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.quizapp .explain.wrong{border-color:#e0442a;background:#fde0da;color:#5a140b}
+.quizapp .why{font-size:13px;font-weight:700}
+.quizapp .exptext{white-space:pre-line}
+.quizapp .reflink{align-self:flex-start;border:2px solid currentColor;color:inherit;font-weight:700;text-decoration:none;padding:8px 12px}
+.quizapp .navbar{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:4;background:var(--card);margin-inline:-16px;padding:10px 16px;border-top:2px solid var(--line)}
+.quizapp .navbar button{flex:1 1 28%;min-height:46px;padding-inline:8px}
+.quizapp .navbar .spacer,.quizapp .kbd{display:none}
+.quizapp .finish.warn{border-color:#e0442a;color:#e0442a}
+.quizapp .dots{display:flex;flex-wrap:wrap;gap:5px}
+.quizapp .dot{width:32px;height:32px;padding:0;font-size:12px}
+.quizapp .dot.done{background:rgba(3,178,168,.25)}
+.quizapp .dot.ok{background:#d9f5e3;color:#0e3b22}
+.quizapp .dot.no{background:#fde0da;color:#5a140b}
+.quizapp .dot.cur{outline:3px solid #03b2a8}
+.quizapp .dot.flag{text-decoration:underline}
+.quizapp .score{display:flex;gap:12px;align-items:baseline}
+.quizapp .big{font:700 70px/1 var(--display)}
+.quizapp table{width:100%;border-collapse:collapse;font-size:14px}
+.quizapp th,.quizapp td{text-align:start;padding:7px 5px;border-bottom:1px solid var(--line)}
+.quizapp .review{display:flex;flex-direction:column;gap:12px}
+.quizapp .ritem{border:2px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:6px}
+.quizapp .rq{font-weight:700}
+.quizapp .exp{color:var(--muted);font-size:15px}
+.big .quizapp .q,.big .quizapp .opt{font-size:22px}
+@media (max-width:480px){.quizapp .qmodes{grid-template-columns:1fr}}
+.band img{object-fit:cover}
+img.pose{background:none;aspect-ratio:800/620}
+.bodymap{background:none;max-width:420px}
+.region text{pointer-events:none}
+.region .hit{fill:transparent}
+.region:hover .pill,.region:focus-visible .pill{filter:brightness(1.2)}
+.region:focus-visible .pill{stroke:#ffc62b;stroke-width:4}
