@@ -153,8 +153,9 @@ for i, title, body in UNITS:
     page(f"units/unit-{i:02}.html", title,
          f'<header class="banner"><p class="kicker">יחידה {i} מתוך 10</p><h1>{title}</h1>'
          f'<img src="../assets/art/unit-{i:02}.svg" alt="ציור סכמטי: {title}" width="360" height="280"></header>'
-         f'<nav class="jump"><a href="#read">קוראים</a><a href="#media">צופים ותלת מימד</a><a href="#practice">מתרגלים</a></nav>'
+         f'<nav class="jump"><a href="#read">קוראים</a><a href="#more">הרחבה</a><a href="#media">צופים ותלת מימד</a><a href="#practice">מתרגלים</a></nav>'
          f'<div id="read">{videos(md(body))}</div>'
+         f'<section class="more" id="more"><h2>הרחבה: טבלאות וסיכום</h2>{md((ROOT / "content" / f"more-{i:02}.md").read_text(encoding="utf-8"))}</section>'
          f'<section class="explore"><h2>חקירה בתנועה</h2><p><strong>{idea}.</strong> {move}.</p>'
          f'<p class="note">לאט, בטווח קטן ובלי כאב.</p></section>'
          f'{media(i, body)}{KNEE_CHECK if i == 3 else ""}{practice(i)}{quiz(i)}<nav class="pager">{prev}{nxt}</nav>',
@@ -186,7 +187,7 @@ def plain(text):
     return " ".join(re.sub(r"[#*|\[\]]", " ", text).split())
 
 cards = "".join(
-    f'<article class="ana-unit" style="{paint(i)}" data-unit="{i}" data-search="{html.escape(" ".join([t, META[i-1]["summary"], META[i-1]["keywords"], plain(body)]))}">'
+    f'<article class="ana-unit" style="{paint(i)}" data-unit="{i}" data-search="{html.escape(" ".join([t, META[i-1]["summary"], META[i-1]["keywords"], plain(body), plain((ROOT / "content" / f"more-{i:02}.md").read_text(encoding="utf-8"))]))}">'
     f'<img src="assets/art/unit-{i:02}.svg" alt="" width="360" height="280" loading="lazy"><div class="ana-unit-meta"><span dir="ltr">{i:02}</span><span class="best"></span></div>'
     f'<h3><a href="units/unit-{i:02}.html">{t}</a></h3><p>{META[i-1]["summary"]}</p></article>'
     for i, t, body in UNITS)

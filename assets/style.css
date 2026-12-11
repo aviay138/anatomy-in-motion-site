@@ -91,3 +91,6 @@ iframe.viewer{aspect-ratio:3/4;background:#fff}
 .picker{display:flex;flex-wrap:wrap;gap:12px}
 .picker select{font:inherit;padding:8px;border-radius:10px;border:2px solid var(--ana-ink);max-width:100%;background:#fff}
 @media (max-width:760px){.ana-grid{grid-template-columns:minmax(0,1fr)}.ana-notes{grid-template-columns:minmax(0,1fr)}}
+.more{margin-top:36px;border-top:4px solid var(--c);padding-top:4px}
+.more h3{color:var(--c);font-size:19px;margin:24px 0 8px}
+.more table{font-size:14px}
