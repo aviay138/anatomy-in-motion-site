@@ -2,7 +2,7 @@
 
 ### שרירים שמזיזים את השכמה
 
-[מודל תלת מימד: השרירים שמחברים את היד לגו](https://caskanatomy.info/open3dviewer/?model=upper-limb-axio-appendicular-muscles)
+[מודל תלת מימד: השרירים שמחברים את היד לגוף](https://caskanatomy.info/open3dviewer/?model=upper-limb-axio-appendicular-muscles)
 
 - **טרפז:** יריעה גדולה מבסיס הגולגולת עד אמצע הגב. החלק העליון מרים את השכמה, האמצעי מקרב והתחתון מוריד. [איור](https://rad.uw.edu/muscle-atlas/trapezius)
 - **מעוינים:** בין השדרה לשכמה, מקרבים אותה. [איור](https://rad.uw.edu/muscle-atlas/rhomboid-major-and-minor)

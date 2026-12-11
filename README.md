@@ -28,3 +28,5 @@ python build.py
 ## עיצוב
 
 `assets/style.css` ו-`assets/fonts.css` הם קבצי העיצוב בשימוש. `bodymap.py` מצייר את מפת הגוף בדף הבית. הצבע מסמן מערכת: ירוק ליסודות ולתנועה, כחול לעצמות, ארגמן לשרירים, סגול ליוגה.
+
+איורי היחידות (`assets/art/unit-*.webp`) מרונדרים ממודלים של BodyParts3D (CC BY-SA 2.1 JP) בעזרת `tools/render/`.

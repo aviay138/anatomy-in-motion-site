@@ -268,3 +268,46 @@ details.think{margin-top:12px}
 details.think>summary{cursor:pointer;font-weight:700;min-height:44px}
 .confetti{position:fixed;top:-12px;width:9px;height:16px;z-index:20;pointer-events:none;animation:fall 1.9s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(700deg)}}
+
+/* logo, dancer and the opening */
+.brand{display:flex;align-items:center;gap:6px;font-size:26px}
+.brand img{width:46px;height:36px}
+.brand b{color:#c4164d}
+:root[data-theme=dark] .brand b{color:#ff7aa6}
+.logo{margin:0;font-family:var(--display);font-weight:700;line-height:.85;text-align:center}
+.logo .w1{display:block;font-size:clamp(82px,25vw,170px);white-space:nowrap}
+.logo .w1 i{display:inline-block;font-style:normal;color:#2b45e8;-webkit-text-stroke:3px #171613;paint-order:stroke fill;text-shadow:-4px 4px 0 #171613;transform:rotate(calc((var(--k) - 3)*2deg));animation:drop .6s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(var(--k)*70ms)}
+.logo .w1 i:nth-child(5n+2){color:#c4164d}.logo .w1 i:nth-child(5n+3){color:#03b2a8}.logo .w1 i:nth-child(5n+4){color:#ffc62b}.logo .w1 i:nth-child(5n+5){color:#7a2fd0}
+.logo .w2{display:inline-block;margin-top:6px;padding:4px 22px 8px;font-size:clamp(58px,17vw,112px);background:#ff6f9f;color:#171613;border:3px solid #171613;border-radius:99px;transform:rotate(-3deg);box-shadow:-5px 6px 0 #171613}
+@keyframes drop{from{opacity:0;translate:0 -40px}}
+.ana-hero{text-align:center;padding-top:22px}
+.ana-hero .ana-outline{display:none}
+.ana-hero .dancer{display:block;width:100%;max-width:380px;margin:12px auto 0}
+.ana-stamp{top:auto;bottom:210px;inset-inline-end:auto;inset-inline-start:0;z-index:1}
+.ana-intro{margin:4px auto 14px;font-size:18px}
+.dancer .hop{animation:hop .62s ease-in-out infinite alternate}
+.dancer .arml{animation:arml 1.24s ease-in-out infinite alternate}.dancer .arml2{animation:fore 1.24s ease-in-out infinite alternate}
+.dancer .armr{animation:armr 1.24s ease-in-out infinite alternate}.dancer .armr2{animation:fore 1.24s ease-in-out infinite alternate-reverse}
+.dancer .legl{animation:legl 1.24s ease-in-out infinite alternate}.dancer .legl2{animation:knee 1.24s ease-in-out infinite alternate}
+.dancer .legr{animation:legr 1.24s ease-in-out infinite alternate}.dancer .legr2{animation:knee 1.24s ease-in-out infinite alternate-reverse}
+.dancer .head{animation:nod 1.24s ease-in-out infinite alternate}
+.dancer .ball{animation:float 2.4s ease-in-out infinite alternate}.dancer .b2{animation-delay:-.8s}.dancer .b3{animation-delay:-1.5s}.dancer .b4{animation-delay:-.4s}
+@keyframes hop{from{transform:translateY(6px)}to{transform:translateY(-8px)}}
+@keyframes arml{from{transform:rotate(-28deg)}to{transform:rotate(34deg)}}
+@keyframes armr{from{transform:rotate(30deg)}to{transform:rotate(-34deg)}}
+@keyframes fore{from{transform:rotate(-30deg)}to{transform:rotate(35deg)}}
+@keyframes legl{from{transform:rotate(30deg)}to{transform:rotate(-4deg)}}
+@keyframes legr{from{transform:rotate(4deg)}to{transform:rotate(-30deg)}}
+@keyframes knee{from{transform:rotate(-8deg)}to{transform:rotate(28deg)}}
+@keyframes nod{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes float{from{transform:translate(0,-9px)}to{transform:translate(0,11px)}}
+.splash{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:#f0ede4;color:#171613;transition:opacity .45s,transform .45s;cursor:pointer}
+.splash.bye{opacity:0;transform:scale(1.06);pointer-events:none}
+.splash .dancer{width:min(100%,420px,60vh)}
+.splash button{border:3px solid #171613;border-radius:99px;background:#ffc62b;color:#171613;padding:12px 28px;font-weight:700;font-size:19px;box-shadow:-4px 5px 0 #171613;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.dancer *,.logo .w1 i{animation:none!important}}
+/* realistic pictures */
+.ana-unit>img{height:auto;aspect-ratio:800/620;padding:0}
+.banner img{background:none}
+footer .credit{flex-basis:100%;margin:0;font-size:12px;color:var(--muted)}
+.ana-unit>img{object-fit:cover}

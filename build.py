@@ -149,6 +149,11 @@ ICONS = {
     "questions.html": ("שאלות", "M12 3a9 9 0 1 0 .01 0M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7M12 17h.01"),
 }
 
+def wordmark():
+    """Playful letters for the logo; screen readers get the plain name."""
+    first = "".join(f'<i style="--k:{k}">{ch}</i>' for k, ch in enumerate("אנטומיה"))
+    return f'<span class="w1" aria-hidden="true">{first}</span><span class="w2" aria-hidden="true">בתנועה</span>'
+
 def page(path, title, main, home=False, color=None, scripts=False, description=ABOUT, back=None):
     up = "../" if "/" in path else ""
     tabs = "".join(
@@ -170,11 +175,11 @@ def page(path, title, main, home=False, color=None, scripts=False, description=A
 </head>
 <body{style} class="{"home" if home else "inner"}">
 <a class="skip" href="#content">לדלג לתוכן</a>
-<header class="top"><a class="brand" href="{up}index.html">{SITE}</a><div class="tools">{back_link}<button type="button" class="theme">מצב כהה</button></div></header>
+<header class="top"><a class="brand" href="{up}index.html"><img src="{up}assets/art/hero.svg" alt="" width="46" height="36"><span>אנטומיה <b>בתנועה</b></span></a><div class="tools">{back_link}<button type="button" class="theme">מצב כהה</button></div></header>
 <main class="wrap" id="content">
 {main}
 </main>
-<footer><a href="{up}start.html">מתחילים כאן</a><a href="{up}explorations.html">חקירות בתנועה</a><a href="{up}about.html">על האתר והמקורות</a></footer>
+<footer><p class="credit">איורי העצמות והשרירים: <a href="https://github.com/Kevin-Mattheus-Moerman/BodyParts3D">BodyParts3D</a>, © Database Center for Life Science, ברישיון <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 JP</a>, בצביעה שלנו.</p><a href="{up}start.html">מתחילים כאן</a><a href="{up}explorations.html">חקירות בתנועה</a><a href="{up}about.html">על האתר והמקורות</a></footer>
 <nav class="tabs" aria-label="ניווט ראשי">{tabs}</nav>
 {js}</body>
 </html>
@@ -259,7 +264,7 @@ for (i, n), data in LESSONS.items():
     page(f"units/lesson-{i:02}-{n}.html", data["title"],
          f'<div class="progress" aria-hidden="true"></div><header class="banner"><div class="steps">{steps}</div>'
          f'<p class="kicker">שיעור {n} מתוך 3, כ-{minutes} דקות קריאה</p>'
-         f'<h1>{data["title"]}</h1><img src="../assets/art/unit-{i:02}.svg" alt="" width="360" height="280"></header>'
+         f'<h1>{data["title"]}</h1><img src="../assets/art/unit-{i:02}.webp" alt="" width="800" height="620"></header>'
          f'<div class="reading"><button type="button" class="bigger">אותיות גדולות</button><button type="button" class="speak">להקריא לי</button></div><p class="speaknote" role="status"></p><div class="modes" role="group" aria-label="דרך הלמידה"><button type="button" data-mode="all" aria-pressed="true">קריאה רציפה</button><button type="button" data-mode="steps" aria-pressed="false">צעד אחר צעד</button></div>'
          f'<aside class="simple"><h2>בשתי מילים</h2><p>{INTRO[i, n]}</p></aside>'
          f'<div id="read">{videos(md(text))}</div>{lesson_media(data, text)}{KNEE_CHECK if (i, n) == (3, 3) else ""}'
@@ -277,7 +282,7 @@ for i, title, body in UNITS:
     more = md((ROOT / "content" / f"more-{i:02}.md").read_text(encoding="utf-8"))
     page(f"units/unit-{i:02}.html", title,
          f'<header class="banner"><p class="kicker">יחידה {i} מתוך 10</p><h1>{title}</h1>'
-         f'<img src="../assets/art/unit-{i:02}.svg" alt="ציור סכמטי: {title}" width="360" height="280"></header>'
+         f'<img src="../assets/art/unit-{i:02}.webp" alt="הדמיה אנטומית: {title}" width="800" height="620"></header>'
          f'<h2>שלושה שיעורים</h2><p><a class="ana-button primary" href="lesson-{i:02}-1.html#steps">ללמוד את הנושא צעד אחר צעד</a></p><div class="lessons">{cards_}</div>'
          f'<details class="more" id="more"><summary>דף סיכום וטבלאות של היחידה</summary>{more}</details>'
          f'<section class="explore"><h2>חקירה בתנועה</h2><p><strong>{idea}.</strong> {move}.</p>'
@@ -327,7 +332,7 @@ def card(i, t, body):
     lessons = "".join(
         f'<li><a class="lessonlink" data-lesson="{i}-{n}" href="units/lesson-{i:02}-{n}.html"><span>{n}</span>{LESSONS[i, n]["title"]}</a></li>' for n in (1, 2, 3))
     return (f'<article class="ana-unit" style="{paint(i)}" data-unit="{i}" data-search="{html.escape(search)}">'
-            f'<img src="assets/art/unit-{i:02}.svg" alt="" width="360" height="280" loading="lazy">'
+            f'<img src="assets/art/unit-{i:02}.webp" alt="" width="800" height="620" loading="lazy">'
             f'<p class="meta"><span class="num">יחידה {i}</span><span class="best"></span></p>'
             f'<h3><a href="units/unit-{i:02}.html">{t}</a></h3><ol>{lessons}</ol>'
             f'<a class="ana-button" href="units/lesson-{i:02}-1.html#steps">צעד אחר צעד</a></article>')
@@ -335,9 +340,26 @@ def card(i, t, body):
 cards = "".join(card(*u) for u in UNITS)
 titles = {f"{i}-{n}": data["title"] for (i, n), data in LESSONS.items()}
 
-page("index.html", "חדר הלימוד", f"""<header class="ana-hero">
+page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hidden>
+{art.dancer()}
+<p class="logo" role="img" aria-label="{SITE}">{wordmark()}</p>
+<button type="button">יאללה, נכנסים</button>
+</div>
+<script>
+(() => {{
+  const box = document.getElementById("splash");
+  try {{ if (sessionStorage.getItem("hello")) return; sessionStorage.setItem("hello", "1"); }} catch (e) {{ return; }}
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  box.hidden = false;
+  const close = () => {{ box.classList.add("bye"); setTimeout(() => box.remove(), 500); }};
+  box.addEventListener("click", close);
+  setTimeout(close, 3800);
+}})();
+</script>
+<header class="ana-hero">
 <p class="ana-stamp">30<br>שיעורים</p>
-<h1><span>אנטומיה</span><span class="ana-outline">בתנועה</span></h1>
+<h1 class="logo" aria-label="{SITE}">{wordmark()}</h1>
+{art.dancer()}
 <p class="ana-intro">עשר יחידות, שלושה שיעורים בכל אחת. אפשר לקרוא ברצף או להתקדם צעד אחר צעד.</p>
 <input class="search" id="q" type="search" aria-label="חיפוש בנושאי הלימוד" placeholder="מה לחפש? למשל ברך או נשימה">
 </header>
@@ -354,7 +376,7 @@ page("index.html", "חדר הלימוד", f"""<header class="ana-hero">
 
 
 files = sorted(str(f.relative_to(ROOT)).replace("\\", "/") for pattern in ("*.html", "units/*.html", "assets/*.css", "assets/*.js",
-               "assets/art/*.svg", "assets/*.png", "manifest.webmanifest") for f in ROOT.glob(pattern))
+               "assets/art/*.svg", "assets/art/*.webp", "assets/*.png", "manifest.webmanifest") for f in ROOT.glob(pattern))
 version = hashlib.sha1(b"".join((ROOT / f).read_bytes() for f in files)).hexdigest()[:10]
 (ROOT / "sw.js").write_text(f"""// Written by build.py. Network first, cached copy when offline.
 const CACHE = "anatomy-{version}";
