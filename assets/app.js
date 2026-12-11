@@ -27,14 +27,30 @@
     return box.appendChild(el("div"));
   };
 
+  // A short burst of confetti for a good result.
+  function party() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const colors = ["#2b45e8", "#c4164d", "#03b2a8", "#ffc62b", "#7a2fd0", "#ff6f9f"];
+    for (let k = 0; k < 60; k++) {
+      const bit = el("i", "confetti");
+      bit.style.cssText = `left:${Math.random() * 100}vw;background:${colors[k % colors.length]};animation-delay:${Math.random() * .5}s`;
+      document.body.append(bit);
+      setTimeout(() => bit.remove(), 2600);
+    }
+  }
+
   function quiz(box) {
     const unit = box.dataset.quiz;
-    const pool = unit === "all" ? Object.values(BANK).flat() : unit === "yoga" ? YOGA : BANK[unit];
+    const hard = unit in HARD;
+    const pool = hard ? HARD[unit] : unit === "all" ? Object.values(BANK).flat() : unit === "yoga" ? YOGA : BANK[unit];
+    const key = unit.startsWith("c-") ? unit.slice(2) : unit;
+    let streak = 0;
     const questions = shuffle(pool).slice(0, Number(box.dataset.size));
     const area = body(box);
     let index = 0, score = 0;
     const ask = () => {
       const [question, right, ...wrong] = questions[index];
+      const why = hard ? wrong.pop() : "";
       area.textContent = "";
       const bar = area.appendChild(el("div", "bar"));
       bar.appendChild(el("i")).style.width = (100 * index / questions.length) + "%";
@@ -50,19 +66,22 @@
       const choices = shuffle([right, ...wrong]).map(text => area.appendChild(button("choice", text, event => {
         const ok = text === right;
         if (ok) score++;
+        streak = ok ? streak + 1 : 0;
         choices.forEach(c => { c.disabled = true; if (c.textContent === right) c.classList.add("good"); });
         if (!ok) event.currentTarget.classList.add("bad");
-        note.textContent = ok ? "נכון!" : "לא בדיוק. התשובה: " + right;
+        note.textContent = ok ? (streak > 2 ? `נכון! ${streak} ברצף 🔥` : "נכון! 🎯") : "כמעט. התשובה: " + right;
+        if (why) note.after(el("p", "why", why));
         next.hidden = false;
       })));
       area.append(note, next);
     };
     const finish = () => {
       const percent = Math.round(100 * score / questions.length);
-      if (unit !== "all" && percent > load("best-" + unit)) save("best-" + unit, percent);
+      if (unit !== "all" && percent > load("best-" + key)) save("best-" + key, percent);
+      if (percent >= 75) party();
       area.textContent = "";
       area.appendChild(el("p", "result", `${score} מתוך ${questions.length}`));
-      area.appendChild(el("p", "", percent >= 80 ? "מעולה, החומר יושב." : percent >= 50 ? "בדרך הנכונה. עוד סיבוב אחד." : "כדאי לקרוא שוב ולנסות עוד פעם."));
+      area.appendChild(el("p", "", percent === 100 ? "מושלם! 🏆" : percent >= 75 ? "מעולה, החומר יושב. 🎉" : percent >= 50 ? "בדרך הנכונה. עוד סיבוב אחד. 💪" : "אלה שאלות קשות. קוראים שוב ומנסים עוד פעם. 🌱"));
       area.appendChild(button("next", "סיבוב חדש", () => quiz(box)));
     };
     ask();
@@ -287,6 +306,68 @@
     }));
     on = location.hash === "#steps" || read("mode") === "steps";
     paint();
+  }
+
+  const bigger = document.querySelector(".bigger");
+  if (bigger) {
+    const set = on => { document.body.classList.toggle("big", on); bigger.setAttribute("aria-pressed", on); };
+    set(!!load("big"));
+    bigger.addEventListener("click", () => {
+      const on = !document.body.classList.contains("big");
+      save("big", on ? 1 : 0);
+      set(on);
+    });
+  }
+
+  const speak = document.querySelector(".speak");
+  if (speak) {
+    const synth = window.speechSynthesis;
+    const note = document.querySelector(".speaknote");
+    if (!synth) speak.hidden = true;
+    else {
+      synth.getVoices();
+      let talking = false;
+      const stop = () => { talking = false; synth.cancel(); speak.textContent = "להקריא לי"; };
+      speak.addEventListener("click", () => {
+        if (talking) return stop();
+        const voice = synth.getVoices().find(v => /^(he|iw)/i.test(v.lang));
+        if (!voice && synth.getVoices().length) { note.textContent = "לא מצאתי במכשיר הזה קול בעברית."; return; }
+        const parts = [...document.querySelectorAll("#read h3, #read p, #read li")].filter(n => n.offsetParent).map(n => n.textContent);
+        synth.cancel();
+        parts.forEach((text, k) => {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "he-IL";
+          if (voice) u.voice = voice;
+          if (k === parts.length - 1) u.onend = stop;
+          synth.speak(u);
+        });
+        talking = true;
+        speak.textContent = "להפסיק הקראה";
+      });
+      addEventListener("pagehide", () => synth.cancel());
+      document.querySelectorAll(".stepnav button, .modes button").forEach(b => b.addEventListener("click", stop));
+    }
+  }
+
+  const reading = document.getElementById("read");
+  if (reading && window.CARDS) {
+    const unit = Number((location.pathname.match(/lesson-(\d+)/) || [])[1]);
+    const meaning = new Map(Object.values(CARDS).flat());
+    (CARDS[unit] || []).forEach(([t, m]) => meaning.set(t, m));
+    reading.querySelectorAll("strong").forEach(word => {
+      const text = word.textContent.trim().replace(/[:.]$/, "");
+      const found = meaning.get(text) || meaning.get(text.replace(/^ה/, ""));
+      if (!found) return;
+      const b = button("term-tip", word.textContent, () => {
+        const block = word.closest("p, li, h3");
+        const open = block.nextElementSibling;
+        if (open && open.className === "tip") return open.remove();
+        const tip = el(block.tagName === "LI" ? "li" : "p", "tip", `${text}: ${found}`);
+        block.after(tip);
+      });
+      word.textContent = "";
+      word.append(b);
+    });
   }
 
   const install = document.getElementById("install");

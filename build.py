@@ -91,9 +91,26 @@ def media(i, text):
     return (f'<section class="media" id="media">{watch}<h2>מסובבים בתלת מימד</h2><div class="models">{models}</div>'
             '<p class="note">המודלים: Open 3D Model, ברישיון CC BY-SA. אם מודל לא נטען כאן, פותחים אותו בחלון מלא.</p></section>')
 
+def challenge():
+    """content/challenge.txt: '## unit-lesson', '> plain words', then question|right|wrong|wrong|wrong|why."""
+    intro, hard, key = {}, {}, None
+    for line in (ROOT / "content" / "challenge.txt").read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            key = tuple(int(x) for x in line[3:].split("-"))
+        elif line.startswith("> "):
+            intro[key] = line[2:]
+        elif line.strip():
+            row = line.split("|")
+            assert len(row) == 6 and len(set(row[1:5])) == 4, line
+            hard.setdefault(key, []).append(row)
+    assert len(intro) == len(hard) == 30 and all(len(v) == 4 for v in hard.values())
+    return intro, hard
+
+INTRO, HARD = challenge()
+
 def practice(i):
     return (f'<section class="practice" id="practice"><h2>מתרגלים</h2>'
-            f'<div class="game" data-quiz="{i}" data-size="10"><h3>חידון: 10 שאלות מתוך 50</h3></div>'
+            f'<div class="game" data-quiz="c-{i}" data-size="12"><h3>אתגר היחידה: 12 שאלות</h3></div>'
             f'<div class="game" data-match="{i}"><h3>משחק התאמה</h3></div>'
             f'<div class="game" data-cards="{i}"><h3>כרטיסיות</h3></div></section>')
 
@@ -152,8 +169,9 @@ def page(path, title, main, home=False, color=None, scripts=False, description=A
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
 <body{style} class="{"home" if home else "inner"}">
+<a class="skip" href="#content">לדלג לתוכן</a>
 <header class="top"><a class="brand" href="{up}index.html">{SITE}</a><div class="tools">{back_link}<button type="button" class="theme">מצב כהה</button></div></header>
-<main class="wrap">
+<main class="wrap" id="content">
 {main}
 </main>
 <footer><a href="{up}start.html">מתחילים כאן</a><a href="{up}explorations.html">חקירות בתנועה</a><a href="{up}about.html">על האתר והמקורות</a></footer>
@@ -242,11 +260,13 @@ for (i, n), data in LESSONS.items():
          f'<div class="progress" aria-hidden="true"></div><header class="banner"><div class="steps">{steps}</div>'
          f'<p class="kicker">שיעור {n} מתוך 3, כ-{minutes} דקות קריאה</p>'
          f'<h1>{data["title"]}</h1><img src="../assets/art/unit-{i:02}.svg" alt="" width="360" height="280"></header>'
-         f'<div class="modes" role="group" aria-label="דרך הלמידה"><button type="button" data-mode="all" aria-pressed="true">קריאה רציפה</button><button type="button" data-mode="steps" aria-pressed="false">צעד אחר צעד</button></div>'
+         f'<div class="reading"><button type="button" class="bigger">אותיות גדולות</button><button type="button" class="speak">להקריא לי</button></div><p class="speaknote" role="status"></p><div class="modes" role="group" aria-label="דרך הלמידה"><button type="button" data-mode="all" aria-pressed="true">קריאה רציפה</button><button type="button" data-mode="steps" aria-pressed="false">צעד אחר צעד</button></div>'
+         f'<aside class="simple"><h2>בשתי מילים</h2><p>{INTRO[i, n]}</p></aside>'
          f'<div id="read">{videos(md(text))}</div>{lesson_media(data, text)}{KNEE_CHECK if (i, n) == (3, 3) else ""}'
-         f'<section class="quiz"><h2>בדקו את עצמכם</h2>{checks}</section>'
+         f'<section class="challenge"><h2>האתגר</h2><div class="game" data-quiz="l-{i}-{n}" data-size="4"><h3>4 שאלות, תשובה אחת נכונה</h3></div>'
+         f'<details class="think"><summary>עוד שאלות למחשבה</summary><div class="quiz">{checks}</div></details></section>'
          f'<button type="button" class="donebtn" data-lesson="{i}-{n}" aria-pressed="false">סיימתי את השיעור</button>'
-         f'<p><a href="unit-{i:02}.html#practice">חידון, התאמה וכרטיסיות של היחידה</a></p><nav class="pager">{prev}{nxt}</nav>',
+         f'<p><a href="unit-{i:02}.html#practice">אתגר היחידה, משחק התאמה וכרטיסיות</a></p><nav class="pager">{prev}{nxt}</nav>',
          color=i, scripts=True, description=f"שיעור {n} ביחידה {i}: {META[i-1]['title']}", back=(f"units/unit-{i:02}.html", META[i-1]["title"]))
 for i, title, body in UNITS:
     _, idea, move = EXPLORE[str(i)]
@@ -284,7 +304,9 @@ page("practice.html", "תרגול", f"""<h1>תרגול</h1><p>בוחרים נו�
 
 (ROOT / "assets" / "data.js").write_text("window.BANK=" + json.dumps(BANK, ensure_ascii=False) + ";\nwindow.CARDS="
     + json.dumps(PRACTICE["cards"], ensure_ascii=False) + ";\nwindow.YOGA="
-    + json.dumps(json.loads((ROOT / "content" / "yoga-quiz.json").read_text(encoding="utf-8")), ensure_ascii=False) + ";\n", encoding="utf-8")
+    + json.dumps(json.loads((ROOT / "content" / "yoga-quiz.json").read_text(encoding="utf-8")), ensure_ascii=False) + ";\nwindow.HARD="
+    + json.dumps({**{f"l-{i}-{n}": v for (i, n), v in HARD.items()},
+                  **{f"c-{i}": HARD[i, 1] + HARD[i, 2] + HARD[i, 3] for i in range(1, 11)}}, ensure_ascii=False) + ";\n", encoding="utf-8")
 art.write(ROOT / "assets" / "art")
 
 yoga_title, yoga_body = read("yoga")
