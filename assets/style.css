@@ -1,0 +1,28 @@
+/* Content pages, on top of the skeleton design in skeleton.css */
+.ana-home{color:var(--ana-ink)!important;font-weight:700;text-decoration:none!important}
+a.ana-button{display:inline-flex;align-items:center;color:var(--ana-ink)!important;text-decoration:none!important}
+a.ana-button[aria-current]{background:var(--ana-teal)}
+.ana-unit[hidden]{display:none}
+.ana-unit h3 a{color:var(--ana-ink);text-decoration:none}
+.ana-unit{position:relative}
+.ana-unit h3 a::after{content:"";position:absolute;inset:0}
+.ana-unit:hover{background:#e4e1d6}
+.ana-page{max-width:720px;margin:0 auto;padding-block:24px 30px;font-size:17px;line-height:1.75}
+.ana-page h1{font:700 clamp(52px,11vw,96px)/.95 AnaKarantina,Arial,sans-serif;margin:4px 0 20px}
+.ana-page h2{font:700 clamp(35px,6vw,48px)/1 AnaKarantina,Arial,sans-serif;margin:36px 0 10px}
+.ana-page>h3{font-size:19px;margin:30px 0 8px;padding-top:12px;border-top:2px solid var(--ana-ink)}
+.kicker{margin:0;font-size:13px;font-weight:700;color:var(--ana-muted)}
+.videos{display:grid;gap:14px}
+figure{margin:0}
+iframe{width:100%;aspect-ratio:16/9;border:2px solid var(--ana-ink);box-sizing:border-box;background:#000}
+figcaption{font-size:13px;color:var(--ana-muted)}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--ana-ink);padding:8px;text-align:start;vertical-align:top;overflow-wrap:normal}
+.try,.explore{border:2px solid var(--ana-ink);box-shadow:-3px 3px 0 var(--ana-ink);padding:12px 14px}
+.explore{margin-top:36px}.explore h2{margin-top:0}
+.note{font-size:14px;color:var(--ana-muted)}
+.quiz details{border:2px solid var(--ana-ink);padding:10px 12px;margin:8px 0}
+.quiz summary{cursor:pointer;font-weight:700}
+.quiz details p{margin:6px 0 0}
+.pager{display:flex;justify-content:space-between;margin-top:36px;font-weight:700}
