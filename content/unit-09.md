@@ -4,42 +4,42 @@
 
 [מודל תלת מימד: השרירים שמחברים את היד לגוף](https://caskanatomy.info/open3dviewer/?model=upper-limb-axio-appendicular-muscles)
 
-- **טרפז:** יריעה גדולה מבסיס הגולגולת עד אמצע הגב. החלק העליון מרים את השכמה, האמצעי מקרב והתחתון מוריד. [איור](https://rad.uw.edu/muscle-atlas/trapezius)
-- **מעוינים:** בין השדרה לשכמה, מקרבים אותה. [איור](https://rad.uw.edu/muscle-atlas/rhomboid-major-and-minor)
+- **טרפז:** שריר רחב מתחתית הגולגולת עד אמצע הגב. החלק העליון מרים את השכמה (כמו במשיכת כתפיים), האמצעי מקרב אותה לאמצע והתחתון מוריד אותה. [איור](https://rad.uw.edu/muscle-atlas/trapezius)
+- **מעוינים:** בין עמוד השדרה לשכמה. מקרבים את השכמה לאמצע. [איור](https://rad.uw.edu/muscle-atlas/rhomboid-major-and-minor)
 - **מרים השכמה:** מהצוואר לפינה העליונה של השכמה. [איור](https://rad.uw.edu/muscle-atlas/levator-scapulae)
-- **המשור הקדמי:** "אצבעות" על צד הצלעות. מצמיד את השכמה לבית החזה ושולח אותה קדימה. [איור](https://rad.uw.edu/muscle-atlas/serratus-anterior)
-- **חזה קטן:** מתחת לחזה הגדול, מטה את השכמה קדימה ולמטה. [איור](https://rad.uw.edu/muscle-atlas/pectoralis-minor)
+- **המשור הקדמי:** נראה כמו אצבעות על צד הצלעות. מצמיד את השכמה לצלעות ושולח אותה קדימה, כמו בדחיפה. [איור](https://rad.uw.edu/muscle-atlas/serratus-anterior)
+- **חזה קטן:** מתחת לחזה הגדול. מושך את השכמה קדימה ולמטה. [איור](https://rad.uw.edu/muscle-atlas/pectoralis-minor)
 
 ### שרירים שמזיזים את הזרוע
 
 - **חזה גדול:** מביא את הזרוע לפנים ואל מרכז הגוף, כמו בחיבוק. [איור](https://rad.uw.edu/muscle-atlas/pectoralis-major)
-- **רחב גבי:** מהגב התחתון לזרוע. מושך את היד למטה ואחורה, כמו בעליית מתח. [איור](https://rad.uw.edu/muscle-atlas/latissimus-dorsi)
+- **רחב גבי:** שריר רחב מהגב התחתון עד הזרוע. מושך את היד למטה ואחורה, כמו כשעולים במתח. [איור](https://rad.uw.edu/muscle-atlas/latissimus-dorsi)
 - **דלתא:** "הכיפה" של הכתף. מרימה את היד קדימה, לצד ואחורה. [איור](https://rad.uw.edu/muscle-atlas/deltoid)
 - **עגול גדול:** עוזר לרחב הגבי. [איור](https://rad.uw.edu/muscle-atlas/teres-major)
 - **קורקו-ברכיאליס:** קטן, בפנים הזרוע, עוזר להרים ולקרב. [איור](https://rad.uw.edu/muscle-atlas/coracobrachialis)
 
 ### השרוול המסובב
 
-ארבעה שרירים שעוטפים את ראש ההומרוס ומחזיקים אותו במרכז השקע הרדוד. [מודל תלת מימד](https://caskanatomy.info/open3dviewer/?model=rotator-cuff)
+ארבעה שרירים שעוטפים את הראש העגול של עצם הזרוע, כמו שרוול, ומחזיקים אותו במרכז השקע הרדוד. [מודל תלת מימד](https://caskanatomy.info/open3dviewer/?model=rotator-cuff)
 
-- **סופרה-ספינטוס:** מעל רכס השכמה, מתחיל את ההרחקה. [איור](https://rad.uw.edu/muscle-atlas/supraspinatus)
-- **אינפרה-ספינטוס:** מתחת לרכס, מסובב החוצה. [איור](https://rad.uw.edu/muscle-atlas/infraspinatus)
+- **סופרה-ספינטוס:** מעל הרכס שבשכמה. עוזר להתחיל להרים את היד הצידה. [איור](https://rad.uw.edu/muscle-atlas/supraspinatus)
+- **אינפרה-ספינטוס:** מתחת לרכס. מסובב את הזרוע החוצה. [איור](https://rad.uw.edu/muscle-atlas/infraspinatus)
 - **עגול קטן:** מסובב החוצה. [איור](https://rad.uw.edu/muscle-atlas/teres-minor)
-- **תת-שכמתי:** בצד הקדמי של השכמה, מסובב פנימה. [איור](https://rad.uw.edu/muscle-atlas/subscapularis)
+- **תת-שכמתי:** בצד של השכמה שפונה לצלעות. מסובב את הזרוע פנימה. [איור](https://rad.uw.edu/muscle-atlas/subscapularis)
 
 ### המרפק
 
 [מודל תלת מימד: שרירי הזרוע](https://caskanatomy.info/open3dviewer/?model=upper-limb-arm-muscles)
 
 - **דו-ראשי:** מכופף את המרפק ומסובב את כף היד כלפי מעלה. [איור](https://rad.uw.edu/muscle-atlas/biceps-brachii)
-- **ברכיאליס:** מתחת לדו-ראשי, המכופף העיקרי. [איור](https://rad.uw.edu/muscle-atlas/brachialis)
+- **ברכיאליס:** מתחת לדו-ראשי. הוא זה שעושה את רוב כפיפת המרפק. [איור](https://rad.uw.edu/muscle-atlas/brachialis)
 - **ברכיורדיאליס:** בצד האגודל של האמה, מכופף. [איור](https://rad.uw.edu/muscle-atlas/brachioradialis)
 - **תלת-ראשי:** בגב הזרוע, מיישר. [איור](https://rad.uw.edu/muscle-atlas/triceps-brachii)
 - **אנקונאוס:** קטן, עוזר ליישר. [איור](https://rad.uw.edu/muscle-atlas/anconeus)
 
 ### האמה
 
-**מסובבים:** [פרונטור עגול](https://rad.uw.edu/muscle-atlas/pronator-teres) ו[פרונטור מרובע](https://rad.uw.edu/muscle-atlas/pronator-quadratus) מפנים את כף היד למטה. [סופינטור](https://rad.uw.edu/muscle-atlas/supinator) מפנה אותה למעלה.
+**מסובבים** (כמו כשמסובבים מפתח): [פרונטור עגול](https://rad.uw.edu/muscle-atlas/pronator-teres) ו[פרונטור מרובע](https://rad.uw.edu/muscle-atlas/pronator-quadratus) מפנים את כף היד למטה. [סופינטור](https://rad.uw.edu/muscle-atlas/supinator) מפנה אותה למעלה.
 
 **מכופפים**, בצד כף היד ([מודל](https://caskanatomy.info/open3dviewer/?model=upper-limb-forearm-anterior-compartment-muscles)): של שורש היד [בצד האגודל](https://rad.uw.edu/muscle-atlas/flexor-carpi-radialis) ו[בצד הזרת](https://rad.uw.edu/muscle-atlas/flexor-carpi-ulnaris), [המתוח הארוך של כף היד](https://rad.uw.edu/muscle-atlas/palmaris-longus), ושל האצבעות [השטחי](https://rad.uw.edu/muscle-atlas/flexor-digitorum-superficialis), [העמוק](https://rad.uw.edu/muscle-atlas/flexor-digitorum-profundus) ו[של האגודל](https://rad.uw.edu/muscle-atlas/flexor-pollicis-longus).
 
@@ -47,7 +47,7 @@
 
 ### כף היד
 
-שרירים קטנים לתנועות עדינות. [מודל תלת מימד](https://caskanatomy.info/open3dviewer/?model=hand)
+בתוך כף היד יש שרירים קטנים לתנועות עדינות, כמו לכתוב או לפרוט. [מודל תלת מימד](https://caskanatomy.info/open3dviewer/?model=hand)
 
 - **כרית האגודל:** [מרחיק קצר](https://rad.uw.edu/muscle-atlas/abductor-pollicis-brevis), [מכופף קצר](https://rad.uw.edu/muscle-atlas/flexor-pollicis-brevis), [מנגיד](https://rad.uw.edu/muscle-atlas/opponens-pollicis), [מקרב](https://rad.uw.edu/muscle-atlas/adductor-pollicis)
 - **כרית הזרת:** [מרחיק](https://rad.uw.edu/muscle-atlas/abductor-digiti-minimi), [מכופף](https://rad.uw.edu/muscle-atlas/flexor-digiti-minimi-brevis), [מנגיד](https://rad.uw.edu/muscle-atlas/opponens-digiti-minimi)
