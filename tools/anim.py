@@ -23,18 +23,7 @@ def text(x, y, words, cls="", colour=None):
 # two captions that take turns, in step with a 3s there-and-back movement
 TURNS = ".a{animation:a 4s step-end infinite}.b{animation:b 4s step-end infinite}@keyframes a{0%{opacity:1}50%{opacity:0}}@keyframes b{0%{opacity:0}50%{opacity:1}}"
 
-# bend and straighten at the elbow
-svg("flex",
-    line("M110 60V165") + f'<g class="m">{line("M110 165H215", BLUE)}{dot(215, 165, 13, BLUE)}</g>' + dot(110, 165) + dot(110, 60, 20, INK)
-    + text(160, 250, "כפיפה: הזווית נסגרת", "a", BLUE) + text(160, 250, "יישור: הזווית נפתחת", "b", PINK) + text(70, 195, "מרפק"),
-    TURNS + ".m{transform-origin:110px 165px;animation:m 4s ease-in-out infinite}@keyframes m{0%{transform:rotate(40deg)}45%,50%{transform:rotate(-105deg)}95%,100%{transform:rotate(40deg)}}")
-
-# away from the middle and back
-svg("abduct",
-    line("M160 80V160M160 160L138 225M160 160L182 225") + dot(160, 52, 22, INK) + line("M135 90L120 165")
-    + line("M160 20V232", PALE, 3, 'stroke-dasharray="7 7"') + f'<g class="m">{line("M185 90L200 165", BLUE)}</g>' + line("M135 90H185") + dot(185, 90)
-    + text(160, 262, "הרחקה: מתרחקים מקו האמצע", "a", BLUE) + text(160, 262, "קירוב: חוזרים אל האמצע", "b", PINK),
-    TURNS + ".m{transform-origin:185px 90px;animation:m 4s ease-in-out infinite}@keyframes m{0%{transform:rotate(0)}45%,50%{transform:rotate(-90deg)}95%,100%{transform:rotate(0)}}")
+# bending and raising to the side are moving scans now: tools/render/move.py
 
 # rotation, seen from above
 svg("rotate",

@@ -72,7 +72,8 @@ function drawStep(){
   if(s.k==='st')body=`<section class="st bite ${s.sum?'sum':''}"><div class="tape"></div>${s.part?`<span class="part">${s.part}</span>`:''}<h2 class="hand">${s.h}</h2>${s.html}</section>`;
   else if(s.k==='chk')body=checkHTML(s.q,s.label);
   else{const nx=CH[ci+1];body=`<section class="st bite endc"><div class="tape"></div><div class="big">🎉</div><h2 class="hand">סיימת את הפרק!</h2>${LS.tried?`<p>ענית נכון על <b>${LS.right}</b> מתוך <b>${LS.tried}</b> שאלות בפרק.</p>`:''}${nx?`<p class="note">הפרק הבא: <b>${nx.t}</b></p>`:'<p>עברת את כל המסע. עכשיו לסימולציה!</p>'}</section>`;
-    done.add(c.id);store.set('ana-learn-done',[...done]);}
+    done.add(c.id);store.set('ana-learn-done',[...done]);
+    try{const d=new Date(),k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,all=JSON.parse(localStorage.getItem('days')||'{}');all[k]=[...new Set([...(all[k]||[]),'j'+c.id])];localStorage.setItem('days',JSON.stringify(all))}catch(e){}}
   app.innerHTML=`<div class="chap" style="--tc:var(--${tc})">`+topbar(`יחידה ${c.l} · ${LES[c.l]}`,`${i+1}/${n}`)+
    `<div class="segs">${steps.map((x,j)=>`<i class="${j<i?'on':j===i?'cur':''} ${x.k==='chk'?'q':''}"></i>`).join('')}</div>${body}</div>`;
   const last=i===n-1,nx=CH[ci+1];

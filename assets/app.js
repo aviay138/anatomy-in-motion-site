@@ -167,30 +167,73 @@
       b.textContent = is ? "השיעור סומן כגמור ✓" : "סיימתי את השיעור";
     }
   };
+  // Daily goal: which lessons were finished on which date, kept on this device.
+  const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const days = () => { try { return JSON.parse(read("days")) || {}; } catch (e) { return {}; } };
+  const record = (id, add) => {
+    const all = days(), key = dayKey(new Date());
+    const list = new Set(all[key] || []);
+    add ? list.add(id) : list.delete(id);
+    list.size ? all[key] = [...list] : delete all[key];
+    save("days", JSON.stringify(all));
+  };
   const doneButton = document.querySelector(".donebtn");
   if (doneButton) {
     save("last", doneButton.dataset.lesson);
     doneButton.addEventListener("click", () => {
       const id = doneButton.dataset.lesson;
-      done.has(id) ? done.delete(id) : done.add(id);
+      const add = !done.has(id);
+      add ? done.add(id) : done.delete(id);
       save("done", [...done].join(","));
+      record(id, add);
       mark();
     });
   }
   mark();
 
-  const resume = document.getElementById("resume");
-  if (resume) {
-    const order = Object.keys(window.TITLES);
-    const last = read("last");
-    let next = last && done.has(last) ? order.slice(order.indexOf(last) + 1).find(id => !done.has(id)) : last;
-    if (window.TITLES[next]) {
-      const [u, n] = next.split("-");
-      resume.href = `units/lesson-${u.padStart(2, "0")}-${n}.html`;
-      resume.querySelector("small").textContent = `ממשיכים מכאן. סיימת ${done.size} מתוך 30 שיעורים`;
-      resume.querySelector("strong").textContent = window.TITLES[next];
-      resume.hidden = false;
-    }
+  const today = document.getElementById("today");
+  if (today) {
+    const draw = () => {
+      done.clear();
+      read("done").split(",").filter(Boolean).forEach(x => done.add(x));
+      const all = days(), now = new Date();
+      const back = k => { const d = new Date(now); d.setDate(d.getDate() - k); return d; };
+      const met = k => !!all[dayKey(back(k))];
+      let streak = 0;
+      for (let k = met(0) ? 0 : 1; met(k); k++) streak++;
+      const order = Object.keys(window.TITLES);
+      const last = read("last");
+      const next = last && !done.has(last) && window.TITLES[last] ? last
+        : order.slice(order.indexOf(last) + 1).find(id => !done.has(id)) || order.find(id => !done.has(id));
+      const left = order.filter(id => !done.has(id)).length;
+      today.textContent = "";
+      today.appendChild(el("p", "date", new Intl.DateTimeFormat("he-IL", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now)));
+      today.appendChild(el("h2", "", met(0) ? "היעד של היום הושלם ✓" : left ? "היעד של היום: שיעור אחד לפחות" : "סיימת את כל 30 השיעורים"));
+      if (next) {
+        const [u, n] = next.split("-");
+        const a = today.appendChild(el("a", "go", (met(0) ? "רוצה עוד? " : "") + window.TITLES[next]));
+        a.href = `units/lesson-${u.padStart(2, "0")}-${n}.html`;
+      }
+      const week = today.appendChild(el("ol", "week"));
+      for (let k = 6; k >= 0; k--) {
+        const li = week.appendChild(el("li", met(k) ? "met" : "", new Intl.DateTimeFormat("he-IL", { weekday: "narrow" }).format(back(k))));
+        li.setAttribute("aria-label", `${dayKey(back(k))}: ${met(k) ? "היעד הושלם" : "בלי שיעור"}`);
+      }
+      const meter = today.appendChild(el("progress"));
+      meter.max = order.length;
+      meter.value = order.length - left;
+      let words = `${order.length - left} מתוך ${order.length} שיעורים. ${streak === 1 ? "יום אחד" : streak + " ימים"} ברצף.`;
+      if (left) {
+        const end = new Date(now);
+        end.setDate(end.getDate() + left - (met(0) ? 0 : 1));
+        words += ` בקצב של שיעור ביום תסיימו ב-${new Intl.DateTimeFormat("he-IL", { day: "numeric", month: "long" }).format(end)}.`;
+      }
+      today.appendChild(el("p", "sum", words));
+      today.appendChild(el("p", "hint", "שיעור נספר כשלוחצים בסופו על \"סיימתי את השיעור\". ההתקדמות נשמרת רק במכשיר הזה."));
+      today.hidden = false;
+    };
+    draw();
+    addEventListener("pageshow", draw);
   }
 
   const bar = document.querySelector(".progress");

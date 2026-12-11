@@ -1,5 +1,5 @@
 """Builds the site from content/*.md.  Run:  pip install markdown && python build.py"""
-import hashlib, html, json, random, re
+import datetime, hashlib, html, json, random, re
 from pathlib import Path
 import markdown
 import art
@@ -180,7 +180,7 @@ def page(path, title, main, home=False, color=None, scripts=False, description=A
 <main class="wrap" id="content">
 {main}
 </main>
-<footer><p class="credit">איורי העצמות והשרירים: <a href="https://github.com/Kevin-Mattheus-Moerman/BodyParts3D">BodyParts3D</a>, © Database Center for Life Science, ברישיון <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 JP</a>, בצביעה שלנו.</p><a href="{up}start.html">מתחילים כאן</a><a href="{up}explorations.html">חקירות בתנועה</a><a href="{up}what.html">מה זה אנטומיה בתנועה</a><a href="{up}about.html">על האתר והמקורות</a></footer>
+<footer><p class="updated">עודכן לאחרונה: {datetime.date.today():%d.%m.%Y}</p><p class="credit">איורי העצמות והשרירים: <a href="https://github.com/Kevin-Mattheus-Moerman/BodyParts3D">BodyParts3D</a>, © Database Center for Life Science, ברישיון <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 JP</a>, בצביעה שלנו.</p><a href="{up}start.html">מתחילים כאן</a><a href="{up}explorations.html">חקירות בתנועה</a><a href="{up}what.html">מה זה אנטומיה בתנועה</a><a href="{up}about.html">על האתר והמקורות</a></footer>
 <nav class="tabs" aria-label="ניווט ראשי">{tabs}</nav>
 {js}</body>
 </html>
@@ -320,6 +320,31 @@ def lesson_media(data, text):
         out += f'<h2>מסובבים בתלת מימד</h2><div class="models">{models}</div><p class="note">המודלים: Open 3D Model, ברישיון CC BY-SA.</p>'
     return f'<section class="media" id="media">{out}</section>' if out else ""
 
+MOVES = {
+    "elbow": ("כיפוף ויישור המרפק", "מלפנים: הדו-ראשי ומתחתיו הזרועי. מאחור: התלת-ראשי.", ("5-2", "6-2", "9-3")),
+    "shoulder": ("הרמת היד הצידה", "מבט מהגב: הדלתא מעל הכתף, ומתחתיה העל-קוצי. שימו לב שגם השכמה מסתובבת.", ("5-3", "9-2")),
+    "hip": ("הרמת הרגל קדימה", "מלפנים: כופפי הירך (כסל ומותן). מאחור: העכוז הגדול.", ("3-2", "7-1", "10-3")),
+    "knee": ("כיפוף ויישור הברך", "מלפנים: הארבע-ראשי. מאחור: שרירי הירך האחוריים (ההמסטרינג).", ("3-3", "7-2")),
+    "ankle": ("הפניית כף הרגל למטה", "מאחור: התאומים והסוליה, דרך גיד אכילס. מלפנים: השוקתי הקדמי.", ("2-3", "7-3", "10-1")),
+}
+SCAN = ("צורות העצמות והשרירים מסריקה של גוף (BodyParts3D). את שינוי הצורה בתנועה חישבנו בעצמנו, בפישוט: "
+        "זו הדמיה להמחשה, לא צילום של גוף חי.")
+BICEPS_3D = ('<figure><iframe src="https://sketchfab.com/models/1f23b4ee5a1f4703b15a939412837638/embed" title="מודל תלת מימד נע: דו-ראשי ותלת-ראשי" '
+             'loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe><figcaption>מודל נע שאפשר לסובב: דו-ראשי ותלת-ראשי. '
+             '<a target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/biceps-and-triceps-1f23b4ee5a1f4703b15a939412837638">Chris Hammang</a>, CC BY-SA, על בסיס BodyParts3D</figcaption></figure>')
+
+def moving(name, up=""):
+    title, words, _ = MOVES[name]
+    return (f'<figure class="point move"><img src="{up}assets/point/move-{name}.webp" alt="{title}: אנימציה של העצמות והשרירים" width="460" height="520" loading="lazy">'
+            f'<figcaption><strong>{title}</strong>{words}<br><b class="short">ורוד: השריר מתקצר</b>, <b class="long">כחול: מתארך</b></figcaption></figure>')
+
+def what_moves(key, up=""):
+    names = [n for n, (_, _, where) in MOVES.items() if key in where]
+    if not names:
+        return ""
+    return ('<h2>רואים מה באמת זז</h2>' + "".join(moving(n, up) for n in names) + (BICEPS_3D if "elbow" in names else "")
+            + f'<p class="note">{SCAN}</p>')
+
 def plain_words(text):
     return re.sub(r"\]\([^)]*\)|[#*|\[]", " ", text).split()
 
@@ -339,7 +364,7 @@ for (i, n), data in LESSONS.items():
          f'<h1>{data["title"]}</h1><img src="../assets/art/unit-{i:02}.webp" alt="" width="800" height="620"></header>'
          f'<div class="reading"><button type="button" class="bigger">אותיות גדולות</button><button type="button" class="speak">להקריא לי</button></div><p class="speaknote" role="status"></p><div class="modes" role="group" aria-label="דרך הלמידה"><button type="button" data-mode="all" aria-pressed="true">קריאה רציפה</button><button type="button" data-mode="steps" aria-pressed="false">צעד אחר צעד</button></div>'
          f'{intro(f"{i}-{n}", headings=headings_of(text, "###"))}<aside class="simple"><h2>בשתי מילים</h2><p>{INTRO[i, n]}</p></aside>'
-         f'{hook(f"{i}-{n}")}<div id="read">{pointing(videos(md(with_life(f"{i}-{n}", text, "###"))), set(), "../")}</div>{lesson_media(data, text)}{KNEE_CHECK if (i, n) == (3, 3) else ""}'
+         f'{hook(f"{i}-{n}")}<div id="read">{pointing(videos(md(with_life(f"{i}-{n}", text, "###"))), set(), "../")}</div>{what_moves(f"{i}-{n}", "../")}{lesson_media(data, text)}{KNEE_CHECK if (i, n) == (3, 3) else ""}'
          f'<section class="challenge"><h2>האתגר</h2><div class="game" data-quiz="l-{i}-{n}" data-size="4"><h3>4 שאלות, תשובה אחת נכונה</h3></div>'
          f'<details class="think"><summary>עוד שאלות למחשבה</summary><div class="quiz">{checks}</div></details></section>'
          f'<button type="button" class="donebtn" data-lesson="{i}-{n}" aria-pressed="false">סיימתי את השיעור</button>'
@@ -381,6 +406,8 @@ YOGA = yoga_lessons()
 YOGA_TITLE = "אנטומיה ביוגה"
 YOGA_VIDEOS = {1: [("4uxx7Ag6Op8", "מה האנטומיה שמאחורי יוגה, עם לסלי קמינוף")], 2: [("OE7A6L-wB_A", "הסרעפת, עם לסלי קמינוף")],
                4: [("5s1gEi5wfLg", "מרכז כובד ובסיס תמיכה")], 5: [("g1pb2aK2we4", "מה קורה כשמתמתחים, אנימציה")],
+               3: [("4Ejz7IgODlU", "לוחם 2, הדרכה עם אדריאן")], 6: [("auWK-BP9fVU", "כיפופים לאחור: טכניקה ואנטומיה, עם קינו")],
+               7: [("FfObD3lv7Pk", "האנטומיה של פיתולים, עם ג'ייסון קרנדל")], 9: [("v-t1Z5-oPtU", "איך לחץ משפיע על הגוף (ולמה מנוחה חשובה), TED-Ed")],
                8: [("dKgod4GwBhI", "האנטומיה של כלב מביט מטה"), ("NWc6tZb8KAo", "שלושה תיקונים לכלב מביט מטה")]}
 
 def yoga_video(n):
@@ -388,6 +415,16 @@ def yoga_video(n):
         f'<figure><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="{t}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
         f'<figcaption>{t} (באנגלית) · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v={v}">לצפייה ביוטיוב</a></figcaption></figure>'
         for v, t in YOGA_VIDEOS.get(n, []))
+
+page("movement.html", "שרירים בתנועה",
+     '<h1>שרירים בתנועה</h1><p>חמש תנועות, ובכל אחת רואים אילו שרירים מתקצרים ואילו מתארכים.</p>'
+     + "".join(moving(n) for n in MOVES) + f'<p class="note">{SCAN}</p><h2>הדמיות תלת מימד של אחרים</h2>' + BICEPS_3D
+     + "".join(f'<figure><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="{t}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+               f'<figcaption>{t} (באנגלית), 3D Anatomy Lyon · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v={v}">לצפייה ביוטיוב</a></figcaption></figure>'
+               for v, t in (("LKo5hlD6GW8", "השרירים שמרחיקים את הזרוע"), ("fDW5eO593Nw", "השרירים שמרימים את הזרוע קדימה"),
+                            ("ZEOmnG4J-FM", "השרירים שמוליכים את הזרוע אחורה"), ("JDOqKxYoy1w", "הדו-ראשי"), ("H8GGmxtTxHw", "השריר הזרועי"),
+                            ("-NTtMcI6sKs", "הארבע-ראשי"), ("RdzBiEoOwD4", "מקרבי הירך"), ("MQTQwPfaYGA", "שרירי השוק האחוריים"),
+                            ("JF_-1NevGxg", "שרירי הגב"))))
 
 page("pictures.html", "מילון בתמונות",
      f'<h1>מילון בתמונות</h1><p>{len(TERMS)} מילים. בכל אחת ציור שמראה "זה כאן", והסבר במילים פשוטות.</p>'
@@ -523,6 +560,8 @@ def journey():
             steps.append({"h": data["title"], "d": "", "parts": [intro(f"{i}-{n}", data["title"]), f"<p><b>בשתי מילים:</b> {INTRO[i, n]}</p>"]})
             steps.append({"h": "נתחיל מחידה", "d": "", "parts": [hook(f"{i}-{n}")]})
             steps += [{"h": heading or data["title"], "d": "", "parts": notes} for heading, notes in ((h, [pointing(x, seen) for x in xs]) for h, xs in chunks(with_life(f"{i}-{n}", text, "###"))) if notes]
+            if what_moves(f"{i}-{n}"):
+                steps.append({"h": "רואים מה זז", "d": "", "parts": [what_moves(f"{i}-{n}")]})
             watch = "".join(
                 f'<figure><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="{html.escape(VIDEOS[v]["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
                 f'<figcaption>{VIDEOS[v]["title"]} · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v={v}">לצפייה ביוטיוב</a></figcaption></figure>'
@@ -663,7 +702,8 @@ page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hi
 <p class="ana-intro">עשר יחידות, שלושה שיעורים בכל אחת. אפשר לקרוא ברצף או להתקדם צעד אחר צעד.</p>
 <input class="search" id="q" type="search" aria-label="חיפוש בנושאי הלימוד" placeholder="מה לחפש? למשל ברך או נשימה">
 </header>
-<a class="resume" id="resume" hidden><small></small><strong></strong></a>
+<section class="today" id="today" hidden></section>
+<a class="dictlink" href="movement.html"><strong>שרירים בתנועה</strong><span>רואים מה מתקצר ומה מתארך</span></a>
 <a class="dictlink" href="what.html"><strong>מה זה אנטומיה בתנועה?</strong><span>מי הגה את זה, מי חוקר ולמה זה עוזר</span></a>
 <a class="dictlink" href="pictures.html"><strong>מילון בתמונות</strong><span>ציור עם חץ: זה כאן</span></a>
 <a class="dictlink" href="glossary.html"><strong>מילון מונחים</strong><span>לא מבינים מילה? כל המושגים עם הסבר</span></a>
