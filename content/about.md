@@ -23,3 +23,16 @@
 - [גובה הגוף בחלל ובשינה](https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2017.01126/full)
 - [נשימה איטית](https://pubmed.ncbi.nlm.nih.gov/30245619/): סקירה שיטתית
 - [יוגה ולחץ תוך עיני](https://pmc.ncbi.nlm.nih.gov/articles/PMC4689525)
+
+## על מבנה השיעורים
+
+סקרנו ספרי לימוד וסילבוסים של קורסי קינזיולוגיה ואנטומיה תפקודית בעברית, אנגלית, ספרדית, צרפתית, גרמנית, איטלקית ורוסית. כולם בנויים בערך באותו סדר: מונחים ומישורים, רקמות ומפרקים, שרירים ובקרתם, מנופים ויציבות, אזור אחר אזור (מה העצמות, איך המפרק זז, אילו שרירים עובדים), ובסוף תנועות יומיום, הליכה ופציעות נפוצות. לכן כל שיעור באתר נפתח במטרות ונגמר בסיכום ובשאלות. מקורות לבנייה:
+
+- [Calais-Germain, Anatomy of Movement](https://www.eastlandpress.com/products/anatomy-of-movement-third-edition): גוף, כתף, מרפק, יד, ירך וברך, קרסול
+- [Neumann, Kinesiology of the Musculoskeletal System](https://shop.elsevier.com/books/kinesiology-of-the-musculoskeletal-system/neumann/978-0-323-28753-1): יסודות, ביומכניקה, אחר כך אזורים
+- [Hamilton, Weimar, Luttgens, Kinesiology: Scientific Basis of Human Motion](https://www.mheducation.com/highered/product/kinesiology-scientific-basis-of-human-motion-hamilton): אנטומיה ופיזיולוגיה ואז ביומכניקה
+- [Kapandji, Anatomie fonctionnelle](https://complements.lavoisier.fr/9782224035419_anatomie-fonctionnelle-t1-7e-ed_Sommaire.pdf): תיאור כל מפרק בנפרד
+- [סילבוס אנטומיה ופיזיולוגיה יישומי למחול, משרד החינוך](https://meyda.education.gov.il/files/Mazkirut_Pedagogit/MafmarMahol/Elyona/syllabusAnatomyPhysio.pdf)
+- [Universidad de Buenos Aires, ביומכניקה ואנטומיה תפקודית](https://www.fmed.uba.ar/sites/default/files/2024-04/BIOMECANICA%20Y%20ANATOMIA%20FUNCIONAL%20Actualizaci%C3%B3n%202023%20ok%20%281%29.pdf)
+
+הטקסטים כאן כתובים מחדש במילים שלנו, ולא מועתקים מהספרים.

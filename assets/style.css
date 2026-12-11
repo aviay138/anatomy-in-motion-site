@@ -424,3 +424,9 @@ summary{padding-block:9px}
 .mini{min-height:36px}
 a[aria-label^="שיעור"]{position:relative}
 a[aria-label^="שיעור"]::before{content:"";position:absolute;inset:-14px 0}
+
+/* lesson frame: goals and recap */
+.goals,.recap{margin:18px 0;padding:14px 16px;border-radius:16px;border:2px solid var(--line,#22223b);background:var(--card,#fff)}
+.goals h2,.recap h2{font-size:1.05rem;margin:0 0 6px}
+.goals ul,.recap ul{margin:0;padding-inline-start:20px}.goals li,.recap li{margin:4px 0}
+.recap{border-style:dashed}.recap p{margin:8px 0 0;font-size:.95rem}

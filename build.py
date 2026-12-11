@@ -316,6 +316,24 @@ def intro(key, title="לפני שמתחילים", headings=()):
     return (f'<section class="intro"><h2>{title}</h2>' + "".join(f"<p>{p}</p>" for p in INTROS[key])
             + (f"<p><strong>מה יהיה כאן:</strong></p><ol>{stops}</ol>" if stops else "") + "</section>")
 
+NEWSEC = set((ROOT / "content" / "new-sections.txt").read_text(encoding="utf-8").split("\n")) - {""}
+FRAMES = {}
+for block in (ROOT / "content" / "frames.txt").read_text(encoding="utf-8").split("== ")[1:]:
+    key, *lines = block.strip().splitlines()
+    FRAMES[tuple(int(x) for x in key.split("-"))] = ([l[2:] for l in lines if l.startswith("> ")], [l[2:] for l in lines if l.startswith("- ")])
+
+def goals(i, n):
+    return "<aside class=\"goals\"><h2>בסוף השיעור תדעו</h2><ul>" + "".join(f"<li>{g}</li>" for g in FRAMES[i, n][0]) + "</ul></aside>"
+
+def recap(i, n, text):
+    terms = []
+    for t in re.findall(r"\*\*([^*]{2,30})\*\*", text):
+        t = t.strip(" :.,")
+        if t and t not in terms and not t.startswith("נסו") and not t.startswith("התנסות"):
+            terms.append(t)
+    words = ("<p><strong>מילים חדשות:</strong> " + " · ".join(terms[:8]) + "</p>") if terms else ""
+    return ("<section class=\"recap\"><h2>לסיכום</h2><ul>" + "".join(f"<li>{r}</li>" for r in FRAMES[i, n][1]) + "</ul>" + words + "</section>")
+
 def headings_of(text, mark):
     return re.findall(rf"^{mark} (.+)$", text, flags=re.M)
 
@@ -377,8 +395,8 @@ for (i, n), data in LESSONS.items():
          f'<p class="kicker">שיעור {n} מתוך 3, כ-{minutes} דקות קריאה</p>'
          f'<h1>{data["title"]}</h1><img src="../assets/art/unit-{i:02}.webp" alt="" width="800" height="620"></header>'
          f'<div class="reading"><button type="button" class="bigger">אותיות גדולות</button><button type="button" class="speak">להקריא לי</button></div><p class="speaknote" role="status"></p><div class="modes" role="group" aria-label="דרך הלמידה"><button type="button" data-mode="all" aria-pressed="true">קריאה רציפה</button><button type="button" data-mode="steps" aria-pressed="false">צעד אחר צעד</button></div>'
-         f'{intro(f"{i}-{n}", headings=headings_of(text, "###"))}<aside class="simple"><h2>בשתי מילים</h2><p>{INTRO[i, n]}</p></aside>'
-         f'{hook(f"{i}-{n}")}<div id="read">{pointing(videos(md(with_life(f"{i}-{n}", text, "###"))), set(), "../")}</div>{what_moves(f"{i}-{n}", "../")}{lesson_media(data, text)}{KNEE_CHECK if (i, n) == (3, 3) else ""}'
+         f'{intro(f"{i}-{n}", headings=headings_of(text, "###"))}<aside class="simple"><h2>בשתי מילים</h2><p>{INTRO[i, n]}</p></aside>{goals(i, n)}'
+         f'{hook(f"{i}-{n}")}<div id="read">{pointing(videos(md(with_life(f"{i}-{n}", text, "###"))), set(), "../")}</div>{what_moves(f"{i}-{n}", "../")}{lesson_media(data, text)}{recap(i, n, text)}{KNEE_CHECK if (i, n) == (3, 3) else ""}'
          f'<section class="challenge"><h2>האתגר</h2><div class="game" data-quiz="l-{i}-{n}" data-size="4"><h3>4 שאלות, תשובה אחת נכונה</h3></div>'
          f'<details class="think"><summary>עוד שאלות למחשבה</summary><div class="quiz">{checks}</div></details></section>'
          f'<button type="button" class="donebtn" data-lesson="{i}-{n}" aria-pressed="false">סיימתי את השיעור</button>'
@@ -577,11 +595,12 @@ def journey():
             if n == 1:
                 steps.append({"h": "ברוכים הבאים ליחידה", "d": "", "parts": [intro(f"u{i}", title)] + (['<p>לפני הכל: <a href="what.html">מה זה בכלל אנטומיה בתנועה, מי הגה את זה ולמה זה עוזר</a></p>'] if i == 1 else [])})
                 first = len(steps)
-            steps.append({"h": data["title"], "d": "", "parts": [intro(f"{i}-{n}", data["title"]), f"<p><b>בשתי מילים:</b> {INTRO[i, n]}</p>"]})
+            steps.append({"h": data["title"], "d": "", "parts": [intro(f"{i}-{n}", data["title"]), f"<p><b>בשתי מילים:</b> {INTRO[i, n]}</p>", goals(i, n)]})
             steps.append({"h": "נתחיל מחידה", "d": "", "parts": [hook(f"{i}-{n}")]})
             steps += [{"h": heading or data["title"], "d": "", "parts": notes} for heading, notes in ((h, [pointing(x, seen) for x in xs]) for h, xs in chunks(with_life(f"{i}-{n}", text, "###"))) if notes]
             if what_moves(f"{i}-{n}"):
                 steps.append({"h": "רואים מה זז", "d": "", "parts": [what_moves(f"{i}-{n}")]})
+            steps.append({"h": "לסיכום", "d": "", "parts": [recap(i, n, text)]})
             watch = "".join(
                 f'<figure><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="{html.escape(VIDEOS[v]["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
                 f'<figcaption>{VIDEOS[v]["title"]} · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v={v}">לצפייה ביוטיוב</a></figcaption></figure>'
@@ -594,7 +613,7 @@ def journey():
                 if k == 3:
                     life.append({"l": i, "s": item[0], "a": item[1], "e": item[2]})
                 else:
-                    names = data["sections"] + headings_of(data["body"], "###")
+                    names = [h for h in data["sections"] if h not in NEWSEC] + headings_of(data["body"], "###") + [h for h in data["sections"] if h in NEWSEC]
                     heading = names[ASKS[f"{i}-{n}"][k]]
                     at, part = place(steps, first, data["title"] if heading == "_intro" else heading, question + " " + right, (i, n, k))
                     asked.append({"l": i, "s": at, "p": part, "h": steps[at]["h"], "q": item[0], "a": item[1], "e": item[2]})

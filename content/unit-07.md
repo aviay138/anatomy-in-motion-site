@@ -61,3 +61,8 @@
 אלה שרירים קטנים שמתחילים ונגמרים בתוך כף הרגל, ועוזרים להחזיק את הקשתות: [צד הבוהן](https://www.kenhub.com/en/library/anatomy/medial-muscles-of-the-sole-of-the-foot) · [אמצע הסוליה](https://www.kenhub.com/en/library/anatomy/central-muscles-of-the-sole-of-the-foot) · [צד הזרת](https://www.kenhub.com/en/library/anatomy/lateral-muscles-of-the-sole-of-the-foot) · [גב כף הרגל](https://www.kenhub.com/en/library/anatomy/dorsal-muscles-of-the-foot)
 
 **נסו בעצמכם:** עמדו על רגל אחת מול מראה. האם האגן נשאר ישר?
+
+### פציעת שריר ההמסטרינג
+בריצה מהירה, בסוף הנפת הרגל קדימה, ההמסטרינג מתארך ובו בזמן בולם. זה כיווץ אקסצנטרי חזק. לכן הוא אחד השרירים שנפגעים הכי הרבה, בדרך כלל ליד עצם הישיבה או במעבר לגיד.
+
+מה שעוזר: חימום, חיזוק הדרגתי שכולל ירידה איטית עם עומס, וחזרה הדרגתית לריצה מהירה.
