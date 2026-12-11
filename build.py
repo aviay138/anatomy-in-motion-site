@@ -180,7 +180,7 @@ def page(path, title, main, home=False, color=None, scripts=False, description=A
 <main class="wrap" id="content">
 {main}
 </main>
-<footer><p class="credit">איורי העצמות והשרירים: <a href="https://github.com/Kevin-Mattheus-Moerman/BodyParts3D">BodyParts3D</a>, © Database Center for Life Science, ברישיון <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 JP</a>, בצביעה שלנו.</p><a href="{up}start.html">מתחילים כאן</a><a href="{up}explorations.html">חקירות בתנועה</a><a href="{up}about.html">על האתר והמקורות</a></footer>
+<footer><p class="credit">איורי העצמות והשרירים: <a href="https://github.com/Kevin-Mattheus-Moerman/BodyParts3D">BodyParts3D</a>, © Database Center for Life Science, ברישיון <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 JP</a>, בצביעה שלנו.</p><a href="{up}start.html">מתחילים כאן</a><a href="{up}explorations.html">חקירות בתנועה</a><a href="{up}what.html">מה זה אנטומיה בתנועה</a><a href="{up}about.html">על האתר והמקורות</a></footer>
 <nav class="tabs" aria-label="ניווט ראשי">{tabs}</nav>
 {js}</body>
 </html>
@@ -264,6 +264,47 @@ def with_life(key, text, mark):
         body.append(section.rstrip() + "\n\n" + "".join(c + "\n\n" for c in cards[lo:hi]))
     return "".join(body)
 
+def term_list():
+    """content/terms.txt: picture | name | simple words | the words in a lesson that mean it."""
+    out = []
+    for row in (ROOT / "content" / "terms.txt").read_text(encoding="utf-8").splitlines():
+        picture, name, simple, words = row.split(" | ")
+        assert (ROOT / "assets" / "point" / picture).exists(), picture
+        out.append((picture, name, simple, re.compile(rf"(?<![א-ת])(?:[ובלמשכד]?ה?|וש|ומה|וכש|כשה)(?:{words})(?![א-ת])")))
+    return out
+
+TERMS = term_list()
+
+def figure_of(picture, name, simple, up=""):
+    return (f'<figure class="point"><img src="{up}assets/point/{picture}" alt="{html.escape(name)}: ציור שמראה איפה זה" width="640" height="560" loading="lazy">'
+            f'<figcaption><strong>{name}</strong>{simple}</figcaption></figure>')
+
+def pointing(markup, seen, up=""):
+    """After each paragraph, show the words it mentions for the first time: a picture that says 'this is it'."""
+    def add(match):
+        words = re.sub(r"<[^>]+>", "", match.group(0))
+        found = []
+        for picture, name, simple, pattern in TERMS:
+            hit = pattern.search(words)
+            if hit and picture not in seen:
+                found.append((hit.start(), picture, name, simple))
+        shown = sorted(found)[:3]
+        seen.update(f[1] for f in shown)
+        return match.group(0) + "".join(figure_of(*f[1:], up) for f in shown)
+    return re.sub(r"<(p|ul|ol|table)\b[^>]*>.*?</\1>", add, markup, flags=re.S)
+
+INTROS = {part.split("\n", 1)[0]: part.strip().split("\n")[1:]
+          for part in (ROOT / "content" / "intros.txt").read_text(encoding="utf-8").split("== ")[1:]}
+
+def intro(key, title="לפני שמתחילים", headings=()):
+    """A calm opening before the subject: what it is, why it matters, and what comes."""
+    stops = "".join(f"<li>{h}</li>" for h in headings)
+    return (f'<section class="intro"><h2>{title}</h2>' + "".join(f"<p>{p}</p>" for p in INTROS[key])
+            + (f"<p><strong>מה יהיה כאן:</strong></p><ol>{stops}</ol>" if stops else "") + "</section>")
+
+def headings_of(text, mark):
+    return re.findall(rf"^{mark} (.+)$", text, flags=re.M)
+
 def lesson_media(data, text):
     players = "".join(
         f'<figure><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="{html.escape(VIDEOS[v]["title"])}" loading="lazy" '
@@ -297,8 +338,8 @@ for (i, n), data in LESSONS.items():
          f'<p class="kicker">שיעור {n} מתוך 3, כ-{minutes} דקות קריאה</p>'
          f'<h1>{data["title"]}</h1><img src="../assets/art/unit-{i:02}.webp" alt="" width="800" height="620"></header>'
          f'<div class="reading"><button type="button" class="bigger">אותיות גדולות</button><button type="button" class="speak">להקריא לי</button></div><p class="speaknote" role="status"></p><div class="modes" role="group" aria-label="דרך הלמידה"><button type="button" data-mode="all" aria-pressed="true">קריאה רציפה</button><button type="button" data-mode="steps" aria-pressed="false">צעד אחר צעד</button></div>'
-         f'<aside class="simple"><h2>בשתי מילים</h2><p>{INTRO[i, n]}</p></aside>'
-         f'{hook(f"{i}-{n}")}<div id="read">{videos(md(with_life(f"{i}-{n}", text, "###")))}</div>{lesson_media(data, text)}{KNEE_CHECK if (i, n) == (3, 3) else ""}'
+         f'{intro(f"{i}-{n}", headings=headings_of(text, "###"))}<aside class="simple"><h2>בשתי מילים</h2><p>{INTRO[i, n]}</p></aside>'
+         f'{hook(f"{i}-{n}")}<div id="read">{pointing(videos(md(with_life(f"{i}-{n}", text, "###"))), set(), "../")}</div>{lesson_media(data, text)}{KNEE_CHECK if (i, n) == (3, 3) else ""}'
          f'<section class="challenge"><h2>האתגר</h2><div class="game" data-quiz="l-{i}-{n}" data-size="4"><h3>4 שאלות, תשובה אחת נכונה</h3></div>'
          f'<details class="think"><summary>עוד שאלות למחשבה</summary><div class="quiz">{checks}</div></details></section>'
          f'<button type="button" class="donebtn" data-lesson="{i}-{n}" aria-pressed="false">סיימתי את השיעור</button>'
@@ -314,14 +355,14 @@ for i, title, body in UNITS:
     page(f"units/unit-{i:02}.html", title,
          f'<header class="banner"><p class="kicker">יחידה {i} מתוך 10</p><h1>{title}</h1>'
          f'<img src="../assets/art/unit-{i:02}.webp" alt="הדמיה אנטומית: {title}" width="800" height="620"></header>'
-         f'<h2>שלושה שיעורים</h2><p><a class="ana-button primary" href="../learn.html#learn/u{i}">ללמוד את הנושא צעד אחר צעד</a></p><div class="lessons">{cards_}</div>'
+         f'{intro(f"u{i}", "מבוא ליחידה")}<h2>שלושה שיעורים</h2><p><a class="ana-button primary" href="../learn.html#learn/u{i}">ללמוד את הנושא צעד אחר צעד</a></p><div class="lessons">{cards_}</div>'
          f'<details class="more" id="more"><summary>דף סיכום וטבלאות של היחידה</summary>{more}</details>'
          f'<section class="explore"><h2>חקירה בתנועה</h2><p><strong>{idea}.</strong> {move}.</p>'
          f'<p class="note">לאט, בטווח קטן ובלי כאב.</p></section>'
          f'{practice(i)}{quiz(i)}<nav class="pager">{prev}{nxt}</nav>',
          color=i, scripts=True, back=("index.html", "כל היחידות"))
 
-for name in ["start", "about", "explorations"]:
+for name in ["start", "about", "explorations", "what"]:
     title, body = read(name)
     page(f"{name}.html", title, f"<h1>{title}</h1>{md(body)}")
 
@@ -338,13 +379,22 @@ def yoga_lessons():
 
 YOGA = yoga_lessons()
 YOGA_TITLE = "אנטומיה ביוגה"
-YOGA_VIDEOS = {2: [("OE7A6L-wB_A", "הסרעפת, עם לסלי קמינוף")], 8: [("dKgod4GwBhI", "האנטומיה של כלב מביט מטה")]}
+YOGA_VIDEOS = {1: [("4uxx7Ag6Op8", "מה האנטומיה שמאחורי יוגה, עם לסלי קמינוף")], 2: [("OE7A6L-wB_A", "הסרעפת, עם לסלי קמינוף")],
+               4: [("5s1gEi5wfLg", "מרכז כובד ובסיס תמיכה")], 5: [("g1pb2aK2we4", "מה קורה כשמתמתחים, אנימציה")],
+               8: [("dKgod4GwBhI", "האנטומיה של כלב מביט מטה"), ("NWc6tZb8KAo", "שלושה תיקונים לכלב מביט מטה")]}
 
 def yoga_video(n):
     return "".join(
         f'<figure><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="{t}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
         f'<figcaption>{t} (באנגלית) · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v={v}">לצפייה ביוטיוב</a></figcaption></figure>'
         for v, t in YOGA_VIDEOS.get(n, []))
+
+page("pictures.html", "מילון בתמונות",
+     f'<h1>מילון בתמונות</h1><p>{len(TERMS)} מילים. בכל אחת ציור שמראה "זה כאן", והסבר במילים פשוטות.</p>'
+     '<input class="search" id="pq" type="search" aria-label="חיפוש מילה" placeholder="איזו מילה לא ברורה?">'
+     + "".join(figure_of(p, n, x) for p, n, x, _ in sorted(TERMS, key=lambda t: t[1].removeprefix("ה")))
+     + """<script>document.getElementById("pq").addEventListener("input",e=>{const q=e.target.value.trim();document.querySelectorAll("figure.point").forEach(f=>{f.hidden=!f.textContent.includes(q)})})</script>""",
+     description="כל מונח באנטומיה עם ציור שמראה איפה הוא בגוף.")
 
 def practice_bank():
     """The questions of the practice page: situation questions (hard) and concept questions (easy), all explained."""
@@ -408,7 +458,7 @@ def glossary():
             + "</dd></div>" for t in names) + "</dl></section>"
         for x, names in letters.items())
     page("glossary.html", "מילון מונחים",
-         f'<h1>מילון מונחים</h1><p>{len(terms)} מושגים עם הסבר קצר. מחפשים, או קופצים לאות.</p>'
+         f'<h1>מילון מונחים</h1><p><a class="ana-button primary" href="pictures.html">המילון בתמונות: לראות איפה זה</a></p><p>{len(terms)} מושגים עם הסבר קצר. מחפשים, או קופצים לאות.</p>'
          f'<input class="search" id="gq" type="search" aria-label="חיפוש במילון" placeholder="איזה מושג לא ברור?">'
          f'<nav class="letters" aria-label="אותיות">{index}</nav><p role="status" id="gcount"></p>{body}',
          description="מילון מונחים באנטומיה, עם הסברים פשוטים.")
@@ -448,9 +498,13 @@ def journey():
             data, parts = LESSONS[i, n], sections(i)
             text = "\n\n".join(parts[h] for h in data["sections"] if h in parts) + "\n\n" + data["body"]
             first = len(steps)
-            steps.append({"h": data["title"], "d": "", "parts": [f"<p><b>בשתי מילים:</b> {INTRO[i, n]}</p>"]})
+            seen = set()
+            if n == 1:
+                steps.append({"h": "ברוכים הבאים ליחידה", "d": "", "parts": [intro(f"u{i}", title)]})
+                first = len(steps)
+            steps.append({"h": data["title"], "d": "", "parts": [intro(f"{i}-{n}", data["title"]), f"<p><b>בשתי מילים:</b> {INTRO[i, n]}</p>"]})
             steps.append({"h": "נתחיל מחידה", "d": "", "parts": [hook(f"{i}-{n}")]})
-            steps += [{"h": heading or data["title"], "d": "", "parts": notes} for heading, notes in chunks(with_life(f"{i}-{n}", text, "###")) if notes]
+            steps += [{"h": heading or data["title"], "d": "", "parts": notes} for heading, notes in ((h, [pointing(x, seen) for x in xs]) for h, xs in chunks(with_life(f"{i}-{n}", text, "###"))) if notes]
             watch = "".join(
                 f'<figure><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="{html.escape(VIDEOS[v]["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
                 f'<figcaption>{VIDEOS[v]["title"]} · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v={v}">לצפייה ביוטיוב</a></figcaption></figure>'
@@ -468,8 +522,11 @@ def journey():
     steps = []
     for n, data in YOGA.items():
         first = len(steps)
+        steps.append({"h": data["title"], "d": "", "parts": [intro(f"y-{n}", data["title"])]})
         steps.append({"h": data["title"], "d": "", "parts": [hook(f"y-{n}")]})
+        seen = set()
         for heading, notes in chunks(with_life(f"y-{n}", data["body"], "##")):
+            notes = [pointing(note, seen) for note in notes]
             notes = [note.replace("<img alt=", '<img class="pose" loading="lazy" alt=') for note in notes]
             if notes:
                 steps.append({"h": heading or data["title"], "d": "", "parts": notes})
@@ -529,14 +586,14 @@ page("yoga.html", YOGA_TITLE,
      '<div class="game" data-quiz="yoga" data-size="10"><h3>חידון מושגים: 10 שאלות מתוך 20</h3></div></section>',
      color=11, scripts=True, description="אנטומיה ביוגה: תשעה שיעורים על תנוחות, נשימה ושרירים.")
 for n, data in YOGA.items():
-    body = md(with_life(f"y-{n}", data["body"], "##")).replace("<img alt=", '<img class="pose" width="800" height="620" loading="lazy" alt=')
+    body = pointing(md(with_life(f"y-{n}", data["body"], "##")), set()).replace("<img alt=", '<img class="pose" width="800" height="620" loading="lazy" alt=')
     watch = f'<h2>צופים</h2><div class="videos">{yoga_video(n)}</div>' if yoga_video(n) else ""
     quiz_ = "".join(f"<details><summary>{q[0]}</summary><p><strong>{q[1]}.</strong> {q[5]}</p></details>" for q in data["questions"])
     prev = f'<a href="yoga-{n-1}.html">→ השיעור הקודם</a>' if n > 1 else "<span></span>"
     nxt = f'<a href="yoga-{n+1}.html">השיעור הבא ←</a>' if n < len(YOGA) else '<a href="practice.html#p=11&d=0">לשאלות ←</a>'
     page(f"yoga-{n}.html", data["title"],
          f'<header class="banner"><p class="kicker">אנטומיה ביוגה, שיעור {n} מתוך {len(YOGA)}</p><h1>{data["title"]}</h1></header>'
-         f'{hook(f"y-{n}")}<div id="read">{body}</div>{watch}<section class="quiz"><h2>בדקו את עצמכם</h2>{quiz_}</section><nav class="pager">{prev}{nxt}</nav>',
+         f'{intro(f"y-{n}", headings=headings_of(data["body"], "##"))}{hook(f"y-{n}")}<div id="read">{body}</div>{watch}<section class="quiz"><h2>בדקו את עצמכם</h2>{quiz_}</section><nav class="pager">{prev}{nxt}</nav>',
          color=11, description=f"אנטומיה ביוגה, שיעור {n}: {data['title']}", back=("yoga.html", YOGA_TITLE))
 
 art.write(ROOT / "assets" / "art")
@@ -584,6 +641,8 @@ page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hi
 <input class="search" id="q" type="search" aria-label="חיפוש בנושאי הלימוד" placeholder="מה לחפש? למשל ברך או נשימה">
 </header>
 <a class="resume" id="resume" hidden><small></small><strong></strong></a>
+<a class="dictlink" href="what.html"><strong>מה זה אנטומיה בתנועה?</strong><span>מי הגה את זה, מי חוקר ולמה זה עוזר</span></a>
+<a class="dictlink" href="pictures.html"><strong>מילון בתמונות</strong><span>ציור עם חץ: זה כאן</span></a>
 <a class="dictlink" href="glossary.html"><strong>מילון מונחים</strong><span>לא מבינים מילה? כל המושגים עם הסבר</span></a>
 <section id="units"><div class="sectionhead"><h2>השיעורים</h2><p role="status" id="count"></p></div><div class="ana-grid">{cards}</div></section>
 <details class="bybody" open><summary>ללמוד לפי אזור בגוף</summary>
@@ -598,7 +657,7 @@ page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hi
 
 
 files = sorted(str(f.relative_to(ROOT)).replace("\\", "/") for pattern in ("*.html", "units/*.html", "assets/*.css", "assets/*.js",
-               "assets/art/*.svg", "assets/art/*.webp", "assets/*.png", "assets/bank.json", "manifest.webmanifest") for f in ROOT.glob(pattern))
+               "assets/art/*.svg", "assets/art/*.webp", "assets/point/*.svg", "assets/point/*.webp", "assets/*.png", "assets/bank.json", "manifest.webmanifest") for f in ROOT.glob(pattern))
 version = hashlib.sha1(b"".join((ROOT / f).read_bytes() for f in files)).hexdigest()[:10]
 (ROOT / "sw.js").write_text(f"""// Written by build.py. Network first, cached copy when offline.
 const CACHE = "anatomy-{version}";

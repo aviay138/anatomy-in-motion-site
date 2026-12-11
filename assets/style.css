@@ -393,3 +393,12 @@ img.pose{background:none;aspect-ratio:800/620}
 .hook h2{margin:0 0 8px;font-size:1.25rem}.hook p{margin:0 0 8px;font-size:1.08rem}.hook summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:44px}
 .life{margin:18px 0;padding:14px 16px;border-inline-start:8px solid #12a594;background:rgba(18,165,148,.11)}
 .life strong{display:block;margin-bottom:4px}.life p{margin:0}
+
+.point{margin:16px auto;max-width:360px;border:2px solid #121228;background:#f6f4fc;color:#121228}
+.point[hidden]{display:none}
+.point img{display:block;width:100%;height:auto;aspect-ratio:640/560;margin:0;border:0}
+.point figcaption{padding:10px 14px;border-top:2px solid #121228;background:#fff;color:#121228;font-size:1.02rem;line-height:1.5;text-align:start}
+.point figcaption strong{display:block;font-size:1.2rem;color:#c2105a}
+
+.intro{margin:20px 0;padding:4px 0}
+.intro h2{margin:0 0 8px;font-size:1.35rem}.intro p{margin:0 0 12px;font-size:1.12rem;line-height:1.75}.intro ol{margin:0;padding-inline-start:22px;line-height:1.8}

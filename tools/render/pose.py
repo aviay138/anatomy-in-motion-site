@@ -297,6 +297,73 @@ POSES = {
     "camel": (dict(pelvis=trunk(-6), chest=trunk(-48), head=trunk(-74),
                    **both(thigh=side_pose(178), shin=side_pose(270), foot=(S(268), S(0)), arm=side_pose(196), forearm=side_pose(188))), 90, 10),
 }
+
+def d(r, f, u):
+    """A limb or trunk direction in the person's own terms, with a sensible reference."""
+    a = v(r, f, u)
+    return (a, FWD if abs(np.dot(a, FWD)) < .9 else UP)
+
+def mirror(**kw):
+    """The same limbs on both sides; sideways parts are given for the right side."""
+    return dict(right={k: d(*x) for k, x in kw.items()}, left={k: d(-x[0], x[1], x[2]) for k, x in kw.items()})
+
+POSES.update({
+    "triangle": (dict(pelvis=d(.8, 0, .6), chest=d(.97, 0, .24), head=d(.97, 0, .24),
+                      right=dict(thigh=d(.55, 0, -.83), shin=d(.55, 0, -.83), foot=(v(1, 0, 0), UP), arm=d(0, .05, -1), forearm=d(0, .05, -1)),
+                      left=dict(thigh=d(-.55, 0, -.83), shin=d(-.55, 0, -.83), arm=d(0, 0, 1), forearm=d(0, 0, 1))), 0, 8),
+    "sideangle": (dict(pelvis=d(.6, 0, .8), chest=d(.82, 0, .57), head=d(.82, 0, .57),
+                       right=dict(thigh=d(.97, 0, -.22), shin=d(.05, 0, -1), foot=(v(1, 0, 0), UP), arm=d(0, .15, -1), forearm=d(0, .1, -1)),
+                       left=dict(thigh=d(-.82, 0, -.575), shin=d(-.82, 0, -.575), arm=d(.8, 0, .6), forearm=d(.8, 0, .6))), 0, 8),
+    "widefold": (dict(pelvis=trunk(115), chest=trunk(165), head=trunk(180),
+                      **mirror(thigh=(.5, 0, -.87), shin=(.5, 0, -.87), arm=(0, .15, -1), forearm=(0, .5, -.87))), 22, 10),
+    "warrior3": (dict(pelvis=trunk(90), chest=trunk(90), head=trunk(80),
+                      left=dict(thigh=side_pose(180), shin=side_pose(180), foot=flat_foot, arm=side_pose(90), forearm=side_pose(90)),
+                      right=dict(thigh=side_pose(270), shin=side_pose(270), arm=side_pose(90), forearm=side_pose(90))), 90, 8),
+    "halfmoon": (dict(pelvis=d(1, 0, .05), chest=d(1, 0, .08), head=d(1, 0, .1),
+                      right=dict(thigh=d(0, 0, -1), shin=d(0, 0, -1), foot=(v(1, 0, 0), UP), arm=d(0, .05, -1), forearm=d(0, .05, -1)),
+                      left=dict(thigh=d(-1, 0, .02), shin=d(-1, 0, .02), arm=d(0, 0, 1), forearm=d(0, 0, 1))), 0, 8),
+    "eagle": (dict(pelvis=trunk(8), chest=trunk(8), head=trunk(0),
+                   left=dict(thigh=d(.05, .5, -.87), shin=d(-.05, -.45, -.89), foot=flat_foot, arm=d(.4, .9, -.1), forearm=d(0, .1, 1)),
+                   right=dict(thigh=d(-.25, .62, -.74), shin=d(.4, -.55, -.73), arm=d(-.4, .9, .05), forearm=d(.05, -.1, 1))), 28, 8),
+    "headknee": (dict(pelvis=trunk(40), chest=trunk(72), head=trunk(92),
+                      right=dict(thigh=side_pose(91), shin=side_pose(90), foot=(S(5), S(-85)), arm=side_pose(112), forearm=side_pose(93)),
+                      left=dict(thigh=d(-.9, .43, 0), shin=d(.95, .2, -.05), arm=side_pose(112), forearm=side_pose(93))), 58, 28),
+    "squat": (dict(pelvis=trunk(18), chest=trunk(24), head=trunk(4),
+                   **mirror(thigh=(.5, .85, .12), shin=(-.18, -.45, -.87), foot=(.35, .93, 0), arm=(.05, .55, -.83), forearm=(-.7, .6, .38))), 38, 12),
+    "pigeon": (dict(pelvis=trunk(8), chest=trunk(14), head=trunk(0),
+                    right=dict(thigh=d(.45, .89, -.06), shin=d(-.96, .26, 0), arm=side_pose(160), forearm=side_pose(166)),
+                    left=dict(thigh=side_pose(262), shin=side_pose(268), foot=(S(270), S(0)), arm=side_pose(160), forearm=side_pose(166))), 62, 18),
+    "butterfly": (dict(pelvis=trunk(8), chest=trunk(12), head=trunk(2),
+                       **mirror(thigh=(.85, .52, -.08), shin=(-.88, -.47, 0), arm=(.05, .45, -.89), forearm=(-.45, .86, -.25))), 18, 26),
+    "lunge": (dict(pelvis=trunk(0), chest=trunk(-8), head=trunk(-10),
+                   right=dict(thigh=side_pose(95), shin=side_pose(180), foot=flat_foot, arm=side_pose(2), forearm=side_pose(0)),
+                   left=dict(thigh=side_pose(222), shin=side_pose(268), foot=(S(268), S(0)), arm=side_pose(2), forearm=side_pose(0))), 85, 8),
+    "locust": (dict(pelvis=trunk(90), chest=trunk(70), head=trunk(55),
+                    **both(thigh=side_pose(-103), shin=side_pose(-103), foot=(S(-103), S(170)), arm=side_pose(-82), forearm=side_pose(-84))), 90, 10),
+    "updog": (dict(pelvis=trunk(68), chest=trunk(32), head=trunk(6),
+                   **both(thigh=side_pose(-97), shin=side_pose(-93), foot=(S(-100), S(170)), arm=side_pose(176), forearm=side_pose(180), hand=(S(90), S(0)))), 90, 8),
+    "wheel": (dict(pelvis=trunk(-90), chest=trunk(-128), head=trunk(-170),
+                   **both(thigh=side_pose(118), shin=side_pose(186), foot=flat_foot, arm=side_pose(186), forearm=side_pose(178), hand=(S(90), S(180)))), 90, 8),
+    "sidebend": (dict(chest=d(.36, 0, .93), head=d(.55, 0, .83),
+                      right=dict(arm=d(.12, 0, -1), forearm=d(.05, 0, -1)), left=dict(arm=d(.35, 0, .94), forearm=d(.75, 0, .66))), 0, 8),
+    "supinetwist": (dict(pelvis=(S(-90), v(.85, 0, .52)), chest=trunk(-90), head=trunk(-90),
+                         right=dict(thigh=d(.9, .42, 0), shin=d(.1, -.99, 0), arm=d(1, 0, 0), forearm=d(1, 0, 0)),
+                         left=dict(thigh=d(.8, .6, .05), shin=d(0, -1, 0), arm=d(-1, 0, 0), forearm=d(-1, 0, 0))), 35, 55),
+    "sideplank": (dict(pelvis=d(.95, 0, .31), chest=d(.95, 0, .31), head=d(.97, 0, .24),
+                       right=dict(thigh=d(-.95, 0, -.31), shin=d(-.95, 0, -.31), arm=d(0, 0, -1), forearm=d(0, 0, -1)),
+                       left=dict(thigh=d(-.95, 0, -.31), shin=d(-.95, 0, -.31), arm=d(0, 0, 1), forearm=d(0, 0, 1))), 0, 8),
+    "birddog": (dict(pelvis=trunk(90), chest=trunk(90), head=trunk(92),
+                     right=dict(thigh=side_pose(180), shin=side_pose(270), foot=(S(270), S(0)), arm=side_pose(90), forearm=side_pose(90)),
+                     left=dict(thigh=side_pose(270), shin=side_pose(270), arm=side_pose(180), forearm=side_pose(180), hand=(S(90), S(0)))), 90, 10),
+    "dolphin": (dict(pelvis=trunk(126), chest=trunk(132), head=trunk(140),
+                     **both(thigh=side_pose(214), shin=side_pose(214), foot=flat_foot, arm=side_pose(158), forearm=side_pose(90), hand=(S(90), S(0)))), 90, 8),
+    "chaturanga": (dict(pelvis=trunk(88), chest=trunk(88), head=trunk(84),
+                        **both(thigh=side_pose(268), shin=side_pose(268), foot=(S(180), S(90)), arm=side_pose(268), forearm=side_pose(180), hand=(S(90), S(0)))), 90, 8),
+    "crow": (dict(pelvis=trunk(66), chest=trunk(82), head=trunk(58),
+                  **mirror(thigh=(.34, .85, -.4), shin=(-.14, -.96, .24), arm=(.12, -.35, -.93), forearm=(-.04, .22, -.97), hand=(0, 1, 0))), 76, 6),
+    "cat": (dict(pelvis=trunk(68), chest=trunk(104), head=trunk(150),
+                 **both(thigh=side_pose(180), shin=side_pose(270), foot=(S(270), S(0)), arm=side_pose(180), forearm=side_pose(180), hand=(S(90), S(0)))), 90, 10),
+})
 MAT = (.55, .30, .85)
 
 def yoga(names):
