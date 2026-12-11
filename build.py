@@ -144,6 +144,7 @@ def head(path, title, description):
 
 ICONS = {
     "index.html": ("בית", "M3 11l9-7 9 7M5 10v10h14V10"),
+    "learn.html": ("צעדים", "M4 20h4v-4h4v-4h4V8h4V4"),
     "glossary.html": ("מילון", "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a1.5 1.5 0 0 0 1.5 1H19v-3M9 8h6"),
     "practice.html": ("שאלות", "M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h10"),
     "yoga.html": ("יוגה", "M12 3a2 2 0 1 0 .01 0M12 9v6M4 9l8 3 8-3M5 20l7-5 7 5"),
@@ -229,6 +230,9 @@ def lesson(i, n):
             "videos": split("videos", ","), "models": split("models", ",")}
 
 LESSONS = {(i, n): lesson(i, n) for i in range(1, 11) for n in (1, 2, 3)}
+for key, extra in json.loads((ROOT / "content" / "videos.json").read_text(encoding="utf-8")).items():
+    VIDEOS.update({v["id"]: v for v in extra})
+    LESSONS[tuple(int(x) for x in key.split("-"))]["videos"] += [v["id"] for v in extra]
 for i in range(1, 11):  # every section of the summary must land in exactly one lesson
     used = [h for n in (1, 2, 3) for h in LESSONS[i, n]["sections"] if h != "_intro" or "_intro" in sections(i)]
     assert sorted(used) == sorted(sections(i)), (i, used, list(sections(i)))
@@ -283,7 +287,7 @@ for i, title, body in UNITS:
     page(f"units/unit-{i:02}.html", title,
          f'<header class="banner"><p class="kicker">יחידה {i} מתוך 10</p><h1>{title}</h1>'
          f'<img src="../assets/art/unit-{i:02}.webp" alt="הדמיה אנטומית: {title}" width="800" height="620"></header>'
-         f'<h2>שלושה שיעורים</h2><p><a class="ana-button primary" href="lesson-{i:02}-1.html#steps">ללמוד את הנושא צעד אחר צעד</a></p><div class="lessons">{cards_}</div>'
+         f'<h2>שלושה שיעורים</h2><p><a class="ana-button primary" href="../learn.html#learn/u{i}">ללמוד את הנושא צעד אחר צעד</a></p><div class="lessons">{cards_}</div>'
          f'<details class="more" id="more"><summary>דף סיכום וטבלאות של היחידה</summary>{more}</details>'
          f'<section class="explore"><h2>חקירה בתנועה</h2><p><strong>{idea}.</strong> {move}.</p>'
          f'<p class="note">לאט, בטווח קטן ובלי כאב.</p></section>'
@@ -359,6 +363,88 @@ def glossary():
 
 glossary()
 
+def chunks(text):
+    """Short notes: cut at ### headings, then every few paragraphs. Tables and lists stay with what is above."""
+    out = []
+    for part in re.split(r"^(?=#{2,4} )", text, flags=re.M):
+        if not part.strip():
+            continue
+        heading = None
+        if part.startswith("#"):
+            first, part = part.split("\n", 1)
+            heading = first.lstrip("# ").strip()
+        notes, current, size = [], [], 0
+        for block in re.split(r"\n\s*\n", part.strip()):
+            attached = block.lstrip().startswith(("- ", "|", "1. "))
+            if current and not attached and size > 280:
+                notes.append("\n\n".join(current))
+                current, size = [], 0
+            current.append(block)
+            size += len(block)
+        if current:
+            notes.append("\n\n".join(current))
+        out.append((heading, [videos(md(note)) for note in notes if note.strip()]))
+    return out
+
+def journey():
+    """The data of learn.html: one chapter per unit, built from its three lessons."""
+    games = json.loads((ROOT / "content" / "games.json").read_text(encoding="utf-8"))
+    chapters, asked, life = [], [], []
+    for i, title, _ in UNITS:
+        steps = []
+        for n in (1, 2, 3):
+            data, parts = LESSONS[i, n], sections(i)
+            text = "\n\n".join(parts[h] for h in data["sections"] if h in parts) + "\n\n" + data["body"]
+            first = len(steps)
+            steps.append({"h": data["title"], "d": "", "parts": [f"<p><b>בשתי מילים:</b> {INTRO[i, n]}</p>"]})
+            steps += [{"h": heading or data["title"], "d": "", "parts": notes} for heading, notes in chunks(text) if notes]
+            watch = "".join(
+                f'<figure><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="{html.escape(VIDEOS[v]["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+                f'<figcaption>{VIDEOS[v]["title"]} · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v={v}">לצפייה ביוטיוב</a></figcaption></figure>'
+                for v in data["videos"] if v not in text)
+            watch += "".join(f'<p><a target="_blank" rel="noopener" href="https://caskanatomy.info/open3dviewer/?model={m}">לסובב בתלת מימד: {MODELS[m]}</a></p>' for m in data["models"])
+            if watch:
+                steps.append({"h": "צופים: " + data["title"], "d": "", "parts": [watch]})
+            for k, (question, right, *rest) in enumerate(HARD[i, n]):
+                item = [question, [right, *rest[:-1]], rest[-1]]
+                if k == 3:
+                    life.append({"l": i, "s": item[0], "a": item[1], "e": item[2]})
+                else:
+                    asked.append({"l": i, "s": min(first + 1 + k, len(steps) - 1), "q": item[0], "a": item[1], "e": item[2]})
+        chapters.append({"id": f"u{i}", "l": i, "t": title, "intro": "", "st": steps})
+    tables = []
+    for section in re.split(r"^## ", (ROOT / "content" / "facts.txt").read_text(encoding="utf-8"), flags=re.M)[1:]:
+        number, body = section.split("\n", 1)
+        tables.append({"t": f"יחידה {number}", "l": int(number), "h": ["מושג", "הסבר"], "r": [line.split("|") for line in body.splitlines() if "|" in line]})
+    cards_ = [{"l": int(u), "f": term, "b": meaning, "x": ""} for u, pairs in PRACTICE["cards"].items() for term, meaning in pairs]
+    data = {"LES": {str(i): t for i, t, _ in UNITS}, "GAMES": games["games"], "LIFE": life, "ORDER": games["order"],
+            "MX": tables, "CARDS": cards_, "CH": chapters, "QB": asked}
+    (ROOT / "assets" / "learn-data.js").write_text("".join(f"const {k}={json.dumps(v, ensure_ascii=False)};\n" for k, v in data.items()), encoding="utf-8")
+    (ROOT / "learn.html").write_text(f"""<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>צעד אחר צעד | {SITE}</title>
+{head("learn.html", "צעד אחר צעד", ABOUT)}
+<script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/learn.css">
+</head>
+<body class="app app-learn c-ktiva">
+<header class="ahead slim"><div class="ahd"><div class="strip"><a href="index.html">→ {SITE}</a><span></span></div></div></header>
+<button type="button" class="themebtn" id="theme">בהיר / כהה</button>
+<div class="wrap" id="app"></div>
+<div class="bar" id="bar" hidden><div class="in" id="barIn"></div></div>
+<script>document.getElementById("theme").onclick=function(){{var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches,t=dark?"light":"dark";r.dataset.theme=t;try{{localStorage.setItem("theme",t)}}catch(e){{}}}}</script>
+<script src="assets/learn-data.js"></script>
+<script src="assets/learn.js"></script>
+</body>
+</html>
+""", encoding="utf-8")
+
+journey()
+
 (ROOT / "assets" / "data.js").write_text("window.BANK=" + json.dumps(BANK, ensure_ascii=False) + ";\nwindow.CARDS="
     + json.dumps(PRACTICE["cards"], ensure_ascii=False) + ";\nwindow.YOGA="
     + json.dumps(json.loads((ROOT / "content" / "yoga-quiz.json").read_text(encoding="utf-8")), ensure_ascii=False) + ";\nwindow.HARD="
@@ -387,7 +473,7 @@ def card(i, t, body):
             f'<img src="assets/art/unit-{i:02}.webp" alt="" width="800" height="620" loading="lazy">'
             f'<p class="meta"><span class="num">יחידה {i}</span><span class="best"></span></p>'
             f'<h3><a href="units/unit-{i:02}.html">{t}</a></h3><ol>{lessons}</ol>'
-            f'<a class="ana-button" href="units/lesson-{i:02}-1.html#steps">צעד אחר צעד</a></article>')
+            f'<a class="ana-button" href="learn.html#learn/u{i}">צעד אחר צעד</a></article>')
 
 cards = "".join(card(*u) for u in UNITS)
 titles = {f"{i}-{n}": data["title"] for (i, n), data in LESSONS.items()}
@@ -421,6 +507,7 @@ page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hi
 <details class="bybody" open><summary>ללמוד לפי אזור בגוף</summary>
 <div class="layers" role="group" aria-label="שכבה בציור הגוף"><button type="button" data-show="bones" aria-pressed="true">עצמות</button><button type="button" data-show="muscles" aria-pressed="false">שרירים</button></div>
 {bodymap.svg("bones")}{bodymap.svg("muscles", hidden=True)}</details>
+<a class="band quizband" href="learn.html"><div><strong>צעד אחר צעד</strong>מסע לימוד וזירת אימון</div><b>10</b></a>
 <a class="band" href="yoga.html"><div><strong>אנטומיה ביוגה</strong>מה קורה בגוף על המזרן</div><img src="assets/art/yoga-tree.webp" alt="" width="800" height="620"></a>
 <a class="band quizband" href="practice.html"><div><strong>מאגר שאלות</strong>תרגול או מבחן, עם הסברים</div><b>{len(QUESTIONS)}</b></a>
 <button type="button" class="install" id="install">להתקנה כאפליקציה בטלפון</button>

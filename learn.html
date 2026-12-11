@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>צעד אחר צעד | אנטומיה בתנועה</title>
+<meta name="description" content="לומדים אנטומיה מאפס: 30 שיעורים, אנטומיה ביוגה, סרטונים, מודלים בתלת מימד ו-500 שאלות.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="אנטומיה בתנועה">
+<meta property="og:title" content="צעד אחר צעד | אנטומיה בתנועה">
+<meta property="og:description" content="לומדים אנטומיה מאפס: 30 שיעורים, אנטומיה ביוגה, סרטונים, מודלים בתלת מימד ו-500 שאלות.">
+<meta property="og:url" content="https://aviay138.github.io/anatomy-in-motion-site/learn.html">
+<meta property="og:image" content="https://aviay138.github.io/anatomy-in-motion-site/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f0ede4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="אנטומיה בתנועה">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/learn.css">
+</head>
+<body class="app app-learn c-ktiva">
+<header class="ahead slim"><div class="ahd"><div class="strip"><a href="index.html">→ אנטומיה בתנועה</a><span></span></div></div></header>
+<button type="button" class="themebtn" id="theme">בהיר / כהה</button>
+<div class="wrap" id="app"></div>
+<div class="bar" id="bar" hidden><div class="in" id="barIn"></div></div>
+<script>document.getElementById("theme").onclick=function(){var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches,t=dark?"light":"dark";r.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}</script>
+<script src="assets/learn-data.js"></script>
+<script src="assets/learn.js"></script>
+</body>
+</html>

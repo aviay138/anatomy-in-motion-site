@@ -34,3 +34,6 @@ python build.py
 ## מאגר השאלות
 `practice.html` עם `assets/quiz.js` (לפי מנוע התרגול של חדר הלימוד). השאלות נבנות ל-`assets/bank.json` מתוך `content/challenge.txt` ו-`content/facts.txt`.
 `python3 tools/render/pose.py` מייצר את תנוחות היוגה ואת מפת הגוף.
+
+## צעד אחר צעד
+`learn.html` (`assets/learn.js`, `learn.css`) לפי חדר הלימוד. הנתונים נבנים מהשיעורים ל-`assets/learn-data.js`; המשחקים ב-`content/games.json`, הסרטונים הנוספים ב-`content/videos.json`.
