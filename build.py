@@ -237,6 +237,33 @@ for i in range(1, 11):  # every section of the summary must land in exactly one 
     used = [h for n in (1, 2, 3) for h in LESSONS[i, n]["sections"] if h != "_intro" or "_intro" in sections(i)]
     assert sorted(used) == sorted(sections(i)), (i, used, list(sections(i)))
 
+def stories():
+    """content/stories.txt: per lesson an opening puzzle (!), its answer (=) and examples from life (* title | text)."""
+    out = {}
+    for part in (ROOT / "content" / "stories.txt").read_text(encoding="utf-8").split("== ")[1:]:
+        key, *lines = part.strip().splitlines()
+        out[key] = {"q": lines[0][2:], "a": lines[1][2:], "life": [line[2:].split(" | ", 1) for line in lines[2:]]}
+        assert lines[0].startswith("! ") and lines[1].startswith("= ") and all(len(x) == 2 for x in out[key]["life"]), key
+    return out
+
+STORIES = stories()
+
+def hook(key):
+    story = STORIES[key]
+    return (f'<aside class="hook"><h2>נתחיל מחידה</h2><p>{story["q"]}</p>'
+            f'<details><summary>יש לי ניחוש, מה התשובה?</summary><p>{story["a"]}</p></details></aside>')
+
+def with_life(key, text, mark):
+    """Spread the examples from life between the sections of a lesson, each after the section before it."""
+    parts = re.split(rf"^(?={mark} )", text, flags=re.M)
+    first = 0 if parts[0].startswith(mark) else 1
+    body, sections_ = parts[:first], parts[first:]
+    cards = [f'<aside class="life"><strong>מהחיים: {t}</strong><p>{x}</p></aside>' for t, x in STORIES[key]["life"]]
+    for k, section in enumerate(sections_):
+        lo, hi = k * len(cards) // len(sections_), (k + 1) * len(cards) // len(sections_)
+        body.append(section.rstrip() + "\n\n" + "".join(c + "\n\n" for c in cards[lo:hi]))
+    return "".join(body)
+
 def lesson_media(data, text):
     players = "".join(
         f'<figure><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="{html.escape(VIDEOS[v]["title"])}" loading="lazy" '
@@ -271,7 +298,7 @@ for (i, n), data in LESSONS.items():
          f'<h1>{data["title"]}</h1><img src="../assets/art/unit-{i:02}.webp" alt="" width="800" height="620"></header>'
          f'<div class="reading"><button type="button" class="bigger">אותיות גדולות</button><button type="button" class="speak">להקריא לי</button></div><p class="speaknote" role="status"></p><div class="modes" role="group" aria-label="דרך הלמידה"><button type="button" data-mode="all" aria-pressed="true">קריאה רציפה</button><button type="button" data-mode="steps" aria-pressed="false">צעד אחר צעד</button></div>'
          f'<aside class="simple"><h2>בשתי מילים</h2><p>{INTRO[i, n]}</p></aside>'
-         f'<div id="read">{videos(md(text))}</div>{lesson_media(data, text)}{KNEE_CHECK if (i, n) == (3, 3) else ""}'
+         f'{hook(f"{i}-{n}")}<div id="read">{videos(md(with_life(f"{i}-{n}", text, "###")))}</div>{lesson_media(data, text)}{KNEE_CHECK if (i, n) == (3, 3) else ""}'
          f'<section class="challenge"><h2>האתגר</h2><div class="game" data-quiz="l-{i}-{n}" data-size="4"><h3>4 שאלות, תשובה אחת נכונה</h3></div>'
          f'<details class="think"><summary>עוד שאלות למחשבה</summary><div class="quiz">{checks}</div></details></section>'
          f'<button type="button" class="donebtn" data-lesson="{i}-{n}" aria-pressed="false">סיימתי את השיעור</button>'
@@ -422,7 +449,8 @@ def journey():
             text = "\n\n".join(parts[h] for h in data["sections"] if h in parts) + "\n\n" + data["body"]
             first = len(steps)
             steps.append({"h": data["title"], "d": "", "parts": [f"<p><b>בשתי מילים:</b> {INTRO[i, n]}</p>"]})
-            steps += [{"h": heading or data["title"], "d": "", "parts": notes} for heading, notes in chunks(text) if notes]
+            steps.append({"h": "נתחיל מחידה", "d": "", "parts": [hook(f"{i}-{n}")]})
+            steps += [{"h": heading or data["title"], "d": "", "parts": notes} for heading, notes in chunks(with_life(f"{i}-{n}", text, "###")) if notes]
             watch = "".join(
                 f'<figure><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="{html.escape(VIDEOS[v]["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
                 f'<figcaption>{VIDEOS[v]["title"]} · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v={v}">לצפייה ביוטיוב</a></figcaption></figure>'
@@ -440,7 +468,8 @@ def journey():
     steps = []
     for n, data in YOGA.items():
         first = len(steps)
-        for heading, notes in chunks(data["body"]):
+        steps.append({"h": data["title"], "d": "", "parts": [hook(f"y-{n}")]})
+        for heading, notes in chunks(with_life(f"y-{n}", data["body"], "##")):
             notes = [note.replace("<img alt=", '<img class="pose" loading="lazy" alt=') for note in notes]
             if notes:
                 steps.append({"h": heading or data["title"], "d": "", "parts": notes})
@@ -500,14 +529,14 @@ page("yoga.html", YOGA_TITLE,
      '<div class="game" data-quiz="yoga" data-size="10"><h3>חידון מושגים: 10 שאלות מתוך 20</h3></div></section>',
      color=11, scripts=True, description="אנטומיה ביוגה: תשעה שיעורים על תנוחות, נשימה ושרירים.")
 for n, data in YOGA.items():
-    body = md(data["body"]).replace("<img alt=", '<img class="pose" width="800" height="620" loading="lazy" alt=')
+    body = md(with_life(f"y-{n}", data["body"], "##")).replace("<img alt=", '<img class="pose" width="800" height="620" loading="lazy" alt=')
     watch = f'<h2>צופים</h2><div class="videos">{yoga_video(n)}</div>' if yoga_video(n) else ""
     quiz_ = "".join(f"<details><summary>{q[0]}</summary><p><strong>{q[1]}.</strong> {q[5]}</p></details>" for q in data["questions"])
     prev = f'<a href="yoga-{n-1}.html">→ השיעור הקודם</a>' if n > 1 else "<span></span>"
     nxt = f'<a href="yoga-{n+1}.html">השיעור הבא ←</a>' if n < len(YOGA) else '<a href="practice.html#p=11&d=0">לשאלות ←</a>'
     page(f"yoga-{n}.html", data["title"],
          f'<header class="banner"><p class="kicker">אנטומיה ביוגה, שיעור {n} מתוך {len(YOGA)}</p><h1>{data["title"]}</h1></header>'
-         f'<div id="read">{body}</div>{watch}<section class="quiz"><h2>בדקו את עצמכם</h2>{quiz_}</section><nav class="pager">{prev}{nxt}</nav>',
+         f'{hook(f"y-{n}")}<div id="read">{body}</div>{watch}<section class="quiz"><h2>בדקו את עצמכם</h2>{quiz_}</section><nav class="pager">{prev}{nxt}</nav>',
          color=11, description=f"אנטומיה ביוגה, שיעור {n}: {data['title']}", back=("yoga.html", YOGA_TITLE))
 
 art.write(ROOT / "assets" / "art")

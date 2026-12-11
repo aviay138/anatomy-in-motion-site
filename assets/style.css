@@ -388,3 +388,8 @@ img.pose{background:none;aspect-ratio:800/620}
 .region .hit{fill:transparent}
 .region:hover .pill,.region:focus-visible .pill{filter:brightness(1.2)}
 .region:focus-visible .pill{stroke:#ffc62b;stroke-width:4}
+
+.hook{margin:20px 0;padding:18px;border:2px solid currentColor;box-shadow:-6px 6px 0 #ffd23f}
+.hook h2{margin:0 0 8px;font-size:1.25rem}.hook p{margin:0 0 8px;font-size:1.08rem}.hook summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:44px}
+.life{margin:18px 0;padding:14px 16px;border-inline-start:8px solid #12a594;background:rgba(18,165,148,.11)}
+.life strong{display:block;margin-bottom:4px}.life p{margin:0}
