@@ -136,6 +136,73 @@
     b.replaceWith(frame);
   }));
 
+  // Progress: finished lessons and the last one opened, kept on this device.
+  const read = key => { try { return localStorage.getItem(key) || ""; } catch (e) { return ""; } };
+  const done = new Set(read("done").split(",").filter(Boolean));
+  const mark = () => {
+    document.querySelectorAll(".dots i, .lessoncard").forEach(x => x.classList.toggle("done", done.has(x.dataset.lesson)));
+    const b = document.querySelector(".donebtn");
+    if (b) {
+      const is = done.has(b.dataset.lesson);
+      b.setAttribute("aria-pressed", is);
+      b.textContent = is ? "השיעור סומן כגמור ✓" : "סיימתי את השיעור";
+    }
+  };
+  const doneButton = document.querySelector(".donebtn");
+  if (doneButton) {
+    save("last", doneButton.dataset.lesson);
+    doneButton.addEventListener("click", () => {
+      const id = doneButton.dataset.lesson;
+      done.has(id) ? done.delete(id) : done.add(id);
+      save("done", [...done].join(","));
+      mark();
+    });
+  }
+  mark();
+
+  const resume = document.getElementById("resume");
+  if (resume) {
+    const order = Object.keys(window.TITLES);
+    const last = read("last");
+    let next = last && done.has(last) ? order.slice(order.indexOf(last) + 1).find(id => !done.has(id)) : last;
+    if (window.TITLES[next]) {
+      const [u, n] = next.split("-");
+      resume.href = `units/lesson-${u.padStart(2, "0")}-${n}.html`;
+      resume.querySelector("small").textContent = `ממשיכים מכאן. סיימת ${done.size} מתוך 30 שיעורים`;
+      resume.querySelector("strong").textContent = window.TITLES[next];
+      resume.hidden = false;
+    }
+  }
+
+  const bar = document.querySelector(".progress");
+  if (bar) {
+    const move = () => {
+      const room = document.documentElement.scrollHeight - innerHeight;
+      bar.style.width = (room > 0 ? 100 * scrollY / room : 100) + "%";
+    };
+    addEventListener("scroll", move, { passive: true });
+    move();
+  }
+
+  document.querySelectorAll(".layers button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".layers button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    document.querySelectorAll(".bodymap").forEach(m => m.toggleAttribute("hidden", m.dataset.layer !== b.dataset.show));
+  }));
+
+  const q = document.getElementById("q");
+  if (q) {
+    q.addEventListener("input", () => {
+      const words = q.value.trim().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      document.querySelectorAll(".ana-unit").forEach(u => {
+        u.hidden = !words.every(w => u.dataset.search.includes(w));
+        if (!u.hidden) shown++;
+      });
+      document.querySelectorAll(".system").forEach(g => { g.hidden = !g.querySelector(".ana-unit:not([hidden])"); });
+      document.getElementById("count").textContent = words.length ? (shown ? `נמצאו ${shown} יחידות` : "לא נמצא. נסו מילה אחרת, למשל ברך.") : "";
+    });
+  }
+
   const install = document.getElementById("install");
   if (install) {
     let prompt = null;

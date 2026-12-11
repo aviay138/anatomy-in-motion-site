@@ -3,6 +3,7 @@ import hashlib, html, json, random, re
 from pathlib import Path
 import markdown
 import art
+import bodymap
 
 ROOT = Path(__file__).parent
 SITE = "אנטומיה בתנועה"
@@ -46,8 +47,9 @@ def quiz(number):
                     for n, q, a in QUESTIONS if n == str(number))
     return f'<section class="quiz"><h2>בדקו את עצמכם</h2>{items}</section>'
 
-COLORS = [("#d6336c", "#ffe3ee"), ("#0a7d8c", "#d8f6fa"), ("#2563eb", "#e0ebff"), ("#7c3aed", "#eee5ff"), ("#15803d", "#dcf7e3"),
-          ("#a15c00", "#fff0c2"), ("#c1121f", "#ffe2e2"), ("#0369a1", "#dbf0ff"), ("#4338ca", "#e5e4ff"), ("#a21caf", "#fbe3fd")]
+BONES, MUSCLES, MOVE = ("#2b45e8", "#e6e9ff"), ("#d41c55", "#ffe4ec"), ("#007a68", "#daf5ef")
+YOGA_COLOR = ("#6a22d6", "#eee5ff")
+COLORS = [MOVE, BONES, BONES, BONES, BONES, MUSCLES, MUSCLES, MUSCLES, MUSCLES, MOVE, YOGA_COLOR]
 MEDIA = json.loads((ROOT / "content" / "media.json").read_text(encoding="utf-8"))
 PRACTICE = json.loads((ROOT / "content" / "practice.json").read_text(encoding="utf-8"))
 
@@ -117,7 +119,7 @@ def head(path, title, description):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="{up}manifest.webmanifest">
-<meta name="theme-color" content="#7c3aed">
+<meta name="theme-color" content="#f6f5fd">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="אנטומיה">
@@ -125,35 +127,38 @@ def head(path, title, description):
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("{up}sw.js").catch(() => {{}});</script>"""
 
-def page(path, title, main, home=False, color=None, scripts=False, description=ABOUT):
+ICONS = {
+    "index.html": ("בית", "M3 11l9-7 9 7M5 10v10h14V10"),
+    "practice.html": ("תרגול", "M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h10"),
+    "yoga.html": ("יוגה", "M12 3a2 2 0 1 0 .01 0M12 9v6M4 9l8 3 8-3M5 20l7-5 7 5"),
+    "questions.html": ("שאלות", "M12 3a9 9 0 1 0 .01 0M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7M12 17h.01"),
+}
+
+def page(path, title, main, home=False, color=None, scripts=False, description=ABOUT, back=None):
     up = "../" if "/" in path else ""
-    links = [("index.html#units", "יחידות"), ("start.html", "מתחילים כאן"),
-             ("questions.html", "שאלות"), ("explorations.html", "תנועה"), ("about.html", "אודות")]
-    links.insert(2, ("practice.html", "תרגול"))
-    links.insert(2, ("yoga.html", "יוגה"))
-    nav = "".join(f'<a class="ana-button" href="{up}{h}"' + (' aria-current="page"' if h == path else "") + f'>{l}</a>'
-                  for h, l in links)
-    body = main if home else f'<article class="ana-page">{main}</article>'
+    tabs = "".join(
+        f'<a href="{up}{h}"' + (' aria-current="page"' if h == path else "") +
+        f'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg>{label}</a>' for h, (label, icon) in ICONS.items())
     style = f' style="{paint(color)}"' if color else ""
     js = f'<script src="{up}assets/data.js"></script>\n<script src="{up}assets/app.js"></script>\n' if scripts else ""
+    back_link = f'<a class="back" href="{up}{back[0]}">{back[1]} ‹</a>' if back else ""
     (ROOT / path).write_text(f"""<!doctype html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title} | {SITE}</title>
 {head(path, title, description)}
-<link rel="stylesheet" href="{up}assets/skeleton.css">
+<link rel="stylesheet" href="{up}assets/fonts.css">
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
-<body>
-<div class="ana-room"{style}>
-<nav class="ana-nav" aria-label="ניווט בחדר הלימוד"><a class="ana-home" href="{up}index.html">חדר הלימוד</a><div class="ana-navlinks">{nav}</div></nav>
-<main>
-{body}
+<body{style}>
+<header class="top"><a class="brand" href="{up}index.html">{SITE}</a>{back_link}</header>
+<main class="wrap">
+{main}
 </main>
-<footer class="ana-footer">אתר לימוד עצמאי. <a href="{up}about.html">על האתר והמקורות</a></footer>
-</div>
+<footer><a href="{up}start.html">מתחילים כאן</a><a href="{up}explorations.html">חקירות בתנועה</a><a href="{up}about.html">על האתר והמקורות</a></footer>
+<nav class="tabs" aria-label="ניווט ראשי">{tabs}</nav>
 {js}</body>
 </html>
 """, encoding="utf-8")
@@ -221,6 +226,9 @@ def lesson_media(data, text):
         out += f'<h2>מסובבים בתלת מימד</h2><div class="models">{models}</div><p class="note">המודלים: Open 3D Model, ברישיון CC BY-SA.</p>'
     return f'<section class="media" id="media">{out}</section>' if out else ""
 
+def plain_words(text):
+    return re.sub(r"\]\([^)]*\)|[#*|\[]", " ", text).split()
+
 for (i, n), data in LESSONS.items():
     parts = sections(i)
     text = "\n\n".join(parts[h] for h in data["sections"] if h in parts) + "\n\n" + data["body"]
@@ -229,19 +237,23 @@ for (i, n), data in LESSONS.items():
             f'<a href="lesson-{i-1:02}-3.html">→ השיעור הקודם</a>' if i > 1 else "<span></span>")
     nxt = (f'<a href="lesson-{i:02}-{n+1}.html">השיעור הבא ←</a>' if n < 3 else
            f'<a href="lesson-{i+1:02}-1.html">השיעור הבא ←</a>' if i < 10 else '<a href="../practice.html">לתרגול ←</a>')
+    steps = "".join(f'<a href="lesson-{i:02}-{k}.html" aria-label="שיעור {k}"' + (' aria-current="step"' if k == n else "") + '></a>' for k in (1, 2, 3))
+    minutes = max(2, round(len(plain_words(text)) / 130))
     page(f"units/lesson-{i:02}-{n}.html", data["title"],
-         f'<header class="banner"><p class="kicker"><a href="unit-{i:02}.html">יחידה {i}: {META[i-1]["title"]}</a> · שיעור {n} מתוך 3</p>'
+         f'<div class="progress" aria-hidden="true"></div><header class="banner"><div class="steps">{steps}</div>'
+         f'<p class="kicker">שיעור {n} מתוך 3, כ-{minutes} דקות קריאה</p>'
          f'<h1>{data["title"]}</h1><img src="../assets/art/unit-{i:02}.svg" alt="" width="360" height="280"></header>'
          f'<div id="read">{videos(md(text))}</div>{lesson_media(data, text)}{KNEE_CHECK if (i, n) == (3, 3) else ""}'
          f'<section class="quiz"><h2>בדקו את עצמכם</h2>{checks}</section>'
-         f'<p><a href="unit-{i:02}.html#practice">חידון, התאמה וכרטיסיות של היחידה ←</a></p><nav class="pager">{prev}{nxt}</nav>',
-         color=i, scripts=True, description=f"שיעור {n} ביחידה {i}: {META[i-1]['title']}")
+         f'<button type="button" class="donebtn" data-lesson="{i}-{n}" aria-pressed="false">סיימתי את השיעור</button>'
+         f'<p><a href="unit-{i:02}.html#practice">חידון, התאמה וכרטיסיות של היחידה</a></p><nav class="pager">{prev}{nxt}</nav>',
+         color=i, scripts=True, description=f"שיעור {n} ביחידה {i}: {META[i-1]['title']}", back=(f"units/unit-{i:02}.html", META[i-1]["title"]))
 for i, title, body in UNITS:
     _, idea, move = EXPLORE[str(i)]
     prev = f'<a href="unit-{i-1:02}.html">→ יחידה {i-1}</a>' if i > 1 else "<span></span>"
     nxt = f'<a href="unit-{i+1:02}.html">יחידה {i+1} ←</a>' if i < 10 else '<a href="../questions.html">לבנק השאלות ←</a>'
     cards_ = "".join(
-        f'<a class="lessoncard" href="lesson-{i:02}-{n}.html"><span>שיעור {n}</span>{LESSONS[i, n]["title"]}</a>' for n in (1, 2, 3))
+        f'<a class="lessoncard" data-lesson="{i}-{n}" href="lesson-{i:02}-{n}.html"><span>{n}</span><div>{LESSONS[i, n]["title"]}<small>שיעור {n}</small></div></a>' for n in (1, 2, 3))
     more = md((ROOT / "content" / f"more-{i:02}.md").read_text(encoding="utf-8"))
     page(f"units/unit-{i:02}.html", title,
          f'<header class="banner"><p class="kicker">יחידה {i} מתוך 10</p><h1>{title}</h1>'
@@ -251,7 +263,7 @@ for i, title, body in UNITS:
          f'<section class="explore"><h2>חקירה בתנועה</h2><p><strong>{idea}.</strong> {move}.</p>'
          f'<p class="note">לאט, בטווח קטן ובלי כאב.</p></section>'
          f'{practice(i)}{quiz(i)}<nav class="pager">{prev}{nxt}</nav>',
-         color=i, scripts=True)
+         color=i, scripts=True, back=("index.html", "כל היחידות"))
 
 for name in ["start", "about", "explorations"]:
     title, body = read(name)
@@ -281,50 +293,42 @@ page("yoga.html", yoga_title,
      f'<header class="banner"><p class="kicker">שיעור נוסף</p><h1>{yoga_title}</h1><img src="assets/art/yoga-tree.svg" alt="" width="360" height="280"></header>'
      f'<div id="read">{yoga_html}</div><section class="practice" id="practice"><h2>מתרגלים</h2>'
      f'<div class="game" data-quiz="yoga" data-size="10"><h3>חידון יוגה: 10 שאלות מתוך 20</h3></div></section>',
-     color=4, scripts=True, description="מה קורה בגוף בתנוחות יוגה: נשימה, עקרונות, שרירים, מפרקים, התאמות ורצף לתרגול.")
+     color=11, scripts=True, description="מה קורה בגוף בתנוחות יוגה: נשימה, עקרונות, שרירים, מפרקים, התאמות ורצף לתרגול.")
 
 def plain(text):
     text = re.sub(r"\]\([^)]*\)", "]", text)
     return " ".join(re.sub(r"[#*|\[\]]", " ", text).split())
 
-cards = "".join(
-    f'<article class="ana-unit" style="{paint(i)}" data-unit="{i}" data-search="{html.escape(" ".join([t, META[i-1]["summary"], META[i-1]["keywords"], plain(body), plain((ROOT / "content" / f"more-{i:02}.md").read_text(encoding="utf-8")),
-                                          *[LESSONS[i, n]["title"] + " " + plain(LESSONS[i, n]["body"]) for n in (1, 2, 3)]]))}">'
-    f'<img src="assets/art/unit-{i:02}.svg" alt="" width="360" height="280" loading="lazy"><div class="ana-unit-meta"><span dir="ltr">{i:02}</span><span>3 שיעורים</span><span class="best"></span></div>'
-    f'<h3><a href="units/unit-{i:02}.html">{t}</a></h3><p>{META[i-1]["summary"]}</p></article>'
-    for i, t, body in UNITS)
+def row(i, t, body):
+    search = " ".join([t, META[i-1]["summary"], META[i-1]["keywords"], plain(body), plain((ROOT / "content" / f"more-{i:02}.md").read_text(encoding="utf-8")),
+                       *[LESSONS[i, n]["title"] + " " + plain(LESSONS[i, n]["body"]) for n in (1, 2, 3)]])
+    dots = "".join(f'<i data-lesson="{i}-{n}"></i>' for n in (1, 2, 3))
+    return (f'<article class="ana-unit" style="{paint(i)}" data-unit="{i}" data-search="{html.escape(search)}">'
+            f'<img src="assets/art/unit-{i:02}.svg" alt="" width="104" height="84" loading="lazy"><div><h3><a href="units/unit-{i:02}.html">{t}</a></h3>'
+            f'<p class="meta"><span>יחידה {i}</span><span class="dots" aria-hidden="true">{dots}</span><span class="best"></span></p></div></article>')
 
-page("index.html", "חדר הלימוד", f"""<header class="ana-hero">
-<p class="ana-kicker">חדר לימוד עצמאי</p>
-<div class="ana-stamp">30<br>שיעורים</div>
-<h1><span>אנטומיה</span><span class="ana-outline">בתנועה</span></h1>
-<img class="heroart" src="assets/art/hero.svg" alt="" width="360" height="280">
-<p class="ana-intro">להבין איך הגוף בנוי, ואז לראות את זה בתנועה. בוחרים נושא, לומדים מאפס ומתרגלים.</p>
-<div class="ana-search" role="search"><input id="q" aria-label="חיפוש בנושא לימוד" placeholder="מה לחפש? למשל ברך או נשימה">
-<button type="button" class="ana-button ana-search-button" id="go">חיפוש</button></div>
+SYSTEMS = [("יסודות", [1]), ("עצמות ומפרקים", [2, 3, 4, 5]), ("שרירים", [6, 7, 8, 9]), ("תנועה", [10])]
+groups = "".join(
+    f'<section class="system" style="{paint(ids[0])}"><h2>{name}</h2>' + "".join(row(*UNITS[k - 1]) for k in ids) + "</section>"
+    for name, ids in SYSTEMS)
+titles = {f"{i}-{n}": data["title"] for (i, n), data in LESSONS.items()}
+
+page("index.html", "חדר הלימוד", f"""<a class="resume" id="resume" hidden><small></small><strong></strong></a>
+<header class="hero">
+<h1><span>אנטומיה</span><span style="color:var(--bones)">בתנועה</span></h1>
+<p>נוגעים באזור בגוף ומתחילים ללמוד אותו, מאפס.</p>
+<div class="layers" role="group" aria-label="שכבה בציור הגוף"><button type="button" data-show="bones" aria-pressed="true">עצמות</button><button type="button" data-show="muscles" aria-pressed="false">שרירים</button></div>
+{bodymap.svg("bones")}{bodymap.svg("muscles", hidden=True)}
+<div class="ends"><a href="units/unit-01.html">להתחיל מהיסודות</a><a href="units/unit-10.html">לחבר הכל לתנועה</a></div>
 </header>
-<a class="bigpractice" href="practice.html">500 שאלות לתרגול ←</a>
-<a class="bigpractice yoga" href="yoga.html">שיעור נוסף: אנטומיה ביוגה ←</a>
+<a class="band" href="yoga.html"><div><strong>אנטומיה ביוגה</strong>מה קורה בגוף על המזרן</div><img src="assets/art/yoga-tree.svg" alt="" width="360" height="280"></a>
+<a class="band quizband" href="practice.html"><div><strong>תרגול</strong>שאלות אקראיות, עם ניקוד</div><b>500</b></a>
+<input class="search" id="q" type="search" aria-label="חיפוש בנושאי הלימוד" placeholder="מה לחפש? למשל ברך או נשימה">
+<p role="status" id="count"></p>
+<div id="units">{groups}</div>
 <button type="button" class="install" id="install">להתקנה כאפליקציה בטלפון</button>
 <p class="installhelp" id="installhelp" hidden><strong>אייפון (Safari):</strong> כפתור השיתוף, ואז "הוספה למסך הבית".<br><strong>אנדרואיד (Chrome):</strong> תפריט שלוש הנקודות, ואז "התקנת האפליקציה" או "הוספה למסך הבית".</p>
-<section class="ana-section" id="units">
-<div class="ana-section-head"><h2>יחידות הלימוד</h2><span role="status" id="count">10 נושאים</span></div>
-<div class="ana-grid">{cards}</div>
-</section>
-<script>
-const q = document.getElementById("q");
-function search() {{
-  const words = q.value.trim().split(/\\s+/).filter(Boolean);
-  let shown = 0;
-  document.querySelectorAll(".ana-unit").forEach(u => {{
-    u.hidden = !words.every(w => u.dataset.search.includes(w));
-    if (!u.hidden) shown++;
-  }});
-  document.getElementById("count").textContent = words.length ? "תוצאות: " + shown : "10 נושאים";
-}}
-q.addEventListener("input", search);
-document.getElementById("go").addEventListener("click", () => {{ search(); document.getElementById("units").scrollIntoView(); }});
-</script>""", home=True, scripts=True)
+<script>window.TITLES = {json.dumps(titles, ensure_ascii=False)};</script>""", home=True, scripts=True)
 
 
 files = sorted(str(f.relative_to(ROOT)).replace("\\", "/") for pattern in ("*.html", "units/*.html", "assets/*.css", "assets/*.js",
