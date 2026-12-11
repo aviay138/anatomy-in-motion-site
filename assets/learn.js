@@ -43,20 +43,21 @@ const flowV=(items)=>`<div class="flow">${items.map((it,i)=>`${i?'<div class="ar
 const chain=(xs,note)=>`<div class="chain">${xs.map((x,i)=>`${i?'<i>←</i>':''}<span>${x}</span>`).join('')}</div>${note?`<div class="loop">${note}</div>`:''}`;
 const DG={};
 function pinAll(a){return shuffle(a.map((t,i)=>({t,i})))}
-let usedQ=new Set();
-function pickQ(l,n,lo,hi){const ok=i=>QB[i].l===l&&!usedQ.has(i);let pool=QB.map((q,i)=>i).filter(i=>ok(i)&&(hi===undefined||(QB[i].s>lo&&QB[i].s<=hi)));if(hi!==undefined&&!pool.length)pool=QB.map((q,i)=>i).filter(i=>ok(i)&&QB[i].s<=hi);const r=shuffle(pool).slice(0,n);r.forEach(i=>usedQ.add(i));return r.map(i=>QB[i])}
 function checkHTML(q,label){const qi=QB.indexOf(q);return `<div class="chk" data-qi="${qi}"><div class="chk-h">${label||'עצור ובדוק'}</div><p>${esc(q.q)}</p><div class="opts">${pinAll(q.a).map(o=>`<button class="opt" data-ci="${o.i}">${esc(o.t)}</button>`).join('')}</div><div class="chk-fb"></div></div>`}
 let LS=null;
 function buildSteps(c){
-  usedQ=new Set();const S=[];let last=-1;
+  const S=[],mine=c.l?QB.filter(q=>q.l===c.l&&q.s!==undefined):[];
   if(c.intro)S.push({k:'st',h:c.t,html:c.intro});
   c.st.forEach((s,i)=>{
     const sum=s.h==='בקצרה';
-    s.parts.forEach((p,j)=>S.push({k:'st',si:i,h:s.h,sum,html:(j===0&&s.d&&DG[s.d]?`<div class="diag">${DG[s.d]()}</div>`:'')+p,part:s.parts.length>1?`${j+1}/${s.parts.length}`:''}));
-    if(c.l&&i%2===1&&!sum&&i<c.st.length-1){const q=pickQ(c.l,1,last,i)[0];last=i;if(q)S.push({k:'chk',q,label:'עצור ובדוק'})}
+    s.parts.forEach((p,j)=>{
+      S.push({k:'st',si:i,h:s.h,sum,html:(j===0&&s.d&&DG[s.d]?`<div class="diag">${DG[s.d]()}</div>`:'')+p,part:s.parts.length>1?`${j+1}/${s.parts.length}`:''});
+      /* a question comes right after the slide that explains it */
+      mine.filter(q=>q.s===i&&q.p===j).forEach(q=>S.push({k:'chk',q,label:`שאלה על: ${q.h}`}));
+    });
   });
-  if(c.l){pickQ(c.l,3).forEach((q,i)=>S.push({k:'chk',q,label:`בדוק את עצמך · ${i+1}/5`}));
-    shuffle(LIFE.filter(x=>x.l===c.l)).slice(0,2).forEach((x,i)=>{const q={q:x.s,a:x.a,e:x.e,l:-1};QB.push(q);S.push({k:'chk',q,label:`מהחיים · ${i+4}/5`})})}
+  if(c.l){shuffle(mine).slice(0,3).forEach(q=>S.push({k:'chk',q,label:`חזרה בסוף היחידה, על: ${q.h}`}));
+    shuffle(LIFE.filter(x=>x.l===c.l)).slice(0,2).forEach(x=>{const q={q:x.s,a:x.a,e:x.e,l:-1};QB.push(q);S.push({k:'chk',q,label:'חזרה בסוף היחידה, מהחיים'})})}
   S.push({k:'end'});return S;
 }
 function learn(id){

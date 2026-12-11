@@ -488,6 +488,24 @@ def chunks(text):
         out.append((heading, [videos(md(note)) for note in notes if note.strip()]))
     return out
 
+# Which section of each lesson explains each of its first three questions (position in the lesson's list of headings).
+ASKS = {k: [int(x) for x in v] for k, v in (pair.split(":") for pair in """1-1:233 1-2:234 1-3:324 2-1:342 2-2:432 2-3:123 3-1:232 3-2:231 3-3:132
+4-1:322 4-2:121 4-3:314 5-1:342 5-2:122 5-3:231 6-1:556 6-2:534 6-3:122 7-1:345 7-2:543 7-3:324 8-1:432 8-2:214 8-3:234 9-1:324 9-2:243 9-3:544
+10-1:435 10-2:235 10-3:214""".split())}
+YOGA_ASKS = {1: ["יציבות וניידות", "מתח מול דחיסה", "בסיס ושרשרת"], 2: ["הסרעפת", "שרירי עזר", "מערכת העצבים"],
+             3: ["לוחם 1", "תנוחת הכיסא", "המשולש"], 4: ["מי מחזיק", None, "העץ"], 5: ["כיפוף בישיבה", "היונה", "צעד נמוך"],
+             6: ["גמל", "גשר", "קוברה"], 7: ["פיתולים", "פלאנק", "הסירה"], 8: ["כלב מביט מטה", "צ'טורנגה", "השכמה"],
+             9: ["איך בונים", "כאב", "עם קבוצת"]}
+
+def place(steps, first, heading, words, fallback):
+    """The slide that explains a question: in the section with that heading, the part that shares most words with it."""
+    found = [(i, j, part) for i in range(first, len(steps)) for j, part in enumerate(steps[i]["parts"])
+             if (steps[i]["h"] == heading or (heading != "פלאנק" and steps[i]["h"].startswith(heading)))
+             and 'class="hook"' not in part and 'class="intro"' not in part and "בשתי מילים:" not in part]
+    assert found, (heading, fallback)
+    wanted = {w[-4:] for w in re.findall(r"[א-ת]{3,}", words)}
+    return max(found, key=lambda f: len(wanted & {w[-4:] for w in re.findall(r"[א-ת]{3,}", re.sub(r"<[^>]+>", " ", f[2]))}))[:2]
+
 def journey():
     """The data of learn.html: one chapter per unit, built from its three lessons."""
     games = json.loads((ROOT / "content" / "games.json").read_text(encoding="utf-8"))
@@ -500,7 +518,7 @@ def journey():
             first = len(steps)
             seen = set()
             if n == 1:
-                steps.append({"h": "ברוכים הבאים ליחידה", "d": "", "parts": [intro(f"u{i}", title)]})
+                steps.append({"h": "ברוכים הבאים ליחידה", "d": "", "parts": [intro(f"u{i}", title)] + (['<p>לפני הכל: <a href="what.html">מה זה בכלל אנטומיה בתנועה, מי הגה את זה ולמה זה עוזר</a></p>'] if i == 1 else [])})
                 first = len(steps)
             steps.append({"h": data["title"], "d": "", "parts": [intro(f"{i}-{n}", data["title"]), f"<p><b>בשתי מילים:</b> {INTRO[i, n]}</p>"]})
             steps.append({"h": "נתחיל מחידה", "d": "", "parts": [hook(f"{i}-{n}")]})
@@ -517,7 +535,10 @@ def journey():
                 if k == 3:
                     life.append({"l": i, "s": item[0], "a": item[1], "e": item[2]})
                 else:
-                    asked.append({"l": i, "s": min(first + 1 + k, len(steps) - 1), "q": item[0], "a": item[1], "e": item[2]})
+                    names = data["sections"] + headings_of(data["body"], "###")
+                    heading = names[ASKS[f"{i}-{n}"][k]]
+                    at, part = place(steps, first, data["title"] if heading == "_intro" else heading, question + " " + right, (i, n, k))
+                    asked.append({"l": i, "s": at, "p": part, "h": steps[at]["h"], "q": item[0], "a": item[1], "e": item[2]})
         chapters.append({"id": f"u{i}", "l": i, "t": title, "intro": "", "st": steps})
     steps = []
     for n, data in YOGA.items():
@@ -537,7 +558,9 @@ def journey():
             if k == 3:
                 life.append({**item, "s": question})
             else:
-                asked.append({**item, "s": min(first + 1 + k, len(steps) - 1), "q": question})
+                heading = YOGA_ASKS[n][k] or data["title"]
+                at, part = place(steps, first, heading, question + " " + right, (n, k))
+                asked.append({**item, "s": at, "p": part, "h": steps[at]["h"], "q": question})
     chapters.append({"id": "u11", "l": 11, "t": YOGA_TITLE, "intro": "", "st": steps})
     tables = []
     for section in re.split(r"^## ", (ROOT / "content" / "facts.txt").read_text(encoding="utf-8"), flags=re.M)[1:]:

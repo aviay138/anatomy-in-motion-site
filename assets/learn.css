@@ -456,3 +456,8 @@ body.app-mem{--bg:var(--paper);--card:var(--paper);--line:var(--ink);--back:var(
 
 .intro{margin:20px 0;padding:4px 0}
 .intro h2{margin:0 0 8px;font-size:1.35rem}.intro p{margin:0 0 12px;font-size:1.12rem;line-height:1.75}.intro ol{margin:0;padding-inline-start:22px;line-height:1.8}
+
+/* long chapters: the progress marks shrink instead of spilling off a phone */
+.app-learn .segs{gap:1px}
+.app-learn .segs i{min-width:0;flex:1 1 0}
+.app-learn .segs i.q{flex:1 1 0;max-width:7px}
