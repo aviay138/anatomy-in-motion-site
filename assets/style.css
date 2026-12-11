@@ -311,3 +311,17 @@ details.think>summary{cursor:pointer;font-weight:700;min-height:44px}
 .banner img{background:none}
 footer .credit{flex-basis:100%;margin:0;font-size:12px;color:var(--muted)}
 .ana-unit>img{object-fit:cover}
+
+/* glossary */
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.letters a{display:grid;place-items:center;min-width:44px;height:44px;padding:0 6px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}
+.letters a:nth-child(3n+1){background:#ffc62b;color:#171613}.letters a:nth-child(3n+2){background:#03b2a8;color:#171613}.letters a:nth-child(3n){background:#ff6f9f;color:#171613}
+.letter{scroll-margin-top:70px}
+.letter dl{margin:0}
+.entry{padding:10px 0;border-bottom:1px solid var(--line)}
+.entry dt{font-weight:700;font-size:19px}
+.entry dd{margin:2px 0 0}
+.entry dd a{font-size:13px;font-weight:700;color:var(--ct);white-space:nowrap}
+.dictlink{display:block;margin-top:18px;padding:12px 16px;background:#7a2fd0;color:#fff;text-decoration:none;border:2px solid var(--line);box-shadow:-5px 5px 0 var(--line)}
+.dictlink strong{display:block;font:700 36px/1 var(--display)}
+.tabs a:nth-child(5) svg{color:#c98a00}.tabs a[aria-current]:nth-child(5) svg{color:#171613}

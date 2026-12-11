@@ -370,6 +370,22 @@
     });
   }
 
+  const gq = document.getElementById("gq");
+  if (gq) {
+    gq.addEventListener("input", () => {
+      const words = gq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      document.querySelectorAll(".entry").forEach(e => {
+        const text = e.querySelector("dt").textContent.toLowerCase() + " " + e.querySelector("dd").firstChild.textContent;
+        e.hidden = !words.every(w => text.includes(w));
+        if (!e.hidden) shown++;
+      });
+      document.querySelectorAll(".letter").forEach(l => { l.hidden = !l.querySelector(".entry:not([hidden])"); });
+      document.querySelector(".letters").hidden = words.length > 0;
+      document.getElementById("gcount").textContent = words.length ? (shown === 1 ? "נמצא מושג אחד" : shown ? `נמצאו ${shown} מושגים` : "לא נמצא. נסו מילה אחרת.") : "";
+    });
+  }
+
   const install = document.getElementById("install");
   if (install) {
     let prompt = null;

@@ -144,6 +144,7 @@ def head(path, title, description):
 
 ICONS = {
     "index.html": ("בית", "M3 11l9-7 9 7M5 10v10h14V10"),
+    "glossary.html": ("מילון", "M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a1.5 1.5 0 0 0 1.5 1H19v-3M9 8h6"),
     "practice.html": ("תרגול", "M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h10"),
     "yoga.html": ("יוגה", "M12 3a2 2 0 1 0 .01 0M12 9v6M4 9l8 3 8-3M5 20l7-5 7 5"),
     "questions.html": ("שאלות", "M12 3a9 9 0 1 0 .01 0M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7M12 17h.01"),
@@ -307,6 +308,43 @@ page("practice.html", "תרגול", f"""<h1>תרגול</h1><p>בוחרים נו�
 <label>שאלות <select id="size"><option>10</option><option selected>20</option><option>50</option></select></label></div>
 <div class="game" id="exam" data-quiz="all" data-size="20"><h3>מבחן</h3></div>""", scripts=True)
 
+def glossary():
+    """One alphabetical page of every term in the question banks and flashcards."""
+    terms, unit = {}, None
+    rows = []
+    for line in (ROOT / "content" / "facts.txt").read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            unit = int(line[3:])
+        elif "|" in line and unit:
+            rows.append((unit, *line.strip().split("|", 1)))
+    rows += [(int(k), term, meaning) for k, cards in PRACTICE["cards"].items() for term, meaning in cards]
+    for unit, term, meaning in rows:
+        entry = terms.setdefault(term, ([], set()))
+        if meaning not in entry[0] and not any(meaning in m for m in entry[0]):
+            entry[0].append(meaning)
+        entry[1].add(unit)
+    # "the joint ..." files under the word after "the"
+    key = lambda t: t[1:] if t.startswith(("המפרק ", "המלאולוס")) else t
+    letters = {}
+    for term in sorted(terms, key=key):
+        first = key(term)[0]
+        letters.setdefault("A-Z" if first.isascii() else first, []).append(term)
+    ident = {letter: f"letter-{n}" for n, letter in enumerate(letters)}
+    index = "".join(f'<a href="#{ident[x]}">{x}</a>' for x in letters)
+    body = "".join(
+        f'<section class="letter" id="{ident[x]}"><h2>{x}</h2><dl>' + "".join(
+            f'<div class="entry"><dt>{html.escape(t, quote=False)}</dt><dd>{html.escape("; ".join(terms[t][0]), quote=False)} '
+            + " ".join(f'<a href="units/unit-{u:02}.html" style="{paint(u)}">יחידה {u}</a>' for u in sorted(terms[t][1]))
+            + "</dd></div>" for t in names) + "</dl></section>"
+        for x, names in letters.items())
+    page("glossary.html", "מילון מונחים",
+         f'<h1>מילון מונחים</h1><p>{len(terms)} מושגים עם הסבר קצר. מחפשים, או קופצים לאות.</p>'
+         f'<input class="search" id="gq" type="search" aria-label="חיפוש במילון" placeholder="איזה מושג לא ברור?">'
+         f'<nav class="letters" aria-label="אותיות">{index}</nav><p role="status" id="gcount"></p>{body}',
+         description="מילון מונחים באנטומיה, עם הסברים פשוטים.")
+
+glossary()
+
 (ROOT / "assets" / "data.js").write_text("window.BANK=" + json.dumps(BANK, ensure_ascii=False) + ";\nwindow.CARDS="
     + json.dumps(PRACTICE["cards"], ensure_ascii=False) + ";\nwindow.YOGA="
     + json.dumps(json.loads((ROOT / "content" / "yoga-quiz.json").read_text(encoding="utf-8")), ensure_ascii=False) + ";\nwindow.HARD="
@@ -364,6 +402,7 @@ page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hi
 <input class="search" id="q" type="search" aria-label="חיפוש בנושאי הלימוד" placeholder="מה לחפש? למשל ברך או נשימה">
 </header>
 <a class="resume" id="resume" hidden><small></small><strong></strong></a>
+<a class="dictlink" href="glossary.html"><strong>מילון מונחים</strong><span>לא מבינים מילה? כל המושגים עם הסבר</span></a>
 <section id="units"><div class="sectionhead"><h2>השיעורים</h2><p role="status" id="count"></p></div><div class="ana-grid">{cards}</div></section>
 <details class="bybody" open><summary>ללמוד לפי אזור בגוף</summary>
 <div class="layers" role="group" aria-label="שכבה בציור הגוף"><button type="button" data-show="bones" aria-pressed="true">עצמות</button><button type="button" data-show="muscles" aria-pressed="false">שרירים</button></div>
