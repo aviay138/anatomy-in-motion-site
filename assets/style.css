@@ -280,16 +280,8 @@ details.think>summary{cursor:pointer;font-weight:700;min-height:44px}
 @keyframes drop{from{opacity:0;translate:0 -40px}}
 .ana-hero{text-align:center;padding-top:22px}
 .ana-hero .ana-outline{display:none}
-.ana-hero .dancer{display:block;width:100%;max-width:380px;margin:12px auto 0}
 .ana-stamp{top:auto;bottom:210px;inset-inline-end:auto;inset-inline-start:0;z-index:1}
 .ana-intro{margin:4px auto 14px;font-size:18px}
-.dancer .hop{animation:hop .62s ease-in-out infinite alternate}
-.dancer .arml{animation:arml 1.24s ease-in-out infinite alternate}.dancer .arml2{animation:fore 1.24s ease-in-out infinite alternate}
-.dancer .armr{animation:armr 1.24s ease-in-out infinite alternate}.dancer .armr2{animation:fore 1.24s ease-in-out infinite alternate-reverse}
-.dancer .legl{animation:legl 1.24s ease-in-out infinite alternate}.dancer .legl2{animation:knee 1.24s ease-in-out infinite alternate}
-.dancer .legr{animation:legr 1.24s ease-in-out infinite alternate}.dancer .legr2{animation:knee 1.24s ease-in-out infinite alternate-reverse}
-.dancer .head{animation:nod 1.24s ease-in-out infinite alternate}
-.dancer .ball{animation:float 2.4s ease-in-out infinite alternate}.dancer .b2{animation-delay:-.8s}.dancer .b3{animation-delay:-1.5s}.dancer .b4{animation-delay:-.4s}
 @keyframes hop{from{transform:translateY(6px)}to{transform:translateY(-8px)}}
 @keyframes arml{from{transform:rotate(-28deg)}to{transform:rotate(34deg)}}
 @keyframes armr{from{transform:rotate(30deg)}to{transform:rotate(-34deg)}}
@@ -301,9 +293,8 @@ details.think>summary{cursor:pointer;font-weight:700;min-height:44px}
 @keyframes float{from{transform:translate(0,-9px)}to{transform:translate(0,11px)}}
 .splash{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:#f0ede4;color:#171613;transition:opacity .45s,transform .45s;cursor:pointer}
 .splash.bye{opacity:0;transform:scale(1.06);pointer-events:none}
-.splash .dancer{width:min(100%,420px,60vh)}
 .splash button{border:3px solid #171613;border-radius:99px;background:#ffc62b;color:#171613;padding:12px 28px;font-weight:700;font-size:19px;box-shadow:-4px 5px 0 #171613;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.dancer *,.logo .w1 i{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.logo .w1 i{animation:none!important}}
 /* realistic pictures */
 .ana-unit>img{height:auto;aspect-ratio:800/620;padding:0}
 .banner img{background:none}
@@ -419,3 +410,7 @@ figure.move b.short{color:#d6005f}figure.move b.long{color:#2b45e8}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) figure.move b.short{color:#ff6f9f}:root:not([data-theme=light]) figure.move b.long{color:#8aa2ff}}
 :root[data-theme=dark] figure.move b.short{color:#ff6f9f}:root[data-theme=dark] figure.move b.long{color:#8aa2ff}
 figure>iframe[src*="sketchfab"]{width:100%;aspect-ratio:1/1;border:0}
+
+/* the turning 3D body */
+.spin{display:block;margin:12px auto 0;height:auto;width:min(58%,230px);background:#f4f2fb;border-radius:20px;padding:10px 0}
+.splash .spin{width:min(60%,240px,28vh)}

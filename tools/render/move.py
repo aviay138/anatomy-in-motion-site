@@ -84,6 +84,24 @@ def deform(tri, vn, rest, now):
             outn[m] = n[m] @ R.T
     return outv.reshape(-1, 3, 3).astype(np.float32), outn.reshape(-1, 3, 3).astype(np.float32), L
 
+def pulled(f, path, place):
+    """One muscle, stretched from where it starts to where it ends once the bones have moved."""
+    mt, mn = mesh(f)
+    v = mt.reshape(-1, 3).astype(float)
+    # the two ends are where this very muscle begins and ends; the middle points are given
+    full = [(top(v, 14) if path[0][0] is None else path[0][0], path[0][1])] + path[1:-1] + [
+        (bottom(v, 14) if path[-1][0] is None else path[-1][0], path[-1][1])]
+    rest = np.array([p for p, g in full], float)
+    now = np.array([place(np.array([p], float), g)[0] for p, g in full])
+    tri, vn, length = deform(mt, mn, rest, now)
+    q = tri.reshape(-1, 3).astype(float)
+    # right at its two ends the muscle is stuck to the bone and moves exactly with it
+    for end, g in (full[0], full[-1]):
+        a = np.clip((50 - np.linalg.norm(v - end, axis=1)) / 32, 0, 1)
+        a = (a * a * (3 - 2 * a))[:, None]
+        q = q * (1 - a) + place(v, g) * a
+    return q.reshape(-1, 3, 3).astype(np.float32), vn, length
+
 def draw(parts, azim, lo, hi):
     a = np.radians(azim)
     basis = np.stack([[np.cos(a), np.sin(a), 0], [0, 0, 1], [np.sin(a), -np.cos(a), 0]], axis=1).astype(np.float32)
@@ -131,22 +149,8 @@ def make(name, azim, still, groups, muscles, crop=None):
         for pat, path in muscles:
             total = []
             for f in find(pat):
-                mt, mn = mesh(f)
-                v = mt.reshape(-1, 3).astype(float)
-                # the two ends are where this very muscle begins and ends; the middle points are given
-                full = [(top(v, 14) if path[0][0] is None else path[0][0], path[0][1])] + path[1:-1] + [
-                    (bottom(v, 14) if path[-1][0] is None else path[-1][0], path[-1][1])]
-                rest = np.array([p for p, g in full], float)
-                now = np.array([place(np.array([p], float), g, k)[0] for p, g in full])
-                tri, vn, length = deform(mt, mn, rest, now)
-                q = tri.reshape(-1, 3).astype(float)
-                t = along(v, rest)
-                # right at its two ends the muscle is stuck to the bone and moves exactly with it
-                for end, g in (full[0], full[-1]):
-                    a = np.clip((50 - np.linalg.norm(v - end, axis=1)) / 32, 0, 1)
-                    a = (a * a * (3 - 2 * a))[:, None]
-                    q = q * (1 - a) + place(v, g, k) * a
-                parts.append((q.reshape(-1, 3, 3).astype(np.float32), vn, REST))
+                q, vn, length = pulled(f, path, lambda p, g: place(p, g, k))
+                parts.append((q, vn, REST))
                 total.append(length)
             lengths.append(float(np.mean(total)))
         return parts, lengths

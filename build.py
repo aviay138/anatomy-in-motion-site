@@ -2,7 +2,6 @@
 import datetime, hashlib, html, json, random, re
 from pathlib import Path
 import markdown
-import art
 import bodymap
 
 ROOT = Path(__file__).parent
@@ -176,7 +175,7 @@ def page(path, title, main, home=False, color=None, scripts=False, description=A
 </head>
 <body{style} class="{"home" if home else "inner"}">
 <a class="skip" href="#content">לדלג לתוכן</a>
-<header class="top"><a class="brand" href="{up}index.html"><img src="{up}assets/art/hero.svg" alt="" width="46" height="36"><span>אנטומיה <b>בתנועה</b></span></a><div class="tools">{back_link}<button type="button" class="theme">מצב כהה</button></div></header>
+<header class="top"><a class="brand" href="{up}index.html"><img src="{up}assets/art/logo.webp" alt="" width="42" height="42"><span>אנטומיה <b>בתנועה</b></span></a><div class="tools">{back_link}<button type="button" class="theme">מצב כהה</button></div></header>
 <main class="wrap" id="content">
 {main}
 </main>
@@ -276,7 +275,7 @@ def term_list():
 TERMS = term_list()
 
 def figure_of(picture, name, simple, up=""):
-    return (f'<figure class="point"><img src="{up}assets/point/{picture}" alt="{html.escape(name)}: ציור שמראה איפה זה" width="640" height="560" loading="lazy">'
+    return (f'<figure class="point"><img src="{up}assets/point/{picture}" alt="{html.escape(name)}: תמונת תלת מימד שמראה איפה זה" width="640" height="560" loading="lazy">'
             f'<figcaption><strong>{name}</strong>{simple}</figcaption></figure>')
 
 def pointing(markup, seen, up=""):
@@ -427,11 +426,11 @@ page("movement.html", "שרירים בתנועה",
                             ("JF_-1NevGxg", "שרירי הגב"))))
 
 page("pictures.html", "מילון בתמונות",
-     f'<h1>מילון בתמונות</h1><p>{len(TERMS)} מילים. בכל אחת ציור שמראה "זה כאן", והסבר במילים פשוטות.</p>'
+     f'<h1>מילון בתמונות</h1><p>{len(TERMS)} מילים. בכל אחת תמונת תלת מימד שמראה "זה כאן", והסבר במילים פשוטות.</p>'
      '<input class="search" id="pq" type="search" aria-label="חיפוש מילה" placeholder="איזו מילה לא ברורה?">'
      + "".join(figure_of(p, n, x) for p, n, x, _ in sorted(TERMS, key=lambda t: t[1].removeprefix("ה")))
      + """<script>document.getElementById("pq").addEventListener("input",e=>{const q=e.target.value.trim();document.querySelectorAll("figure.point").forEach(f=>{f.hidden=!f.textContent.includes(q)})})</script>""",
-     description="כל מונח באנטומיה עם ציור שמראה איפה הוא בגוף.")
+     description="כל מונח באנטומיה עם תמונת תלת מימד שמראה איפה הוא בגוף.")
 
 def practice_bank():
     """The questions of the practice page: situation questions (hard) and concept questions (easy), all explained."""
@@ -658,7 +657,6 @@ for n, data in YOGA.items():
          f'{intro(f"y-{n}", headings=headings_of(data["body"], "##"))}{hook(f"y-{n}")}<div id="read">{body}</div>{watch}<section class="quiz"><h2>בדקו את עצמכם</h2>{quiz_}</section><nav class="pager">{prev}{nxt}</nav>',
          color=11, description=f"אנטומיה ביוגה, שיעור {n}: {data['title']}", back=("yoga.html", YOGA_TITLE))
 
-art.write(ROOT / "assets" / "art")
 
 
 def plain(text):
@@ -680,7 +678,7 @@ cards = "".join(card(*u) for u in UNITS)
 titles = {f"{i}-{n}": data["title"] for (i, n), data in LESSONS.items()}
 
 page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hidden>
-{art.dancer()}
+<img class="spin" src="assets/art/spin.webp" alt="גוף תלת מימדי מסתובב: שלד ושרירים" width="340" height="640">
 <p class="logo" role="img" aria-label="{SITE}">{wordmark()}</p>
 <button type="button">יאללה, נכנסים</button>
 </div>
@@ -698,18 +696,18 @@ page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hi
 <header class="ana-hero">
 <p class="ana-stamp">30<br>שיעורים</p>
 <h1 class="logo" aria-label="{SITE}">{wordmark()}</h1>
-{art.dancer()}
+<img class="spin" src="assets/art/spin.webp" alt="גוף תלת מימדי מסתובב: שלד ושרירים" width="340" height="640">
 <p class="ana-intro">עשר יחידות, שלושה שיעורים בכל אחת. אפשר לקרוא ברצף או להתקדם צעד אחר צעד.</p>
 <input class="search" id="q" type="search" aria-label="חיפוש בנושאי הלימוד" placeholder="מה לחפש? למשל ברך או נשימה">
 </header>
 <section class="today" id="today" hidden></section>
 <a class="dictlink" href="movement.html"><strong>שרירים בתנועה</strong><span>רואים מה מתקצר ומה מתארך</span></a>
 <a class="dictlink" href="what.html"><strong>מה זה אנטומיה בתנועה?</strong><span>מי הגה את זה, מי חוקר ולמה זה עוזר</span></a>
-<a class="dictlink" href="pictures.html"><strong>מילון בתמונות</strong><span>ציור עם חץ: זה כאן</span></a>
+<a class="dictlink" href="pictures.html"><strong>מילון בתמונות</strong><span>תמונה תלת מימדית עם חץ: זה כאן</span></a>
 <a class="dictlink" href="glossary.html"><strong>מילון מונחים</strong><span>לא מבינים מילה? כל המושגים עם הסבר</span></a>
 <section id="units"><div class="sectionhead"><h2>השיעורים</h2><p role="status" id="count"></p></div><div class="ana-grid">{cards}</div></section>
 <details class="bybody" open><summary>ללמוד לפי אזור בגוף</summary>
-<div class="layers" role="group" aria-label="שכבה בציור הגוף"><button type="button" data-show="bones" aria-pressed="true">עצמות</button><button type="button" data-show="muscles" aria-pressed="false">שרירים</button></div>
+<div class="layers" role="group" aria-label="שכבה בתמונת הגוף"><button type="button" data-show="bones" aria-pressed="true">עצמות</button><button type="button" data-show="muscles" aria-pressed="false">שרירים</button></div>
 {bodymap.svg("bones")}{bodymap.svg("muscles", hidden=True)}</details>
 <a class="band quizband" href="learn.html"><div><strong>צעד אחר צעד</strong>מסע לימוד וזירת אימון</div><b>10</b></a>
 <a class="band" href="yoga.html"><div><strong>אנטומיה ביוגה</strong>מה קורה בגוף על המזרן</div><img src="assets/art/yoga-tree.webp" alt="" width="800" height="620"></a>
