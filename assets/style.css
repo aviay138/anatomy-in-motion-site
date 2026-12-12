@@ -463,3 +463,5 @@ background:radial-gradient(ellipse at 50% 42%,#fff 0,#eef0ff 38%,#d9defc 70%,#cf
 @keyframes legL{from{transform:rotate(-2deg)}to{transform:rotate(13deg)}}
 @keyframes legR{from{transform:rotate(2deg)}to{transform:rotate(-13deg)}}
 @media (prefers-reduced-motion:reduce){.buddy *{animation:none!important}}
+
+#media{scroll-margin-top:72px}
