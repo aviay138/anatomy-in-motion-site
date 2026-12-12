@@ -386,6 +386,17 @@ LESSON_EXPLAINER_VIDEOS = {
 
 
 LESSON_AUDIO_OVERVIEWS = {
+    (1, 3): (
+        "https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-1-3-he/anatomy-lesson-01-3-he.mp3",
+        '<strong>סקירה משלימה, לא סיכום מלא:</strong> ההקלטה מתמקדת בעצמות ובמפרקים. את ההסברים על גידים, רצועות ופאשיה תמצאו בשיעור הכתוב. '
+        '<strong>תיקוני דיוק:</strong> בחלל צפיפות העצם יורדת, בעיקר בעצמות נושאות משקל, ולא כל השלד מתמוסס. '
+        'העצם מתחדשת בקצב משתנה, ואין כלל שלפיו כל השלד מוחלף בתוך עשור. קאלוס הוא שלב באיחוי שבר, ולא הוכחה שהעצם חזקה יותר משהייתה. '
+        'גם הקופסית, הרצועות ושפת הסחוס מייצבות את הכתף, לצד שרירי השרוול המסובב. '
+        '<a href="https://www.nasa.gov/reference/risk-of-spaceflight-induced-bone-changes/">עצם בחלל</a> · '
+        '<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/6-4-bone-formation-and-development">חידוש עצם</a> · '
+        '<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/6-5-fractures-bone-repair">איחוי שברים</a> · '
+        '<a href="https://www.orthoinfo.org/diseases--conditions/chronic-shoulder-instability">יציבות הכתף</a>',
+    ),
     (1, 2): (
         "https://github.com/aviay138/anatomy-in-motion-site/releases/download/media-lesson-1-2-he/anatomy-lesson-01-2-he.mp3",
         '<strong>תיקונים לסקירה:</strong> בניתוח שמוזכר תועדו כמה כשלים, לא רק בלבול בין ימין לשמאל. '
