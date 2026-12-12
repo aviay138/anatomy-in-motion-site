@@ -381,11 +381,21 @@ def plain_words(text):
     return re.sub(r"\]\([^)]*\)|[#*|\[]", " ", text).split()
 
 LESSON_EXPLAINER_VIDEOS = {
+    (1, 1): "https://github.com/aviay138/anatomy-in-motion-site/releases/download/lesson-media-batch-2026-12-12-evening/anatomy-lesson-01-1-he.mp4",
+    (1, 3): "https://github.com/aviay138/anatomy-in-motion-site/releases/download/lesson-media-batch-2026-12-12-evening/anatomy-lesson-01-3-he.mp4",
     (1, 2): "https://github.com/aviay138/anatomy-in-motion-site/releases/download/media-lesson-1-2-he/anatomy-lesson-01-2-he.mp4",
 }
 
 
 LESSON_AUDIO_OVERVIEWS = {
+    (7, 1): (
+        "https://github.com/aviay138/anatomy-in-motion-site/releases/download/lesson-media-batch-2026-12-12-evening/anatomy-lesson-07-1-he.mp3",
+        '<strong>הבהרות לסקירה:</strong> אם שומעים ״180 מעלות״, זה יכול לתאר קו ישר בין הגו לירך, לא טווח של יישור הירך. קרבת הפיריפורמיס לעצב השת אינה אבחנה או הסבר יחיד לכאב. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs">שרירי האגן</a>',
+    ),
+    (3, 1): (
+        "https://github.com/aviay138/anatomy-in-motion-site/releases/download/lesson-media-batch-2026-12-12-evening/anatomy-lesson-03-1-he.mp3",
+        '<strong>הבהרות לסקירה:</strong> האגן אינו ננעל לחלוטין תחת משקל. מפרקי העצה והכסל מאפשרים תנועה מוגבלת ומעבירים עומס, בתמיכת רצועות. צורת האגן משתנה בין אנשים. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/8-3-the-pelvic-girdle-and-pelvis">מבנה האגן</a>',
+    ),
     (7, 3): (
         "https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-7-3-he/anatomy-lesson-07-3-he.mp3",
         '<strong>תיקוני דיוק:</strong> כשהשוק מתכווצת, משאבת השרירים מסייעת לדם הוורידי לעלות לכיוון הלב, לא לרדת. '
@@ -458,13 +468,21 @@ def audio_overview(i, n):
             f'<p><a href="{addr}">הורדת הסקירה (MP3)</a></p></section>')
 
 
+EXPLAINER_DETAILS = {
+    (1, 1): ('סקירה קצרה בעברית על מרכז כובד, בסיס תמיכה ויציבה.', 'האיורים להמחשה. בסיס התמיכה כולל את שטחי המגע עם הקרקע ואת השטח שביניהם.'),
+    (1, 3): ('סקירה קצרה בעברית על עצמות, מפרקים ורקמות חיבור.', 'סחוס מפרקי מפחית חיכוך, ולא מבטל אותו. במפרק סינוביאלי הנוזל המפרקי מסייע בסיכוך. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints">מבנה המפרק</a>'),
+}
+
+
 def explainer_video(i, n):
     url = LESSON_EXPLAINER_VIDEOS.get((i, n))
     if not url:
         return ""
+    intro_text, note = EXPLAINER_DETAILS.get((i, n), ('סקירה בעברית על כיוונים, מישורים ותנועות.', ''))
+    note_html = f'<p class="note">{note}</p>' if note else ''
     return (f'<section class="media" id="explainer-video" style="scroll-margin-top:72px" aria-labelledby="explainer-heading">'
-            f'<h2 id="explainer-heading">סרטון הסבר קצר</h2><p>סקירה בעברית על כיוונים, מישורים ותנועות.</p>'
-            f'<video controls playsinline preload="metadata" width="360" height="640" style="display:block;width:min(100%,360px,34vh);height:auto;margin-inline:auto" aria-label="סרטון הסבר לשיעור 1.2">'
+            f'<h2 id="explainer-heading">סרטון הסבר קצר</h2><p>{intro_text}</p>{note_html}'
+            f'<video controls playsinline preload="metadata" width="360" height="640" style="display:block;width:min(100%,360px,34vh);height:auto;margin-inline:auto" aria-label="סרטון הסבר לשיעור {i}.{n}">'
             f'<source src="{html.escape(url, quote=True)}" type="video/mp4"></video>'
             f'<p><a href="{html.escape(url, quote=True)}">הורדת הסרטון (MP4)</a></p></section>')
 
