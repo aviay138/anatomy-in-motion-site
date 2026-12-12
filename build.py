@@ -381,6 +381,7 @@ def plain_words(text):
     return re.sub(r"\]\([^)]*\)|[#*|\[]", " ", text).split()
 
 LESSON_EXPLAINER_VIDEOS = {
+    (8, 1): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/video-lesson-8-1-he/anatomy-lesson-08-1-landscape-he.mp4',
     (1, 1): "https://github.com/aviay138/anatomy-in-motion-site/releases/download/lesson-media-batch-2026-12-12-evening/anatomy-lesson-01-1-he.mp4",
     (1, 3): "https://github.com/aviay138/anatomy-in-motion-site/releases/download/lesson-media-batch-2026-12-12-evening/anatomy-lesson-01-3-he.mp4",
     (1, 2): "https://github.com/aviay138/anatomy-in-motion-site/releases/download/media-lesson-1-2-he/anatomy-lesson-01-2-he.mp4",
@@ -485,6 +486,9 @@ def audio_overview(i, n):
 
 
 EXPLAINER_DETAILS = {
+    (8, 1): ('סרטון הסבר בעברית על הסרעפת, רצפת האגן ולחץ תוך־בטני, שנוצר ב-NotebookLM לפי חומרי השיעור.',
+             'דיוק אנטומי: הסרעפת נאחזת בזיז החרב של עצם החזה, בשש הצלעות התחתונות ובחוליות המותן, לא ב״צלעות המותן״. הלחץ התוך־בטני משתנה עם הנשימה והמאמץ; הוא אינו קבוע. דימוי הפחית ואיורי הסרטון נועדו להמחשה, ודוגמת דחיפת הרכב אינה המלצה לעצור נשימה. '
+             '<a href="https://www.ncbi.nlm.nih.gov/books/NBK538321/">חיבורי הסרעפת</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12529849/">נשימה ולחץ תוך־בטני</a>'),
     (1, 1): ('סקירה קצרה בעברית על מרכז כובד, בסיס תמיכה ויציבה.', 'האיורים להמחשה. בסיס התמיכה כולל את שטחי המגע עם הקרקע ואת השטח שביניהם.'),
     (1, 3): ('סקירה קצרה בעברית על עצמות, מפרקים ורקמות חיבור.', 'סחוס מפרקי מפחית חיכוך, ולא מבטל אותו. במפרק סינוביאלי הנוזל המפרקי מסייע בסיכוך. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints">מבנה המפרק</a>'),
 }
@@ -496,9 +500,13 @@ def explainer_video(i, n):
         return ""
     intro_text, note = EXPLAINER_DETAILS.get((i, n), ('סקירה בעברית על כיוונים, מישורים ותנועות.', ''))
     note_html = f'<p class="note">{note}</p>' if note else ''
+    landscape = (i, n) == (8, 1)
+    heading = "סרטון הסבר" if landscape else "סרטון הסבר קצר"
+    dimensions = ('width="1280" height="720" style="display:block;width:100%;height:auto;margin-inline:auto"' if landscape else
+                  'width="360" height="640" style="display:block;width:min(100%,360px,34vh);height:auto;margin-inline:auto"')
     return (f'<section class="media" id="explainer-video" style="scroll-margin-top:72px" aria-labelledby="explainer-heading">'
-            f'<h2 id="explainer-heading">סרטון הסבר קצר</h2><p>{intro_text}</p>{note_html}'
-            f'<video controls playsinline preload="metadata" width="360" height="640" style="display:block;width:min(100%,360px,34vh);height:auto;margin-inline:auto" aria-label="סרטון הסבר לשיעור {i}.{n}">'
+            f'<h2 id="explainer-heading">{heading}</h2><p>{intro_text}</p>{note_html}'
+            f'<video controls playsinline preload="metadata" {dimensions} aria-label="סרטון הסבר לשיעור {i}.{n}">'
             f'<source src="{html.escape(url, quote=True)}" type="video/mp4"></video>'
             f'<p><a href="{html.escape(url, quote=True)}">הורדת הסרטון (MP4)</a></p></section>')
 
