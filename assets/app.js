@@ -347,8 +347,29 @@
       at = 0;
       paint();
     }));
+    const mediaTarget = () => {
+      const id = location.hash.slice(1);
+      if (!(id === "media" || id === "explainer-video" || id === "audio-overview" || id.startsWith("ted-"))) return null;
+      return document.getElementById(id);
+    };
+    const openMedia = () => {
+      const target = mediaTarget();
+      if (!target) return false;
+      if (on) {
+        const index = steps.findIndex(group => group.some(node => node === target || node.contains(target)));
+        if (index >= 0) at = index;
+      }
+      paint();
+      requestAnimationFrame(() => {
+        if (mediaTarget() !== target) return;
+        target.scrollIntoView({block: "start", behavior: "instant"});
+      });
+      return true;
+    };
     on = location.hash === "#steps" || read("mode") === "steps";
-    paint();
+    if (!openMedia()) paint();
+    addEventListener("hashchange", openMedia);
+    if (document.readyState !== "complete" && mediaTarget()) addEventListener("load", openMedia, {once:true});
   }
 
   const bigger = document.querySelector(".bigger");
