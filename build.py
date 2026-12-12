@@ -353,11 +353,11 @@ def recap(i, n, text):
 def headings_of(text, mark):
     return re.findall(rf"^{mark} (.+)$", text, flags=re.M)
 
-TED_LESSON_ANCHORS = {"l5VgOdgptRg", "IjiKUmfaZr4", "8NUxvJS-_0k", "rLsimrBoYXc", "hrISPUpa3sc"}
+LESSON_VIDEO_ANCHORS = {"jdjKw29Mn_8", "l5VgOdgptRg", "IjiKUmfaZr4", "8NUxvJS-_0k", "rLsimrBoYXc", "hrISPUpa3sc"}
 
 
 def video_anchor(video_id):
-    if video_id in TED_LESSON_ANCHORS:
+    if video_id in LESSON_VIDEO_ANCHORS:
         return f' id="ted-{video_id}" style="scroll-margin-top:72px"'
     return ""
 
