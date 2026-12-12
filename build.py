@@ -388,6 +388,14 @@ LESSON_EXPLAINER_VIDEOS = {
 
 
 LESSON_AUDIO_OVERVIEWS = {
+    (8, 1): (
+        "https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-8-1-he/anatomy-lesson-08-1-he.mp3",
+        '<strong>הבהרות לסקירה:</strong> בנשיפה שקטה הסרעפת נרפית והאוויר יוצא בעיקר בזכות הרתע האלסטי. תיאום רצפת האגן משתנה לפי המאמץ והאדם. '
+        'דגם הפחית הוא דימוי, ואין להסיק ממנו שעמידה מסוימת בהכרח פוגעת בנשימה או ששריר ירך ״מושך״ את הסרעפת. '
+        'התיאור של עצירת נשימה בהרמת משקל אינו המלצה לנסות זאת. '
+        '<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing">מכניקת הנשימה</a> · '
+        '<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9222935/">נשימה ורצפת האגן</a>',
+    ),
     (7, 1): (
         "https://github.com/aviay138/anatomy-in-motion-site/releases/download/lesson-media-batch-2026-12-12-evening/anatomy-lesson-07-1-he.mp3",
         '<strong>הבהרות לסקירה:</strong> אם שומעים ״180 מעלות״, זה יכול לתאר קו ישר בין הגו לירך, לא טווח של יישור הירך. קרבת הפיריפורמיס לעצב השת אינה אבחנה או הסבר יחיד לכאב. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs">שרירי האגן</a>',
