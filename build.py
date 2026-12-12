@@ -386,6 +386,13 @@ LESSON_EXPLAINER_VIDEOS = {
 
 
 LESSON_AUDIO_OVERVIEWS = {
+    (2, 1): (
+        "https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-2-1-he/anatomy-lesson-02-1-he.mp3",
+        '<strong>תיקוני דיוק:</strong> גיד הפיקה מחבר את הפיקה לבליטה בקדמת השוקה שמתחת לברך. '
+        'לשוק ארבעה מדורי שרירים: קדמי, צדי, אחורי שטחי ואחורי עמוק. הקרום הבין־גרמי מחבר את השוקה לשוקית, ואינו מחלק לבדו את כל המדורים. '
+        '<a href="https://www.ncbi.nlm.nih.gov/books/NBK526053/">השוקה וגיד הפיקה</a> · '
+        '<a href="https://www.ncbi.nlm.nih.gov/books/NBK539725/">מדורי השוק</a>',
+    ),
     (1, 1): (
         "https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-1-1-he/anatomy-lesson-01-1-he.mp3",
         '<strong>הבהרות לסקירה:</strong> מערכת שיווי המשקל נמצאת באוזן הפנימית, לא התיכונה. '
