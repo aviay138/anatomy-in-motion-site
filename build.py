@@ -386,6 +386,15 @@ LESSON_EXPLAINER_VIDEOS = {
 
 
 LESSON_AUDIO_OVERVIEWS = {
+    (7, 3): (
+        "https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-7-3-he/anatomy-lesson-07-3-he.mp3",
+        '<strong>תיקוני דיוק:</strong> כשהשוק מתכווצת, משאבת השרירים מסייעת לדם הוורידי לעלות לכיוון הלב, לא לרדת. '
+        'כיפוף הברך מקצר את שריר התאומים ויכול להפחית את תרומתו, אבל לא משבית אותו. השוקתי הקדמי מרים את כף הרגל; השוקיתי הארוך מסייע בהטיה החוצה ובכפיפה כלפי מטה. '
+        'עמידה ממושכת יכולה לתרום לעילפון, אך אינה הסיבה היחידה. תסמונת מדור חריפה היא מצב חירום רפואי. '
+        '<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3699225/">משאבת השוק</a> · '
+        '<a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK546698/">תנועות הקרסול</a> · '
+        '<a href="https://www.orthoinfo.org/bodypart/kneelower-leg/compartment-syndrome/">תסמונת מדור</a>',
+    ),
     (7, 2): (
         "https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-7-2-he/anatomy-lesson-07-2-he.mp3",
         '<strong>הבהרות לסקירה:</strong> בהליכה, העכוז התיכון והקטן ברגל התומכת הם המרחיקים העיקריים שמונעים צניחה של האגן לצד הרגל שבאוויר. '
