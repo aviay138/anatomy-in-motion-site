@@ -386,6 +386,14 @@ LESSON_EXPLAINER_VIDEOS = {
 
 
 LESSON_AUDIO_OVERVIEWS = {
+    (7, 2): (
+        "https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-7-2-he/anatomy-lesson-07-2-he.mp3",
+        '<strong>הבהרות לסקירה:</strong> בהליכה, העכוז התיכון והקטן ברגל התומכת הם המרחיקים העיקריים שמונעים צניחה של האגן לצד הרגל שבאוויר. '
+        'תפקיד הפיקה הוא להגדיל את זרוע המומנט של הארבע־ראשי; שיעור השינוי משתנה, ואין תוספת עומס קבועה של 30%. '
+        'חזרה לספורט לאחר שחזור רצועה צולבת אינה מובטחת ותלויה בשיקום ובהערכה אישית. '
+        '<a href="https://www.ncbi.nlm.nih.gov/books/NBK541094/">יציבות האגן</a> · '
+        '<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9460090/">שיקום לאחר שחזור רצועה צולבת</a>',
+    ),
     (2, 1): (
         "https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-2-1-he/anatomy-lesson-02-1-he.mp3",
         '<strong>תיקוני דיוק:</strong> גיד הפיקה מחבר את הפיקה לבליטה בקדמת השוקה שמתחת לברך. '
