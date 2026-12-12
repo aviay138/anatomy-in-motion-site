@@ -415,6 +415,13 @@ LESSON_EXPLAINER_VIDEOS = {
 
 
 LESSON_AUDIO_OVERVIEWS = {
+    (11, 2): (
+        'https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-11-2-he/anatomy-lesson-11-2-he.mp3',
+        '<strong>דיוק לפני ההאזנה:</strong> כישורי השריר רגישים בעיקר לאורך השריר ולשינוי באורכו, וקולטני גולג׳י בגידים רגישים למתח מכני. הקולטנים אינם מזהים סכנה בעצמם. '
+        'רפלקס מתיחה יכול להתחיל בחוט השדרה בלי החלטה מודעת. עוצמתו יכולה להשתנות לפי המשימה, אך אין כלל שלפיו קרח מגביר אותה למקסימום או שמתיחות יוגה מחלישות אותה תמיד. '
+        'הדיון בסוף על ״סימולציה״ הוא דימוי: המוח משלב חיזוי עם קלט חושי, והקלט אינו מופיע רק כשהחיזוי שגוי. '
+        '<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2754351/">חישת תנוחה ותנועה</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2932821/">התאמת רפלקס המתיחה</a>',
+    ),
     (6, 3): (
         "https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-6-3-he/anatomy-lesson-06-3-he.mp3",
         '<strong>תיקוני דיוק:</strong> שיפור כוח בתחילת אימון יכול לנבוע מהסתגלות עצבית, אבל אין כלל שלפיו שריר אינו גדל בחודש הראשון. '
