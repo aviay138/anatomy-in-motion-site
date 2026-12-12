@@ -386,6 +386,16 @@ LESSON_EXPLAINER_VIDEOS = {
 
 
 LESSON_AUDIO_OVERVIEWS = {
+    (1, 1): (
+        "https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-1-1-he/anatomy-lesson-01-1-he.mp3",
+        '<strong>הבהרות לסקירה:</strong> מערכת שיווי המשקל נמצאת באוזן הפנימית, לא התיכונה. '
+        'בדוגמת האבטיח, את זרוע המומנט מודדים ביחס לציר המפרק, לא למרכז הכובד של הגוף. '
+        'לכאבי גב יכולות להיות סיבות שונות. לימוד אנטומיה אינו אבחון או טיפול. '
+        'אין צורך לנסות לעמוד על רגל אחת בעיניים עצומות כדי להבין את הדוגמה. '
+        '<a href="https://www.nidcd.nih.gov/health/balance-disorders">שיווי משקל</a> · '
+        '<a href="https://openstax.org/books/university-physics-volume-1/pages/10-6-torque">זרוע המומנט</a> · '
+        '<a href="https://www.nice.org.uk/guidance/ng59/chapter/recommendations/">כאבי גב</a>',
+    ),
     (1, 3): (
         "https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-1-3-he/anatomy-lesson-01-3-he.mp3",
         '<strong>סקירה משלימה, לא סיכום מלא:</strong> ההקלטה מתמקדת בעצמות ובמפרקים. את ההסברים על גידים, רצועות ופאשיה תמצאו בשיעור הכתוב. '
