@@ -406,6 +406,7 @@ def plain_words(text):
     return re.sub(r"\]\([^)]*\)|[#*|\[]", " ", text).split()
 
 LESSON_EXPLAINER_VIDEOS = {
+    (7, 2): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/video-lesson-7-2-he/anatomy-lesson-07-2-he.mp4',
     (8, 1): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/video-lesson-8-1-he/anatomy-lesson-08-1-landscape-he.mp4',
     (1, 1): "https://github.com/aviay138/anatomy-in-motion-site/releases/download/lesson-media-batch-2026-12-12-evening/anatomy-lesson-01-1-he.mp4",
     (1, 3): "https://github.com/aviay138/anatomy-in-motion-site/releases/download/lesson-media-batch-2026-12-12-evening/anatomy-lesson-01-3-he.mp4",
@@ -511,6 +512,10 @@ def audio_overview(i, n):
 
 
 EXPLAINER_DETAILS = {
+    (7, 2): ('אדריכלות הירך: מיציבות לכוח. סרטון הסבר בעברית על שרירי הירך, שנוצר ב-NotebookLM.',
+             'דיוק לפני הצפייה: בעמידה על רגל אחת, העכוז התיכון והקטן ברגל התומכת הם המרחיקים העיקריים שמונעים מהאגן לצנוח בצד השני. המקרבים מסייעים בתנועת הירך, אבל אינם המייצבים העיקריים בדוגמה הזו. '
+             'במשולש הירך, התעלה הפמורלית עם כלי הלימפה נמצאת פנימה מהווריד ואינה חלל ריק לגמרי. הדוגמה על חסם העצב הספני מתייחסת בעיקר לתחושה בצד הפנימי של השוק, הקרסול וכף הרגל, ולא לכל האזור מהברך מטה. '
+             '<a href="https://www.ncbi.nlm.nih.gov/books/NBK555987/">יציבות האגן</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK541140/">משולש הירך</a> · <a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK536967/">העצב הספני</a>'),
     (8, 1): ('סרטון הסבר בעברית על הסרעפת, רצפת האגן ולחץ תוך־בטני, שנוצר ב-NotebookLM לפי חומרי השיעור.',
              'דיוק אנטומי: הסרעפת נאחזת בזיז החרב של עצם החזה, בשש הצלעות התחתונות ובחוליות המותן, לא ב״צלעות המותן״. הלחץ התוך־בטני משתנה עם הנשימה והמאמץ; הוא אינו קבוע. דימוי הפחית ואיורי הסרטון נועדו להמחשה, ודוגמת דחיפת הרכב אינה המלצה לעצור נשימה. '
              '<a href="https://www.ncbi.nlm.nih.gov/books/NBK538321/">חיבורי הסרעפת</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12529849/">נשימה ולחץ תוך־בטני</a>'),
@@ -525,7 +530,7 @@ def explainer_video(i, n):
         return ""
     intro_text, note = EXPLAINER_DETAILS.get((i, n), ('סקירה בעברית על כיוונים, מישורים ותנועות.', ''))
     note_html = f'<p class="note">{note}</p>' if note else ''
-    landscape = (i, n) == (8, 1)
+    landscape = (i, n) in {(7, 2), (8, 1)}
     heading = "סרטון הסבר" if landscape else "סרטון הסבר קצר"
     dimensions = ('width="1280" height="720" style="display:block;width:100%;height:auto;margin-inline:auto"' if landscape else
                   'width="360" height="640" style="display:block;width:min(100%,360px,34vh);height:auto;margin-inline:auto"')
