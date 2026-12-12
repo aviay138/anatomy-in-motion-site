@@ -385,6 +385,34 @@ LESSON_EXPLAINER_VIDEOS = {
 }
 
 
+LESSON_AUDIO_OVERVIEWS = {
+    (1, 2): (
+        "https://github.com/aviay138/anatomy-in-motion-site/releases/download/media-lesson-1-2-he/anatomy-lesson-01-2-he.mp3",
+        '<strong>תיקונים לסקירה:</strong> בניתוח שמוזכר תועדו כמה כשלים, לא רק בלבול בין ימין לשמאל. '
+        'הכיפוף בציר מערכת העצבים נוצר בהתפתחות העוברית, לא בגלל עמידה זקופה. '
+        'כפיפה גבית מתרחשת בקרסול: כף הרגל מתקרבת לשוק, ולא רק האצבעות. '
+        'בפעולה כמו הליכה יכולים להיות מרכיבים בכמה מישורים, ונקודות החיבור של שריר אינן תמיד קבועות בזמן התנועה. '
+        '<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements">תנועות הגוף</a> · '
+        '<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/13-1-the-embryologic-perspective">התפתחות מערכת העצבים</a> · '
+        '<a href="https://www.deseret.com/1995/12/3/19207657/m-d-who-cut-off-wrong-foot-is-fined-suspended/">דיווח על המקרה</a>',
+    ),
+}
+
+
+def audio_overview(i, n):
+    record = LESSON_AUDIO_OVERVIEWS.get((i, n))
+    if not record:
+        return ""
+    url, note = record
+    addr = html.escape(url, quote=True)
+    return (f'<section class="media" id="audio-overview" style="scroll-margin-top:72px" aria-labelledby="audio-heading">'
+            f'<h2 id="audio-heading">סקירה קולית</h2><p>סקירה בעברית שנוצרה ב-NotebookLM לפי חומרי השיעור.</p>'
+            f'<p class="note" id="audio-corrections">{note}</p>'
+            f'<audio controls preload="none" style="display:block;width:min(100%,420px)" '
+            f'aria-label="סקירה קולית לשיעור {i}.{n}" aria-describedby="audio-corrections"><source src="{addr}" type="audio/mpeg"></audio>'
+            f'<p><a href="{addr}">הורדת הסקירה (MP3)</a></p></section>')
+
+
 def explainer_video(i, n):
     url = LESSON_EXPLAINER_VIDEOS.get((i, n))
     if not url:
@@ -411,7 +439,7 @@ for (i, n), data in LESSONS.items():
          f'<p class="kicker">שיעור {n} מתוך 3, כ-{minutes} דקות קריאה</p>'
          f'<h1>{data["title"]}</h1><img src="../assets/art/unit-{i:02}.webp" alt="" width="800" height="620"></header>'
          f'<div class="reading"><button type="button" class="bigger">אותיות גדולות</button><button type="button" class="speak">להקריא לי</button></div><p class="speaknote" role="status"></p><div class="modes" role="group" aria-label="דרך הלמידה"><button type="button" data-mode="all" aria-pressed="true">קריאה רציפה</button><button type="button" data-mode="steps" aria-pressed="false">צעד אחר צעד</button></div>'
-         f'{intro(f"{i}-{n}", headings=headings_of(text, "###"))}<aside class="simple"><h2>בשתי מילים</h2><p>{INTRO[i, n]}</p></aside>{goals(i, n)}{explainer_video(i, n)}'
+         f'{intro(f"{i}-{n}", headings=headings_of(text, "###"))}<aside class="simple"><h2>בשתי מילים</h2><p>{INTRO[i, n]}</p></aside>{goals(i, n)}{explainer_video(i, n)}{audio_overview(i, n)}'
          f'{hook(f"{i}-{n}")}<div id="read">{pointing(videos(md(with_life(f"{i}-{n}", text, "###"))), set(), "../")}</div>{what_moves(f"{i}-{n}", "../")}{lesson_media(data, text)}{recap(i, n, text)}{KNEE_CHECK if (i, n) == (3, 3) else ""}'
          f'<section class="challenge"><h2>האתגר</h2><div class="game" data-quiz="l-{i}-{n}" data-size="4"><h3>4 שאלות, תשובה אחת נכונה</h3></div>'
          f'<details class="think"><summary>עוד שאלות למחשבה</summary><div class="quiz">{checks}</div></details></section>'
