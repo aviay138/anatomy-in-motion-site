@@ -337,9 +337,18 @@ def recap(i, n, text):
 def headings_of(text, mark):
     return re.findall(rf"^{mark} (.+)$", text, flags=re.M)
 
+TED_LESSON_ANCHORS = {"IjiKUmfaZr4", "8NUxvJS-_0k", "rLsimrBoYXc", "hrISPUpa3sc"}
+
+
+def video_anchor(video_id):
+    if video_id in TED_LESSON_ANCHORS:
+        return f' id="ted-{video_id}" style="scroll-margin-top:72px"'
+    return ""
+
+
 def lesson_media(data, text):
     players = "".join(
-        f'<figure><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="{html.escape(VIDEOS[v]["title"])}" loading="lazy" '
+        f'<figure{video_anchor(v)}><iframe src="https://www.youtube-nocookie.com/embed/{v}" title="{html.escape(VIDEOS[v]["title"])}" loading="lazy" '
         f'allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption><strong>{VIDEOS[v]["title"]}</strong> · {VIDEOS[v]["credit"]} · '
         f'<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v={v}">לצפייה ביוטיוב</a></figcaption></figure>'
         for v in data["videos"] if v not in text)
