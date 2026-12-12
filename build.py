@@ -380,6 +380,22 @@ def what_moves(key, up=""):
 def plain_words(text):
     return re.sub(r"\]\([^)]*\)|[#*|\[]", " ", text).split()
 
+LESSON_EXPLAINER_VIDEOS = {
+    (1, 2): "https://github.com/aviay138/anatomy-in-motion-site/releases/download/media-lesson-1-2-he/anatomy-lesson-01-2-he.mp4",
+}
+
+
+def explainer_video(i, n):
+    url = LESSON_EXPLAINER_VIDEOS.get((i, n))
+    if not url:
+        return ""
+    return (f'<section class="media" id="explainer-video" aria-labelledby="explainer-heading">'
+            f'<h2 id="explainer-heading">סרטון הסבר קצר</h2><p>סקירה בעברית על כיוונים, מישורים ותנועות.</p>'
+            f'<video controls playsinline preload="metadata" width="360" height="640" style="display:block;max-width:100%;height:auto;margin-inline:auto" aria-label="סרטון הסבר לשיעור 1.2">'
+            f'<source src="{html.escape(url, quote=True)}" type="video/mp4"></video>'
+            f'<p><a href="{html.escape(url, quote=True)}">הורדת הסרטון (MP4)</a></p></section>')
+
+
 for (i, n), data in LESSONS.items():
     parts = sections(i)
     text = "\n\n".join(parts[h] for h in data["sections"] if h in parts) + "\n\n" + data["body"]
@@ -395,7 +411,7 @@ for (i, n), data in LESSONS.items():
          f'<p class="kicker">שיעור {n} מתוך 3, כ-{minutes} דקות קריאה</p>'
          f'<h1>{data["title"]}</h1><img src="../assets/art/unit-{i:02}.webp" alt="" width="800" height="620"></header>'
          f'<div class="reading"><button type="button" class="bigger">אותיות גדולות</button><button type="button" class="speak">להקריא לי</button></div><p class="speaknote" role="status"></p><div class="modes" role="group" aria-label="דרך הלמידה"><button type="button" data-mode="all" aria-pressed="true">קריאה רציפה</button><button type="button" data-mode="steps" aria-pressed="false">צעד אחר צעד</button></div>'
-         f'{intro(f"{i}-{n}", headings=headings_of(text, "###"))}<aside class="simple"><h2>בשתי מילים</h2><p>{INTRO[i, n]}</p></aside>{goals(i, n)}'
+         f'{intro(f"{i}-{n}", headings=headings_of(text, "###"))}<aside class="simple"><h2>בשתי מילים</h2><p>{INTRO[i, n]}</p></aside>{goals(i, n)}{explainer_video(i, n)}'
          f'{hook(f"{i}-{n}")}<div id="read">{pointing(videos(md(with_life(f"{i}-{n}", text, "###"))), set(), "../")}</div>{what_moves(f"{i}-{n}", "../")}{lesson_media(data, text)}{recap(i, n, text)}{KNEE_CHECK if (i, n) == (3, 3) else ""}'
          f'<section class="challenge"><h2>האתגר</h2><div class="game" data-quiz="l-{i}-{n}" data-size="4"><h3>4 שאלות, תשובה אחת נכונה</h3></div>'
          f'<details class="think"><summary>עוד שאלות למחשבה</summary><div class="quiz">{checks}</div></details></section>'
