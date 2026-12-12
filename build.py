@@ -388,6 +388,14 @@ LESSON_EXPLAINER_VIDEOS = {
 
 
 LESSON_AUDIO_OVERVIEWS = {
+    (6, 3): (
+        "https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-6-3-he/anatomy-lesson-06-3-he.mp3",
+        '<strong>תיקוני דיוק:</strong> שיפור כוח בתחילת אימון יכול לנבוע מהסתגלות עצבית, אבל אין כלל שלפיו שריר אינו גדל בחודש הראשון. '
+        'נזק לשריר אינו תנאי לגדילה. שיפור בטווח תנועה עשוי לנבוע גם מעמידות למתיחה וגם משינוי בנוקשות הרקמות. '
+        'אחוזים שמוזכרים לגבי אורך השריר אינם כלל לכל תרגיל או מפרק. הסקירה אינה הנחיה להתאמן דרך כאב. '
+        '<a href="https://link.springer.com/article/10.1007%2Fs00421-017-3792-9">גדילת שריר</a> · '
+        '<a href="https://link.springer.com/article/10.1007/s40279-025-02204-7">מתיחות וטווח תנועה</a>',
+    ),
     (8, 1): (
         "https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-8-1-he/anatomy-lesson-08-1-he.mp3",
         '<strong>הבהרות לסקירה:</strong> בנשיפה שקטה הסרעפת נרפית והאוויר יוצא בעיקר בזכות הרתע האלסטי. תיאום רצפת האגן משתנה לפי המאמץ והאדם. '
