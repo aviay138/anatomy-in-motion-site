@@ -208,7 +208,7 @@
       const left = order.filter(id => !done.has(id)).length;
       today.textContent = "";
       today.appendChild(el("p", "date", new Intl.DateTimeFormat("he-IL", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now)));
-      today.appendChild(el("h2", "", met(0) ? "היעד של היום הושלם ✓" : left ? "היעד של היום: שיעור אחד לפחות" : "סיימת את כל 30 השיעורים"));
+      today.appendChild(el("h2", "", met(0) ? "היעד של היום הושלם ✓" : left ? "היעד של היום: שיעור אחד לפחות" : `סיימת את כל ${order.length} השיעורים`));
       if (next) {
         const [u, n] = next.split("-");
         const a = today.appendChild(el("a", "go", (met(0) ? "רוצה עוד? " : "") + window.TITLES[next]));
@@ -314,7 +314,7 @@
       save("done", [...done].join(","));
       const [u, n] = id.split("-");
       const pad = u.padStart(2, "0");
-      location.href = Number(n) < 3 ? `lesson-${pad}-${Number(n) + 1}.html#steps` : `unit-${pad}.html#practice`;
+      location.href = Number(n) < Number(doneButton.dataset.unitLessons || 3) ? `lesson-${pad}-${Number(n) + 1}.html#steps` : `unit-${pad}.html#practice`;
     });
     nav.append(prev, count, next);
     main.append(nav);
@@ -332,7 +332,7 @@
       prev.disabled = at === 0;
       count.textContent = `צעד ${at + 1} מתוך ${steps.length}`;
       line.firstChild.style.width = 100 * (at + 1) / steps.length + "%";
-      const lastLesson = doneButton.dataset.lesson.endsWith("-3");
+      const lastLesson = Number(doneButton.dataset.lesson.split("-")[1]) >= Number(doneButton.dataset.unitLessons || 3);
       next.textContent = at < steps.length - 1 ? "הבא" : lastLesson ? "לתרגול הנושא" : "לשיעור הבא";
     };
     const go = k => {

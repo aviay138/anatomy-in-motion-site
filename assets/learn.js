@@ -13,6 +13,10 @@ function setBar(h){if(!h){bar.hidden=true;barIn.innerHTML='';return}bar.hidden=f
 function topbar(title,meta){return `<div class="top"><button class="back" data-go="home">→ בית</button><div class="ttl">${title}</div><div class="meta">${meta||''}</div></div>`}
 function tally(ok){stats.ans++;if(ok)stats.ok++;saveStats()}
 const COL=l=>l?'t'+l:'ink';
+/* yoga keeps id 11; the anatomy unit 11 is id 12 here and is shown as 11 */
+const UL=l=>l===11?'יוגה':'יחידה '+(l===12?11:l);
+const LORD=l=>l===11?13:l;
+const artOf=l=>l===11?'yoga-tree.webp':l===12?'unit-11.svg':'unit-'+String(l).padStart(2,'0')+'.webp';
 function chColor(c){return COL(c.l)}
 
 /* ---------- HOME ---------- */
@@ -25,7 +29,7 @@ function home(){
   <div class="stats"><div><b>${CH.filter(c=>done.has(c.id)).length}/${CH.length}</b><span>פרקים</span></div><div><b>${stats.ans}</b><span>תשובות</span></div><div><b>${acc}</b><span>דיוק</span></div><div><b>${stats.best}</b><span>רצף שיא</span></div></div>
   <h2 class="hand big2">מסע הלימוד</h2>
   <p class="note" style="margin-top:0">עוברים לפי הסדר, או בוחרים פרק. כל פתק הוא רעיון אחד, ובכל כמה פתקים יש שאלה קטנה.</p>
-  <div class="journey">${CH.map(c=>`<button data-go="learn/${c.id}" style="--c:var(--t${c.l})"><img src="assets/art/${c.l===11?'yoga-tree':'unit-'+String(c.l).padStart(2,'0')}.webp" alt=""><span><b>${c.l}. ${c.t}</b><small>${done.has(c.id)?'✓ הושלם':pos[c.id]?'ממשיכים מפתק '+(pos[c.id]+1):'עוד לא התחלתי'}</small></span></button>`).join('')}</div>
+  <div class="journey">${CH.map(c=>`<button data-go="learn/${c.id}" style="--c:var(--t${c.l})"><img src="assets/art/${artOf(c.l)}" alt=""><span><b>${c.l===11?'':(c.l===12?11:c.l)+'. '}${c.t}</b><small>${done.has(c.id)?'✓ הושלם':pos[c.id]?'ממשיכים מפתק '+(pos[c.id]+1):'עוד לא התחלתי'}</small></span></button>`).join('')}</div>
   <h2 class="hand big2">זירת האימון</h2>
   <div class="tiles">
    <button class="tile wide" data-go="play/exam"><span class="k">סימולציה</span><span class="n">מבחן קצר: 20 שאלות</span><span class="d">שאלות אמריקאיות מכל היחידות, עם הסבר אחרי כל תשובה.</span></button>
@@ -74,7 +78,7 @@ function drawStep(){
   else{const nx=CH[ci+1];body=`<section class="st bite endc"><div class="tape"></div><div class="big">🎉</div><h2 class="hand">סיימת את הפרק!</h2>${LS.tried?`<p>ענית נכון על <b>${LS.right}</b> מתוך <b>${LS.tried}</b> שאלות בפרק.</p>`:''}${nx?`<p class="note">הפרק הבא: <b>${nx.t}</b></p>`:'<p>עברת את כל המסע. עכשיו לסימולציה!</p>'}</section>`;
     done.add(c.id);store.set('ana-learn-done',[...done]);
     try{const d=new Date(),k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,all=JSON.parse(localStorage.getItem('days')||'{}');all[k]=[...new Set([...(all[k]||[]),'j'+c.id])];localStorage.setItem('days',JSON.stringify(all))}catch(e){}}
-  app.innerHTML=`<div class="chap" style="--tc:var(--${tc})">`+topbar(`יחידה ${c.l} · ${LES[c.l]}`,`${i+1}/${n}`)+
+  app.innerHTML=`<div class="chap" style="--tc:var(--${tc})">`+topbar(`${UL(c.l)} · ${LES[c.l]}`,`${i+1}/${n}`)+
    `<div class="segs">${steps.map((x,j)=>`<i class="${j<i?'on':j===i?'cur':''} ${x.k==='chk'?'q':''}"></i>`).join('')}</div>${body}</div>`;
   const last=i===n-1,nx=CH[ci+1];
   setBar(`<button class="btn" data-lprev="1" ${i===0?'disabled':''}>→ הקודם</button>`+(last?(nx?`<button class="btn pri" data-go="learn/${nx.id}">לפרק הבא ←</button>`:`<button class="btn pri" data-go="play/exam">לסימולציה ←</button>`):`<button class="btn pri" data-lnext2="1">${s.k==='chk'?'הבא ←':'המשך ←'}</button>`));
@@ -83,8 +87,8 @@ function drawStep(){
 
 /* ---------- MC ENGINE ---------- */
 function mkGame(g,o){return{tag:g.t+' · '+g.k,p:o.s,opts:g.cats.map((t,i)=>({k:i,txt:t})),ok:o.c,e:o.w,l:g.l}}
-function mkLife(o){return{tag:'מהחיים · חלק '+o.l,p:o.s,opts:shuffle(o.a.map((t,i)=>({k:i,txt:t}))),ok:0,e:o.e,l:o.l}}
-function mkQB(o){return{tag:'יחידה '+o.l+' · '+LES[o.l],p:o.q,opts:shuffle(o.a.map((t,i)=>({k:i,txt:t}))),ok:0,e:o.e,l:o.l}}
+function mkLife(o){return{tag:'מהחיים · '+UL(o.l),p:o.s,opts:shuffle(o.a.map((t,i)=>({k:i,txt:t}))),ok:0,e:o.e,l:o.l}}
+function mkQB(o){return{tag:UL(o.l)+' · '+LES[o.l],p:o.q,opts:shuffle(o.a.map((t,i)=>({k:i,txt:t}))),ok:0,e:o.e,l:o.l}}
 const KIND={mix:'מיקס מהיר',life:'מהחיים',exam:'מבחן קצר'};
 GAMES.forEach(g=>KIND['g-'+g.id]=g.t);
 function gen(k){
@@ -134,14 +138,14 @@ function endRound(){
 let C={les:0,onlyNew:false,deck:[],i:0,flip:false};
 function cardsInit(){C.deck=shuffle(CARDS.filter(c=>(!C.les||c.l===C.les)&&(!C.onlyNew||!known.has(cardKey(c)))));C.i=0;C.flip=false;drawCard()}
 function drawCard(){
-  const chips=`<div class="chips">${[0,...Object.keys(LES).map(Number)].map(l=>`<button class="chip ${C.les===l?'on':''}" data-les="${l}">${l?'יחידה '+l:'הכל'}</button>`).join('')}<button class="chip ${C.onlyNew?'on':''}" data-onlynew="1">רק מה שעוד לא יודע</button></div>`;
+  const chips=`<div class="chips">${[0,...Object.keys(LES).map(Number).sort((a,b)=>LORD(a)-LORD(b))].map(l=>`<button class="chip ${C.les===l?'on':''}" data-les="${l}">${l?UL(l):'הכל'}</button>`).join('')}<button class="chip ${C.onlyNew?'on':''}" data-onlynew="1">רק מה שעוד לא יודע</button></div>`;
   if(!C.deck.length||C.i>=C.deck.length){
     app.innerHTML=topbar('כרטיסיות',`${known.size}/${CARDS.length} יודע`)+chips+`<div class="card end"><div class="big">✓</div><p>${C.deck.length?'סיימת את החפיסה.':'אין כרטיסים בסינון הזה. כל הכבוד!'}</p></div>`;
     setBar(`<button class="btn" data-go="home">לבית</button><button class="btn pri" data-reshuffle="1">ערבב מחדש</button>`);return;
   }
   const c=C.deck[C.i],k=known.has(cardKey(c));
   const body=C.flip?`<div class="b">${esc(c.b)}</div>${c.x?`<div class="x"><b>דוגמה:</b> ${esc(c.x)}</div>`:''}`:`<div class="f">${esc(c.f)}</div><div class="hint">נסה להסביר לעצמך בקול, ואז הקש להפוך</div>`;
-  app.innerHTML=topbar('כרטיסיות',`${C.i+1}/${C.deck.length}`)+chips+`<div class="card flash ${k?'known':''}" id="flash" style="border-top:4px solid var(--t${c.l})"><span class="lsn">יחידה ${c.l} · ${LES[c.l]}</span>${body}</div><p class="note">״יודע״ שומר את הכרטיס כמשונן. ״עוד פעם״ מחזיר אותו לסוף החפיסה.</p>`;
+  app.innerHTML=topbar('כרטיסיות',`${C.i+1}/${C.deck.length}`)+chips+`<div class="card flash ${k?'known':''}" id="flash" style="border-top:4px solid var(--t${c.l})"><span class="lsn">${UL(c.l)} · ${LES[c.l]}</span>${body}</div><p class="note">״יודע״ שומר את הכרטיס כמשונן. ״עוד פעם״ מחזיר אותו לסוף החפיסה.</p>`;
   setBar(C.flip?`<button class="btn" data-again-card="1">עוד פעם ↺</button><button class="btn pri" data-know="1">יודע ✓</button>`:`<button class="btn pri" data-flip="1">הפוך כרטיס</button>`);
 }
 

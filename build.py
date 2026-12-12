@@ -37,7 +37,23 @@ def videos(out):
     return re.sub(r"<p[ >].*?</p>", embed, out, flags=re.S)
 
 META = json.loads((ROOT / "content" / "units.json").read_text(encoding="utf-8"))
-UNITS = [(i, META[i - 1]["title"], read(f"unit-{i:02}")[1]) for i in range(1, 11)]
+N = len(META)  # units of the anatomy course, from content/units.json
+
+def lessons_of(i):
+    """Lessons of a unit: unit 4 has a fourth (the neck), every other unit three."""
+    return (1, 2, 3, 4) if i == 4 else (1, 2, 3)
+
+LESSON_KEYS = [(i, n) for i in range(1, N + 1) for n in lessons_of(i)]
+WORD = {3: "שלושה", 4: "ארבעה"}
+
+def jid(i):
+    """Yoga already owns journey, filter and game id 11, so the anatomy unit 11 is 12 there (shown as 11)."""
+    return 12 if i == 11 else i
+
+def art(i):
+    return f"unit-{i:02}.svg" if i == 11 else f"unit-{i:02}.webp"
+
+UNITS = [(i, META[i - 1]["title"], read(f"unit-{i:02}")[1]) for i in range(1, N + 1)]
 EXPLORE = {r[0].split()[0]: r for r in table_rows("explorations")}
 QUESTIONS = table_rows("questions")
 
@@ -68,7 +84,7 @@ def bank():
                 others = [f for f in facts if f[0] != term]
                 questions.append([f"איזה מושג מתאים לתיאור: \u201c{meaning}\u201d?", term] + [f[0] for f in rng.sample(others, 2)])
                 questions.append([f"מה נכון לגבי \u201c{term}\u201d?", meaning] + [f[1] for f in rng.sample(others, 2)])
-        assert len(questions) == 50, (number, len(questions))
+        assert len(questions) == (50 if int(number) <= 10 else 2 * sum(len(g.splitlines()) for g in body.strip().split("\n\n"))), (number, len(questions))
         out[number] = questions
     return out
 
@@ -102,7 +118,7 @@ def challenge():
             row = line.split("|")
             assert len(row) == 6 and len(set(row[1:5])) == 4, line
             hard.setdefault(key, []).append(row)
-    assert len(intro) == len(hard) == 30 and all(len(v) == 4 for v in hard.values())
+    assert len(intro) == len(hard) == len(LESSON_KEYS) and all(len(v) == 4 for v in hard.values())
     return intro, hard
 
 INTRO, HARD = challenge()
@@ -114,7 +130,7 @@ def practice(i):
             f'<div class="game" data-cards="{i}"><h3>כרטיסיות</h3></div></section>')
 
 URL = "https://aviay138.github.io/anatomy-in-motion-site/"
-ABOUT = "לומדים אנטומיה מאפס: 30 שיעורים, אנטומיה ביוגה, סרטונים, מודלים בתלת מימד ו-500 שאלות."
+ABOUT = f"לומדים אנטומיה מאפס: {len(LESSON_KEYS)} שיעורים, אנטומיה ביוגה, סרטונים, מודלים בתלת מימד ומאות שאלות."
 
 def head(path, title, description):
     up = "../" if "/" in path else ""
@@ -221,19 +237,19 @@ def lesson(i, n):
     text = (ROOT / "content" / "lessons" / f"{i:02}-{n}.md").read_text(encoding="utf-8")
     head, body = text.split("\n---\n", 1)
     title, *fields = head.splitlines()
-    meta = dict(f.split(": ", 1) for f in fields)
+    meta = {k.strip(): v.strip() for k, _, v in (f.partition(":") for f in fields)}
     questions = re.findall(r"^\?\?\? (.+?) \| (.+)$", body, flags=re.M)
     body = re.sub(r"^\?\?\? .*$", "", body, flags=re.M)
     split = lambda key, sep: [x.strip() for x in meta.get(key, "").split(sep) if x.strip()]
     return {"title": title.lstrip("# "), "body": body, "questions": questions, "sections": split("sections", ";"),
             "videos": split("videos", ","), "models": split("models", ",")}
 
-LESSONS = {(i, n): lesson(i, n) for i in range(1, 11) for n in (1, 2, 3)}
+LESSONS = {(i, n): lesson(i, n) for i, n in LESSON_KEYS}
 for key, extra in json.loads((ROOT / "content" / "videos.json").read_text(encoding="utf-8")).items():
     VIDEOS.update({v["id"]: v for v in extra})
     LESSONS[tuple(int(x) for x in key.split("-"))]["videos"] += [v["id"] for v in extra]
-for i in range(1, 11):  # every section of the summary must land in exactly one lesson
-    used = [h for n in (1, 2, 3) for h in LESSONS[i, n]["sections"] if h != "_intro" or "_intro" in sections(i)]
+for i in range(1, N + 1):  # every section of the summary must land in exactly one lesson
+    used = [h for n in lessons_of(i) for h in LESSONS[i, n]["sections"] if h != "_intro" or "_intro" in sections(i)]
     assert sorted(used) == sorted(sections(i)), (i, used, list(sections(i)))
 
 def stories():
@@ -524,35 +540,36 @@ for (i, n), data in LESSONS.items():
     parts = sections(i)
     text = "\n\n".join(parts[h] for h in data["sections"] if h in parts) + "\n\n" + data["body"]
     checks = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in data["questions"])
+    last = len(lessons_of(i))
     prev = (f'<a href="lesson-{i:02}-{n-1}.html">→ השיעור הקודם</a>' if n > 1 else
-            f'<a href="lesson-{i-1:02}-3.html">→ השיעור הקודם</a>' if i > 1 else "<span></span>")
-    nxt = (f'<a href="lesson-{i:02}-{n+1}.html">השיעור הבא ←</a>' if n < 3 else
-           f'<a href="lesson-{i+1:02}-1.html">השיעור הבא ←</a>' if i < 10 else '<a href="../practice.html">לתרגול ←</a>')
-    steps = "".join(f'<a href="lesson-{i:02}-{k}.html" aria-label="שיעור {k}"' + (' aria-current="step"' if k == n else "") + '></a>' for k in (1, 2, 3))
+            f'<a href="lesson-{i-1:02}-{len(lessons_of(i-1))}.html">→ השיעור הקודם</a>' if i > 1 else "<span></span>")
+    nxt = (f'<a href="lesson-{i:02}-{n+1}.html">השיעור הבא ←</a>' if n < last else
+           f'<a href="lesson-{i+1:02}-1.html">השיעור הבא ←</a>' if i < N else '<a href="../practice.html">לתרגול ←</a>')
+    steps = "".join(f'<a href="lesson-{i:02}-{k}.html" aria-label="שיעור {k}"' + (' aria-current="step"' if k == n else "") + '></a>' for k in lessons_of(i))
     minutes = max(2, round(len(plain_words(text)) / 130))
     page(f"units/lesson-{i:02}-{n}.html", data["title"],
          f'<div class="progress" aria-hidden="true"></div><header class="banner"><div class="steps">{steps}</div>'
-         f'<p class="kicker">שיעור {n} מתוך 3, כ-{minutes} דקות קריאה</p>'
-         f'<h1>{data["title"]}</h1><img src="../assets/art/unit-{i:02}.webp" alt="" width="800" height="620"></header>'
+         f'<p class="kicker">שיעור {n} מתוך {last}, כ-{minutes} דקות קריאה</p>'
+         f'<h1>{data["title"]}</h1><img src="../assets/art/{art(i)}" alt="" width="800" height="620"></header>'
          f'<div class="reading"><button type="button" class="bigger">אותיות גדולות</button><button type="button" class="speak">להקריא לי</button></div><p class="speaknote" role="status"></p><div class="modes" role="group" aria-label="דרך הלמידה"><button type="button" data-mode="all" aria-pressed="true">קריאה רציפה</button><button type="button" data-mode="steps" aria-pressed="false">צעד אחר צעד</button></div>'
          f'{intro(f"{i}-{n}", headings=headings_of(text, "###"))}<aside class="simple"><h2>בשתי מילים</h2><p>{INTRO[i, n]}</p></aside>{goals(i, n)}{explainer_video(i, n)}{audio_overview(i, n)}'
          f'{hook(f"{i}-{n}")}<div id="read">{pointing(videos(md(with_life(f"{i}-{n}", text, "###"))), set(), "../")}</div>{what_moves(f"{i}-{n}", "../")}{lesson_media(data, text)}{recap(i, n, text)}{KNEE_CHECK if (i, n) == (3, 3) else ""}'
          f'<section class="challenge"><h2>האתגר</h2><div class="game" data-quiz="l-{i}-{n}" data-size="4"><h3>4 שאלות, תשובה אחת נכונה</h3></div>'
          f'<details class="think"><summary>עוד שאלות למחשבה</summary><div class="quiz">{checks}</div></details></section>'
-         f'<button type="button" class="donebtn" data-lesson="{i}-{n}" aria-pressed="false">סיימתי את השיעור</button>'
+         f'<button type="button" class="donebtn" data-lesson="{i}-{n}" data-unit-lessons="{last}" aria-pressed="false">סיימתי את השיעור</button>'
          f'<p><a href="unit-{i:02}.html#practice">אתגר היחידה, משחק התאמה וכרטיסיות</a></p><nav class="pager">{prev}{nxt}</nav>',
          color=i, scripts=True, description=f"שיעור {n} ביחידה {i}: {META[i-1]['title']}", back=(f"units/unit-{i:02}.html", META[i-1]["title"]))
 for i, title, body in UNITS:
     _, idea, move = EXPLORE[str(i)]
     prev = f'<a href="unit-{i-1:02}.html">→ יחידה {i-1}</a>' if i > 1 else "<span></span>"
-    nxt = f'<a href="unit-{i+1:02}.html">יחידה {i+1} ←</a>' if i < 10 else '<a href="../practice.html">למאגר השאלות ←</a>'
+    nxt = f'<a href="unit-{i+1:02}.html">יחידה {i+1} ←</a>' if i < N else '<a href="../practice.html">למאגר השאלות ←</a>'
     cards_ = "".join(
-        f'<a class="lessoncard" data-lesson="{i}-{n}" href="lesson-{i:02}-{n}.html"><span>{n}</span><div>{LESSONS[i, n]["title"]}<small>שיעור {n}</small></div></a>' for n in (1, 2, 3))
+        f'<a class="lessoncard" data-lesson="{i}-{n}" href="lesson-{i:02}-{n}.html"><span>{n}</span><div>{LESSONS[i, n]["title"]}<small>שיעור {n}</small></div></a>' for n in lessons_of(i))
     more = md((ROOT / "content" / f"more-{i:02}.md").read_text(encoding="utf-8"))
     page(f"units/unit-{i:02}.html", title,
-         f'<header class="banner"><p class="kicker">יחידה {i} מתוך 10</p><h1>{title}</h1>'
-         f'<img src="../assets/art/unit-{i:02}.webp" alt="הדמיה אנטומית: {title}" width="800" height="620"></header>'
-         f'{intro(f"u{i}", "מבוא ליחידה")}<h2>שלושה שיעורים</h2><p><a class="ana-button primary" href="../learn.html#learn/u{i}">ללמוד את הנושא צעד אחר צעד</a></p><div class="lessons">{cards_}</div>'
+         f'<header class="banner"><p class="kicker">יחידה {i} מתוך {N}</p><h1>{title}</h1>'
+         f'<img src="../assets/art/{art(i)}" alt="{'איור' if i == 11 else 'הדמיה אנטומית'}: {title}" width="800" height="620"></header>'
+         f'{intro(f"u{i}", "מבוא ליחידה")}<h2>{WORD[len(lessons_of(i))]} שיעורים</h2><p><a class="ana-button primary" href="../learn.html#learn/u{jid(i)}">ללמוד את הנושא צעד אחר צעד</a></p><div class="lessons">{cards_}</div>'
          f'<details class="more" id="more"><summary>דף סיכום וטבלאות של היחידה</summary>{more}</details>'
          f'<section class="explore"><h2>חקירה בתנועה</h2><p><strong>{idea}.</strong> {move}.</p>'
          f'<p class="note">לאט, בטווח קטן ובלי כאב.</p></section>'
@@ -610,7 +627,7 @@ def practice_bank():
     out = []
     for (i, n), questions in sorted(HARD.items()):
         for k, (question, right, *rest) in enumerate(questions):
-            out.append({"id": f"h{i}-{n}-{k}", "l": i, "d": 2, "q": question, "a": [right, *rest[:-1]], "e": rest[-1],
+            out.append({"id": f"h{i}-{n}-{k}", "l": jid(i), "d": 2, "q": question, "a": [right, *rest[:-1]], "e": rest[-1],
                         "r": {"u": f"units/lesson-{i:02}-{n}.html", "t": LESSONS[i, n]["title"]}})
     sections = re.split(r"^## ", (ROOT / "content" / "facts.txt").read_text(encoding="utf-8"), flags=re.M)[1:]
     for section in sections:
@@ -619,7 +636,7 @@ def practice_bank():
         concept = BANK[number][len(PRACTICE["quiz"][number]):]
         for k, (question, right, *wrong) in enumerate(concept):
             term, meaning = next(f for f in facts if (right == f[0] and f[1] in question) or (right == f[1] and f[0] in question))
-            out.append({"id": f"e{number}-{k}", "l": int(number), "d": 1, "q": question, "a": [right, *wrong], "e": f"{term}: {meaning}",
+            out.append({"id": f"e{number}-{k}", "l": jid(int(number)), "d": 1, "q": question, "a": [right, *wrong], "e": f"{term}: {meaning}",
                         "r": {"u": f"units/unit-{int(number):02}.html", "t": f"יחידה {number}"}})
     for n, data in YOGA.items():
         for k, (question, right, *rest) in enumerate(data["questions"]):
@@ -631,7 +648,7 @@ QUESTIONS = practice_bank()
 (ROOT / "assets" / "bank.json").write_text(json.dumps(QUESTIONS, ensure_ascii=False), encoding="utf-8")
 SETTINGS = {"key": "anatomy", "title": "מאגר שאלות", "partWord": "יחידה", "partsLabel": "יחידות",
             "intro": f"{len(QUESTIONS)} שאלות אמריקאיות, מושגים ומצבים מהחיים. אחרי כל תשובה מופיע הסבר. אפשר לתרגל, או לעשות מבחן ולקבל ציון בסוף.",
-            "parts": {**{str(i): t for i, t, _ in UNITS}, "11": YOGA_TITLE}, "bank": "assets/bank.json", "counts": [10, 20, 40, "all"], "defaultCount": 10, "secPerQ": 60}
+            "parts": {**{str(jid(i)): t for i, t, _ in UNITS}, "11": YOGA_TITLE}, "labels": {"11": "יוגה", "12": "יחידה 11"}, "order": [str(x) for x in [*range(1, 10 + 1), 12, 11]], "bank": "assets/bank.json", "counts": [10, 20, 40, "all"], "defaultCount": 10, "secPerQ": 60}
 page("practice.html", "מאגר שאלות",
      f'<div id="quizapp" class="quizapp"></div><script>window.QUIZ={json.dumps(SETTINGS, ensure_ascii=False)};</script><script src="assets/quiz.js"></script>')
 (ROOT / "questions.html").write_text('<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><title>מאגר שאלות</title>'
@@ -700,7 +717,8 @@ def chunks(text):
 # Which section of each lesson explains each of its first three questions (position in the lesson's list of headings).
 ASKS = {k: [int(x) for x in v] for k, v in (pair.split(":") for pair in """1-1:233 1-2:234 1-3:324 2-1:342 2-2:432 2-3:123 3-1:232 3-2:231 3-3:132
 4-1:322 4-2:121 4-3:314 5-1:342 5-2:122 5-3:231 6-1:556 6-2:534 6-3:122 7-1:345 7-2:543 7-3:324 8-1:432 8-2:214 8-3:234 9-1:324 9-2:243 9-3:544
-10-1:435 10-2:235 10-3:214""".split())}
+10-1:435 10-2:235 10-3:214
+4-4:011 11-1:123 11-2:123 11-3:123""".split())}
 YOGA_ASKS = {1: ["יציבות וניידות", "מתח מול דחיסה", "בסיס ושרשרת"], 2: ["הסרעפת", "שרירי עזר", "מערכת העצבים"],
              3: ["לוחם 1", "תנוחת הכיסא", "המשולש"], 4: ["מי מחזיק", None, "העץ"], 5: ["כיפוף בישיבה", "היונה", "צעד נמוך"],
              6: ["גמל", "גשר", "קוברה"], 7: ["פיתולים", "פלאנק", "הסירה"], 8: ["כלב מביט מטה", "צ'טורנגה", "השכמה"],
@@ -727,7 +745,7 @@ def journey():
     chapters, asked, life = [], [], []
     for i, title, _ in UNITS:
         steps = []
-        for n in (1, 2, 3):
+        for n in lessons_of(i):
             data, parts = LESSONS[i, n], sections(i)
             text = "\n\n".join(parts[h] for h in data["sections"] if h in parts) + "\n\n" + data["body"]
             first = len(steps)
@@ -751,13 +769,13 @@ def journey():
             for k, (question, right, *rest) in enumerate(HARD[i, n]):
                 item = [question, [right, *rest[:-1]], rest[-1]]
                 if k == 3:
-                    life.append({"l": i, "s": item[0], "a": item[1], "e": item[2]})
+                    life.append({"l": jid(i), "s": item[0], "a": item[1], "e": item[2]})
                 else:
                     names = [h for h in data["sections"] if h not in NEWSEC] + headings_of(data["body"], "###") + [h for h in data["sections"] if h in NEWSEC]
                     heading = names[ASKS[f"{i}-{n}"][k]]
                     at, part = place(steps, first, data["title"] if heading == "_intro" else heading, question + " " + right, (i, n, k))
-                    asked.append({"l": i, "s": at, "p": part, "h": steps[at]["h"], "q": item[0], "a": item[1], "e": item[2]})
-        chapters.append({"id": f"u{i}", "l": i, "t": title, "intro": "", "st": untitled(steps)})
+                    asked.append({"l": jid(i), "s": at, "p": part, "h": steps[at]["h"], "q": item[0], "a": item[1], "e": item[2]})
+        chapters.append({"id": f"u{jid(i)}", "l": jid(i), "t": title, "intro": "", "st": untitled(steps)})
     steps = []
     for n, data in YOGA.items():
         first = len(steps)
@@ -783,9 +801,9 @@ def journey():
     tables = []
     for section in re.split(r"^## ", (ROOT / "content" / "facts.txt").read_text(encoding="utf-8"), flags=re.M)[1:]:
         number, body = section.split("\n", 1)
-        tables.append({"t": f"יחידה {number}", "l": int(number), "h": ["מושג", "הסבר"], "r": [line.split("|") for line in body.splitlines() if "|" in line]})
-    cards_ = [{"l": int(u), "f": term, "b": meaning, "x": ""} for u, pairs in PRACTICE["cards"].items() for term, meaning in pairs]
-    data = {"LES": {**{str(i): t for i, t, _ in UNITS}, "11": YOGA_TITLE}, "GAMES": games["games"], "LIFE": life, "ORDER": games["order"],
+        tables.append({"t": f"יחידה {number}", "l": jid(int(number)), "h": ["מושג", "הסבר"], "r": [line.split("|") for line in body.splitlines() if "|" in line]})
+    cards_ = [{"l": jid(int(u)), "f": term, "b": meaning, "x": ""} for u, pairs in PRACTICE["cards"].items() for term, meaning in pairs]
+    data = {"LES": {**{str(jid(i)): t for i, t, _ in UNITS}, "11": YOGA_TITLE}, "GAMES": games["games"], "LIFE": life, "ORDER": games["order"],
             "MX": tables, "CARDS": cards_, "CH": chapters, "QB": asked}
     (ROOT / "assets" / "learn-data.js").write_text("".join(f"const {k}={json.dumps(v, ensure_ascii=False)};\n" for k, v in data.items()), encoding="utf-8")
     (ROOT / "learn.html").write_text(f"""<!doctype html>
@@ -817,7 +835,7 @@ journey()
     + json.dumps(PRACTICE["cards"], ensure_ascii=False) + ";\nwindow.YOGA="
     + json.dumps(json.loads((ROOT / "content" / "yoga-quiz.json").read_text(encoding="utf-8")), ensure_ascii=False) + ";\nwindow.HARD="
     + json.dumps({**{f"l-{i}-{n}": v for (i, n), v in HARD.items()},
-                  **{f"c-{i}": HARD[i, 1] + HARD[i, 2] + HARD[i, 3] for i in range(1, 11)}}, ensure_ascii=False) + ";\n", encoding="utf-8")
+                  **{f"c-{i}": [q for n in lessons_of(i) for q in HARD[i, n]] for i in range(1, N + 1)}}, ensure_ascii=False) + ";\n", encoding="utf-8")
 cards_ = "".join(f'<a class="lessoncard" href="yoga-{n}.html"><span>{n}</span><div>{d["title"]}<small>שיעור {n}</small></div></a>' for n, d in YOGA.items())
 page("yoga.html", YOGA_TITLE,
      f'<header class="banner"><p class="kicker">קורס נוסף, 9 שיעורים</p><h1>{YOGA_TITLE}</h1><img src="assets/art/yoga-tree.webp" alt="" width="800" height="620"></header>'
@@ -845,15 +863,16 @@ def plain(text):
 
 def card(i, t, body):
     search = " ".join([t, META[i-1]["summary"], META[i-1]["keywords"], plain(body), plain((ROOT / "content" / f"more-{i:02}.md").read_text(encoding="utf-8")),
-                       *[LESSONS[i, n]["title"] + " " + plain(LESSONS[i, n]["body"]) for n in (1, 2, 3)]])
+                       *[LESSONS[i, n]["title"] + " " + plain(LESSONS[i, n]["body"]) for n in lessons_of(i)]])
     lessons = "".join(
-        f'<li><a class="lessonlink" data-lesson="{i}-{n}" href="units/lesson-{i:02}-{n}.html"><span>{n}</span>{LESSONS[i, n]["title"]}</a></li>' for n in (1, 2, 3))
+        f'<li><a class="lessonlink" data-lesson="{i}-{n}" href="units/lesson-{i:02}-{n}.html"><span>{n}</span>{LESSONS[i, n]["title"]}</a></li>' for n in lessons_of(i))
     return (f'<article class="ana-unit" style="{paint(i)}" data-unit="{i}" data-search="{html.escape(search)}">'
-            f'<img src="assets/art/unit-{i:02}.webp" alt="" width="800" height="620" loading="lazy">'
+            f'<img src="assets/art/{art(i)}" alt="" width="800" height="620" loading="lazy">'
             f'<p class="meta"><span class="num">יחידה {i}</span><span class="best"></span></p>'
             f'<h3><a href="units/unit-{i:02}.html">{t}</a></h3><ol>{lessons}</ol>'
-            f'<a class="ana-button" href="learn.html#learn/u{i}">צעד אחר צעד</a></article>')
+            f'<a class="ana-button" href="learn.html#learn/u{jid(i)}">צעד אחר צעד</a></article>')
 
+UNIT_WORDS = {10: "עשר", 11: "אחת עשרה"}
 cards = "".join(card(*u) for u in UNITS)
 titles = {f"{i}-{n}": data["title"] for (i, n), data in LESSONS.items()}
 
@@ -874,10 +893,10 @@ page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hi
 }})();
 </script>
 <header class="ana-hero">
-<p class="ana-stamp">30<br>שיעורים</p>
+<p class="ana-stamp">{len(LESSON_KEYS)}<br>שיעורים</p>
 <h1 class="logo" aria-label="{SITE}">{wordmark()}</h1>
 <div class="stage"><svg class="buddy" viewBox="0 0 200 260" role="img" aria-label="דמות מצוירת שמרימה ומורידה ידיים ורגליים לאט"><g class="bub"><circle cx="30" cy="60" r="9" fill="#ffffff" opacity=".7"/><circle cx="170" cy="90" r="13" fill="#ffffff" opacity=".6"/><circle cx="24" cy="190" r="14" fill="#ffffff" opacity=".55"/><circle cx="176" cy="200" r="8" fill="#ffffff" opacity=".7"/></g><g class="bd"><g class="lg l"><line x1="92" y1="150" x2="92" y2="222" stroke="#2b45e8" stroke-width="20" stroke-linecap="round"/><ellipse cx="86" cy="230" rx="16" ry="8" fill="#171613"/></g><g class="lg r"><line x1="108" y1="150" x2="108" y2="222" stroke="#2b45e8" stroke-width="20" stroke-linecap="round"/><ellipse cx="114" cy="230" rx="16" ry="8" fill="#171613"/></g><line x1="100" y1="104" x2="100" y2="146" stroke="#8a5cf0" stroke-width="44" stroke-linecap="round"/><g class="am l"><line x1="82" y1="106" x2="82" y2="166" stroke="#1fb5a8" stroke-width="16" stroke-linecap="round"/><circle cx="82" cy="170" r="9" fill="#ff8fb7"/></g><g class="am r"><line x1="118" y1="106" x2="118" y2="166" stroke="#1fb5a8" stroke-width="16" stroke-linecap="round"/><circle cx="118" cy="170" r="9" fill="#ff8fb7"/></g><circle cx="100" cy="64" r="24" fill="#ff8fb7"/><path d="M82 60c2-16 34-18 38 0-10-7-26-8-38 0z" fill="#171613"/><circle cx="92" cy="68" r="2.6" fill="#171613"/><circle cx="108" cy="68" r="2.6" fill="#171613"/><path d="M93 77q7 6 14 0" fill="none" stroke="#171613" stroke-width="2.6" stroke-linecap="round"/></g></svg></div>
-<p class="ana-intro">עשר יחידות, שלושה שיעורים בכל אחת. אפשר לקרוא ברצף או להתקדם צעד אחר צעד.</p>
+<p class="ana-intro">{UNIT_WORDS.get(N, N)} יחידות, שלושה שיעורים בכל אחת, ובשרירי הצוואר שיעור רביעי. אפשר לקרוא ברצף או להתקדם צעד אחר צעד.</p>
 <input class="search" id="q" type="search" aria-label="חיפוש בנושאי הלימוד" placeholder="מה לחפש? למשל ברך או נשימה">
 </header>
 <section class="today" id="today" hidden></section>
@@ -889,7 +908,7 @@ page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hi
 <details class="bybody" open><summary>ללמוד לפי אזור בגוף</summary>
 <div class="layers" role="group" aria-label="שכבה בתמונת הגוף"><button type="button" data-show="bones" aria-pressed="true">עצמות</button><button type="button" data-show="muscles" aria-pressed="false">שרירים</button></div>
 {bodymap.svg("bones")}{bodymap.svg("muscles", hidden=True)}</details>
-<a class="band quizband" href="learn.html"><div><strong>צעד אחר צעד</strong>מסע לימוד וזירת אימון</div><b>10</b></a>
+<a class="band quizband" href="learn.html"><div><strong>צעד אחר צעד</strong>מסע לימוד וזירת אימון</div><b>{N}</b></a>
 <a class="band" href="yoga.html"><div><strong>אנטומיה ביוגה</strong>מה קורה בגוף על המזרן</div><img src="assets/art/yoga-tree.webp" alt="" width="800" height="620"></a>
 <a class="band quizband" href="practice.html"><div><strong>מאגר שאלות</strong>תרגול או מבחן, עם הסברים</div><b>{len(QUESTIONS)}</b></a>
 <button type="button" class="install" id="install">להתקנה כאפליקציה בטלפון</button>

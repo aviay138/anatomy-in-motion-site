@@ -7,6 +7,8 @@
   const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
   const WK=C.wrongKey||(C.key+'-wrong-v1'),SK=C.settingsKey||(C.key+'-settings-v2');
   const PW=C.partWord||'חלק',PARTS=C.parts,KINDS=C.kinds||null;
+  /* display names for ids that must not read "PW id" (yoga keeps id 11; anatomy unit 11 has id 12) */
+  const LAB=k=>(C.labels&&C.labels[k])||PW+' '+k;
   const COUNTS=C.counts||[10,20,40,'all'];
   const SEC=C.secPerQ||120,BOARD_MIN=C.boardMin||5;
   let BANK=[],run=null,timer=0,deadline=0,wrongSet=new Set(store.get(WK,[]));
@@ -17,7 +19,8 @@
   const pct=(c,n)=>n?Math.round(c/n*100):0;
 
   /* ---------- skeleton ---------- */
-  const partKeys=Object.keys(PARTS);
+  const partKeys=C.order?C.order.filter(k=>k in PARTS):Object.keys(PARTS);
+  const ORD=k=>{const i=(C.order||[]).indexOf(String(k));return i<0?+k:i};
   const hasKinds=!!KINDS;
   document.getElementById('quizapp').insertAdjacentHTML('afterbegin',
    `<header class="qhead"><h1>${esc(C.title||'מאגר שאלות')}</h1><p id="intro"></p></header>
@@ -59,7 +62,7 @@
     </section></div>`);
   $('intro').textContent=C.intro||'';
   const pw=$('parts');
-  partKeys.forEach(k=>pw.insertAdjacentHTML('beforeend',`<label class="chip" title="${esc(PARTS[k])}"><input type="checkbox" value="${k}" checked><span>${esc(PW)} ${k}: ${esc(PARTS[k])}</span></label>`));
+  partKeys.forEach(k=>pw.insertAdjacentHTML('beforeend',`<label class="chip" title="${esc(PARTS[k])}"><input type="checkbox" value="${k}" checked><span>${esc(LAB(k))}: ${esc(PARTS[k])}</span></label>`));
   if(hasKinds){const kw=$('kinds');Object.keys(KINDS).forEach(k=>kw.insertAdjacentHTML('beforeend',`<label class="chip" title="${esc(KINDS[k].hint||'')}"><input type="checkbox" value="${k}" checked><span>${esc(KINDS[k].label)}</span></label>`))}
   const cw=$('counts');COUNTS.forEach((n,i)=>{const v=n==='all'?9999:n;const def=(C.defaultCount||20)===n;cw.insertAdjacentHTML('beforeend',`<label class="chip"><input type="radio" name="count" value="${v}"${def?' checked':''}><span>${n==='all'?'כל השאלות':n+(def&&C.countNote?' ('+esc(C.countNote)+')':'')}</span></label>`)});
 
@@ -126,7 +129,7 @@
   function render(){
     const it=run.items[run.i],q=it.q,n=run.items.length,exam=run.mode==='exam';
     const answered=answeredN(),correct=run.items.filter(x=>x.ans===0).length;
-    $('qmeta').innerHTML=`<span class="tag">שאלה ${run.i+1} מתוך ${n}</span><span class="tag">${esc(PW)} ${esc(q.l)}</span>`+
+    $('qmeta').innerHTML=`<span class="tag">שאלה ${run.i+1} מתוך ${n}</span><span class="tag">${esc(LAB(q.l))}</span>`+
       (q.d?`<span class="tag ${q.d===2?'hard':'easy'}">${q.d===2?'קשה':'קלה'}</span>`:'')+
       (hasKinds&&KINDS[q.k]?`<span class="tag kind">${esc(KINDS[q.k].label)}</span>`:'')+
       (run.timed?'<span class="tag timer" id="ttag"></span>':'')+(exam?'':`<span class="tag">נכונות: ${correct}/${answered}</span>`);
@@ -193,8 +196,8 @@
     else pe.hidden=true;
     if(a>=BOARD_MIN&&window.SRScore)SRScore(c,a);
     const by={};run.items.forEach(x=>{const l=x.q.l;by[l]=by[l]||{n:0,a:0,c:0};by[l].n++;if(x.ans!==null)by[l].a++;if(x.ans===0)by[l].c++});
-    $('bypart').innerHTML=`<tr><th>${esc(PW)}</th><th>נושא</th><th>נכונות</th><th>אחוז</th></tr>`+Object.keys(by).sort((x,y)=>x-y).map(l=>{const b=by[l];
-      return `<tr><td>${esc(l)}</td><td>${esc(PARTS[l]||'')}</td><td>${b.a?`${b.c}/${b.a}`+(b.a<b.n?` (מתוך ${b.n})`:''):'לא נענו'}</td><td>${b.a?pct(b.c,b.a)+'%':'—'}</td></tr>`}).join('');
+    $('bypart').innerHTML=`<tr><th>${esc(PW)}</th><th>נושא</th><th>נכונות</th><th>אחוז</th></tr>`+Object.keys(by).sort((x,y)=>ORD(x)-ORD(y)).map(l=>{const b=by[l];
+      return `<tr><td>${esc((C.labels&&C.labels[l])||l)}</td><td>${esc(PARTS[l]||'')}</td><td>${b.a?`${b.c}/${b.a}`+(b.a<b.n?` (מתוך ${b.n})`:''):'לא נענו'}</td><td>${b.a?pct(b.c,b.a)+'%':'—'}</td></tr>`}).join('');
     $('retry-wrong').disabled=!run.items.some(x=>x.ans!==null&&x.ans!==0);
     $('retry-rest').hidden=a===n;
     $('quiz').hidden=true;$('results').hidden=false;renderReview();window.scrollTo(0,0);
@@ -210,7 +213,7 @@
       const ok=x.ans===0,skipped=x.ans===null;
       if(only&&ok)return;
       const d=document.createElement('div');d.className='ritem'+(skipped?' skipped':'');
-      d.innerHTML=`<div class="meta"><span class="tag">שאלה ${k+1}</span><span class="tag">${esc(PW)} ${esc(x.q.l)}</span></div><div class="rq"></div><div class="you ${ok?'ok':'bad'}"></div>${ok?'':'<div class="right"></div>'}<div class="exp"></div>`;
+      d.innerHTML=`<div class="meta"><span class="tag">שאלה ${k+1}</span><span class="tag">${esc(LAB(x.q.l))}</span></div><div class="rq"></div><div class="you ${ok?'ok':'bad'}"></div>${ok?'':'<div class="right"></div>'}<div class="exp"></div>`;
       d.querySelector('.rq').textContent=x.q.q;
       d.querySelector('.you').textContent=skipped?'לא ענית על השאלה הזאת':(ok?'✓ ענית נכון: ':'✗ התשובה שלך: ')+(skipped?'':x.q.a[x.ans]);
       if(!ok)d.querySelector('.right').textContent='התשובה הנכונה: '+x.q.a[0];
