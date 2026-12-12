@@ -389,9 +389,9 @@ def explainer_video(i, n):
     url = LESSON_EXPLAINER_VIDEOS.get((i, n))
     if not url:
         return ""
-    return (f'<section class="media" id="explainer-video" aria-labelledby="explainer-heading">'
+    return (f'<section class="media" id="explainer-video" style="scroll-margin-top:72px" aria-labelledby="explainer-heading">'
             f'<h2 id="explainer-heading">סרטון הסבר קצר</h2><p>סקירה בעברית על כיוונים, מישורים ותנועות.</p>'
-            f'<video controls playsinline preload="metadata" width="360" height="640" style="display:block;max-width:100%;height:auto;margin-inline:auto" aria-label="סרטון הסבר לשיעור 1.2">'
+            f'<video controls playsinline preload="metadata" width="360" height="640" style="display:block;width:min(100%,360px,34vh);height:auto;margin-inline:auto" aria-label="סרטון הסבר לשיעור 1.2">'
             f'<source src="{html.escape(url, quote=True)}" type="video/mp4"></video>'
             f'<p><a href="{html.escape(url, quote=True)}">הורדת הסרטון (MP4)</a></p></section>')
 
