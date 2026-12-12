@@ -447,3 +447,19 @@ background:radial-gradient(ellipse at 50% 42%,#fff 0,#eef0ff 38%,#d9defc 70%,#cf
 @keyframes softup{from{opacity:0;transform:translateY(14px)}}
 .splash.bye{transform:scale(1.03)}
 @media (prefers-reduced-motion:reduce){.stage::before,.stage .spin,.splash,.splash .logo,.splash button{animation:none!important}}
+
+/* drawn friendly figure */
+.stage{aspect-ratio:1/1.3;border-radius:38%/30%}
+.stage .buddy{position:absolute;inset:4% 4%;width:92%;height:92%}
+.buddy .bd{animation:glide 4s ease-in-out infinite alternate}
+.buddy .am,.buddy .lg{animation-duration:4s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+.buddy .am.l{transform-origin:82px 106px;animation-name:armL}
+.buddy .am.r{transform-origin:118px 106px;animation-name:armR}
+.buddy .lg.l{transform-origin:92px 150px;animation-name:legL}
+.buddy .lg.r{transform-origin:108px 150px;animation-name:legR}
+.buddy .bub{animation:glide 7s ease-in-out infinite alternate-reverse}
+@keyframes armL{from{transform:rotate(14deg)}to{transform:rotate(158deg)}}
+@keyframes armR{from{transform:rotate(-14deg)}to{transform:rotate(-158deg)}}
+@keyframes legL{from{transform:rotate(-2deg)}to{transform:rotate(13deg)}}
+@keyframes legR{from{transform:rotate(2deg)}to{transform:rotate(-13deg)}}
+@media (prefers-reduced-motion:reduce){.buddy *{animation:none!important}}
