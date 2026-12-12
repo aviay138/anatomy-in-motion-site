@@ -16,11 +16,11 @@ def turntable():
     pts_ = every(parts)
     # one scale for all angles: the widest view decides it
     frames = []
-    for k in range(24):
-        v = View(k * 15, pts_, 260, 490, 6, 6)
+    for k in range(72):
+        v = View(k * 5, pts_, 260, 490, 6, 6)
         v.s = 478 / (pts_[:, 2].max() - pts_[:, 2].min())
         frames.append(v.render(parts))
-    frames[0].save(ASSETS / "art" / "spin.webp", save_all=True, append_images=frames[1:], duration=180, loop=0, quality=55, method=4)
+    frames[0].save(ASSETS / "art" / "spin.webp", save_all=True, append_images=frames[1:], duration=75, loop=0, quality=48, method=4)
     print("spin", (ASSETS / "art" / "spin.webp").stat().st_size // 1024, "KB")
 
 def rounded(im, size, radius):

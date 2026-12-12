@@ -718,7 +718,7 @@ cards = "".join(card(*u) for u in UNITS)
 titles = {f"{i}-{n}": data["title"] for (i, n), data in LESSONS.items()}
 
 page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hidden>
-<img class="spin" src="assets/art/spin.webp" alt="גוף תלת מימדי מסתובב: שלד ושרירים" width="260" height="490">
+<div class="stage"><img class="spin" src="assets/art/spin.webp" alt="גוף תלת מימדי מסתובב: שלד ושרירים" width="260" height="490"></div>
 <p class="logo" role="img" aria-label="{SITE}">{wordmark()}</p>
 <button type="button">יאללה, נכנסים</button>
 </div>
@@ -736,7 +736,7 @@ page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hi
 <header class="ana-hero">
 <p class="ana-stamp">30<br>שיעורים</p>
 <h1 class="logo" aria-label="{SITE}">{wordmark()}</h1>
-<img class="spin" src="assets/art/spin.webp" alt="גוף תלת מימדי מסתובב: שלד ושרירים" width="340" height="640">
+<div class="stage"><img class="spin" src="assets/art/spin.webp" alt="גוף תלת מימדי מסתובב: שלד ושרירים" width="340" height="640"></div>
 <p class="ana-intro">עשר יחידות, שלושה שיעורים בכל אחת. אפשר לקרוא ברצף או להתקדם צעד אחר צעד.</p>
 <input class="search" id="q" type="search" aria-label="חיפוש בנושאי הלימוד" placeholder="מה לחפש? למשל ברך או נשימה">
 </header>
