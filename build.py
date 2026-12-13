@@ -556,13 +556,17 @@ EXPLAINER_DETAILS = {
 }
 
 
+# New explainers are portrait by default. Preserve the two existing landscape players.
+LANDSCAPE_EXPLAINERS = {(7, 2), (8, 1)}
+
+
 def explainer_video(i, n):
     url = LESSON_EXPLAINER_VIDEOS.get((i, n))
     if not url:
         return ""
     intro_text, note = EXPLAINER_DETAILS.get((i, n), ('סקירה בעברית על כיוונים, מישורים ותנועות.', ''))
     note_html = f'<p class="note">{note}</p>' if note else ''
-    landscape = (i, n) in {(7, 2), (8, 1)}
+    landscape = (i, n) in LANDSCAPE_EXPLAINERS
     heading = "סרטון הסבר" if landscape else "סרטון הסבר קצר"
     dimensions = ('width="1280" height="720" style="display:block;width:100%;height:auto;margin-inline:auto"' if landscape else
                   'width="360" height="640" style="display:block;width:min(100%,360px,34vh);height:auto;margin-inline:auto"')
@@ -937,6 +941,7 @@ page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hi
 <input class="search" id="q" type="search" aria-label="חיפוש בנושאי הלימוד" placeholder="מה לחפש? למשל ברך או נשימה">
 </header>
 <section class="today" id="today" hidden></section>
+<a class="dictlink" href="videos.html"><strong>סרטונים בתנועה</strong><span>מחליקים בין סרטוני ההסבר לפי סדר השיעורים</span></a>
 <a class="dictlink" href="movement.html"><strong>שרירים בתנועה</strong><span>רואים מה מתקצר ומה מתארך</span></a>
 <a class="dictlink" href="what.html"><strong>מה זה אנטומיה בתנועה?</strong><span>מי הגה את זה, מי חוקר ולמה זה עוזר</span></a>
 <a class="dictlink" href="pictures.html"><strong>מילון בתמונות</strong><span>תמונה תלת מימדית עם חץ: זה כאן</span></a>
@@ -951,6 +956,96 @@ page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hi
 <button type="button" class="install" id="install">להתקנה כאפליקציה בטלפון</button>
 <p class="installhelp" id="installhelp" hidden><strong>אייפון (Safari):</strong> כפתור השיתוף, ואז "הוספה למסך הבית".<br><strong>אנדרואיד (Chrome):</strong> תפריט שלוש הנקודות, ואז "התקנת האפליקציה" או "הוספה למסך הבית".</p>
 <script>window.TITLES = {json.dumps(titles, ensure_ascii=False)};</script>""", home=True, scripts=True)
+
+
+def explainer_feed():
+    entries = sorted((key, url) for key, url in LESSON_EXPLAINER_VIDEOS.items()
+                     if key not in LANDSCAPE_EXPLAINERS)
+    cards = []
+    for pos, ((i, n), url) in enumerate(entries, 1):
+        title = html.escape(LESSONS[i, n]['title'])
+        addr = html.escape(url, quote=True)
+        note = EXPLAINER_DETAILS.get((i, n), ('', ''))[1]
+        note_html = (f'<details><summary>דיוק לפני הצפייה</summary><p>{note}</p></details>' if note else '')
+        cards.append(f'''<article class="reel" id="lesson-{i}-{n}" aria-labelledby="title-{i}-{n}">
+<div class="screen"><video controls playsinline preload="{'metadata' if pos == 1 else 'none'}" aria-label="סרטון לשיעור {i}.{n}"><source src="{addr}" type="video/mp4"></video></div>
+<div class="caption"><p class="episode">שיעור {i}.{n} <span aria-hidden="true">·</span> <bdi>{pos}/{len(entries)}</bdi></p>
+<h2 id="title-{i}-{n}">{title}</h2>{note_html}<a href="units/lesson-{i:02}-{n}.html#explainer-video">לשיעור המלא ←</a></div>
+</article>''')
+    reels = '\n'.join(cards) or '<p>עדיין אין סרטוני הסבר לצפייה.</p>'
+    markup = '''<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>סרטונים בתנועה | אנטומיה בתנועה</title>
+__HEAD__
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/style.css">
+<style>
+html,body{height:100%;overflow:hidden}
+body{padding:0;display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;background:#171613;color:#f0ede4}
+.reel-head{min-height:52px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:calc(5px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 5px max(12px,env(safe-area-inset-left));background:#171613;border-bottom:2px solid #ffc62b}
+.reel-head a,.reel-nav button{border:1px solid #f0ede4;border-radius:6px;display:grid;place-items:center;min-height:42px;padding:0 9px;color:#f0ede4;background:#171613;text-decoration:none;font-size:14px;white-space:nowrap}
+.reel-head h1{font-size:clamp(25px,6vw,39px);margin:0;color:#ffc62b}.reel-head p{font-size:11px;margin:1px 0 0;line-height:1.3}.reel-nav{display:flex;gap:5px}.reel-nav button{min-width:42px;font-size:20px;cursor:pointer}.reel-nav button:disabled{opacity:.42;cursor:default}
+.reels{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:thin;direction:ltr;outline-offset:-4px}
+.reel{direction:rtl;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:#171613}
+.screen{min-height:0;min-width:0;display:grid;place-items:center;background:#100f0d}.screen video{width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;object-position:center;background:#100f0d}
+.caption{width:min(100%,680px);margin:0 auto;padding:8px max(16px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid #514e47;line-height:1.35}.caption h2{font-size:clamp(25px,6vw,40px);margin:1px 0 4px}.episode{color:#ffc62b;font-size:12px;line-height:1.2;margin:0}.caption a{color:#65e0d6;font-size:14px}.caption details{font-size:13px}.caption summary{cursor:pointer;min-height:24px}.caption details p{overflow:auto;max-height:min(28vh,180px);overscroll-behavior:contain;margin:4px 0;line-height:1.55}.caption details p a{font-size:inherit}
+</style>
+</head>
+<body>
+<header class="reel-head"><a href="index.html">‹ לבית</a><div><h1>סרטונים בתנועה</h1><p>מחליקים למעלה לסרטון הבא</p></div><nav class="reel-nav" aria-label="מעבר בין סרטונים" hidden><button type="button" id="prev" aria-label="הסרטון הקודם">↑</button><button type="button" id="next" aria-label="הסרטון הבא">↓</button></nav></header>
+<main class="reels" tabindex="0" aria-label="סרטוני הסבר לפי סדר השיעורים">__REELS__</main>
+<script>
+(() => {
+  const list = document.querySelector('.reels');
+  const cards = Array.from(list.querySelectorAll('.reel'));
+  const prev = document.querySelector('#prev');
+  const next = document.querySelector('#next');
+  if (!cards.length) return;
+  let selected = 0;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function go(index) {
+    if (!cards[index]) return;
+    list.scrollTo({top: cards[index].offsetTop - cards[0].offsetTop, behavior: reduced.matches ? 'auto' : 'smooth'});
+  }
+  function update() {
+    const i = Math.max(0, Math.min(cards.length - 1, Math.round(list.scrollTop / (list.clientHeight || 1))));
+    selected = i;
+    prev.disabled = i === 0;
+    next.disabled = i === cards.length - 1;
+    cards.forEach((card, j) => {
+      const v = card.querySelector('video');
+      if (j !== i && !v.paused) v.pause();
+      if (Math.abs(j-i) <= 1 && v.preload === 'none') v.preload = 'metadata';
+    });
+  }
+  let pending = false;
+  list.addEventListener('scroll', () => {
+    if (!pending) requestAnimationFrame(() => { pending = false; update(); });
+    pending = true;
+  }, {passive:true});
+  prev.addEventListener('click', () => go(selected-1));
+  next.addEventListener('click', () => go(selected+1));
+  list.addEventListener('keydown', e => {
+    if (e.target !== list || !['ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key)) return;
+    e.preventDefault();
+    go(e.key === 'Home' ? 0 : e.key === 'End' ? cards.length-1 : selected + (['ArrowDown','PageDown'].includes(e.key) ? 1 : -1));
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cards.forEach(card => card.querySelector('video').pause());
+  });
+  document.querySelector('.reel-nav').hidden = false;
+  update();
+})();
+</script>
+</body>
+</html>
+'''
+    metadata = head('videos.html', 'סרטונים בתנועה', 'סרטוני הסבר קצרים בעברית, בגלילה לפי סדר השיעורים.')
+    (ROOT / 'videos.html').write_text(markup.replace('__HEAD__', metadata).replace('__REELS__', reels), encoding='utf-8')
+
+
+explainer_feed()
 
 
 files = sorted(str(f.relative_to(ROOT)).replace("\\", "/") for pattern in ("*.html", "units/*.html", "assets/*.css", "assets/*.js",
