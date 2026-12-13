@@ -406,6 +406,7 @@ def plain_words(text):
     return re.sub(r"\]\([^)]*\)|[#*|\[]", " ", text).split()
 
 LESSON_EXPLAINER_VIDEOS = {
+    (3, 2): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-03-2-2026-12-13/anatomy-lesson-03-2-he.mp4',
     (4, 1): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-unit4-2026-12-13/anatomy-lesson-04-1-he.mp4',
     (4, 2): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-unit4-2026-12-13/anatomy-lesson-04-2-he.mp4',
     (2, 1): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-2026-12-13/anatomy-lesson-02-1-he.mp4',
@@ -551,6 +552,7 @@ def audio_overview(i, n):
 
 
 EXPLAINER_DETAILS = {
+    (3, 2): ('סרטון הסבר מונפש בעברית המבוסס על חומרי השיעור.', 'דיוק לפני הצפייה: הרצועות הספירליות תורמות משמעותית ליציבות הירך בעמידה, אך עמידה ממושכת עדיין דורשת פעילות שרירית קלה. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints">מפרק הירך</a>'),
     (4, 1): ('סרטון הסבר מונפש בעברית המבוסס על חומרי השיעור.', 'דיוק לפני הצפייה: 24 הוא המספר המקובל של החוליות הנפרדות, בלי חוליות העצה ועצם הזנב המאוחות. הסיבוב בצוואר מתחלק בין כמה מפרקים. דימוי הקפיץ ממחיש חלוקת עומס, לא ספיגה של כל הזעזוע או קיבוע מוחלט של הראש. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column">מבנה עמוד השדרה</a> · <a href="https://www.kenhub.com/en/library/anatomy/intervertebral-joints">המפרקים בין החוליות</a>'),
     (4, 2): ('סרטון הסבר מונפש בעברית המבוסס על חומרי השיעור.', 'דיוק לפני הצפייה: דיסקים אינם נמצאים בין כל זוג חוליות, למשל אין דיסק בין שתי החוליות הראשונות בצוואר. מפרקי הפאסט מכוונים ומגבילים את התנועה, אך אינם ננעלים לגמרי. אי אפשר לקבוע לפי תחושת עצירה בלבד מה מגביל את התנועה. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column">מבנה עמוד השדרה</a> · <a href="https://www.kenhub.com/en/library/anatomy/intervertebral-joints">המפרקים בין החוליות</a>'),
     (2, 1): ('סרטון אנימציה קצר בעברית על השוקה, השוקית ועצמות כף הרגל, שנוצר ב-NotebookLM.', 'האיורים סכמטיים. שבע עצמות השורש יוצרות את החלק האחורי וחלק מהאמצע של כף הרגל; לא כולן בעקב. הטלוס מעביר עומס הן לעקב והן קדימה דרך המפרקים. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb">עצמות כף הרגל</a>'),
