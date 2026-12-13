@@ -917,6 +917,27 @@ page("yoga.html", YOGA_TITLE,
      '<section class="practice" id="practice"><h2>מתרגלים</h2><p><a href="practice.html#p=11&d=0">שאלות יוגה במאגר השאלות</a></p>'
      '<div class="game" data-quiz="yoga" data-size="10"><h3>חידון מושגים: 10 שאלות מתוך 20</h3></div></section>',
      color=11, scripts=True, description="אנטומיה ביוגה: תשעה שיעורים על תנוחות, נשימה ושרירים.")
+# Lesson-page explainers are separate from the YouTube videos used in Steps.
+YOGA_EXPLAINERS = {
+    1: ('https://github.com/aviay138/anatomy-in-motion-site/releases/download/yoga-media-lesson-01-2026-12-13/yoga-lesson-01-he.mp4', 'תנוחת הכיסא מדגימה שלוש שאלות: אילו מפרקים זזים, אילו שרירים עובדים, ואיפה מרגישים התארכות?'),
+}
+
+
+def yoga_explainer(n):
+    entry = YOGA_EXPLAINERS.get(n)
+    if not entry:
+        return ""
+    url, summary = entry
+    src = html.escape(url, quote=True)
+    return (f'<section class="media" id="yoga-explainer" style="scroll-margin-top:72px" aria-labelledby="yoga-explainer-heading">'
+            f'<h2 id="yoga-explainer-heading">סרטון הסבר קצר בעברית</h2><p>{summary}</p>'
+            '<p class="note">האיורים להמחשה. זהו הסבר על אנטומיה, לא תרגול מודרך. בסיס התמיכה כולל את השטח שבין כפות הרגליים.</p>'
+            '<video controls playsinline preload="metadata" width="360" height="640" '
+            f'style="display:block;width:min(100%,360px,34vh);height:auto;margin-inline:auto" aria-label="סרטון הסבר ליוגה, שיעור {n}">'
+            f'<source src="{src}" type="video/mp4"></video>'
+            f'<p><a href="{src}">הורדת הסרטון (MP4)</a> · הופק בעזרת NotebookLM</p></section>')
+
+
 for n, data in YOGA.items():
     body = pointing(md(with_life(f"y-{n}", data["body"], "##")), set()).replace("<img alt=", '<img class="pose" width="800" height="620" loading="lazy" alt=')
     watch = f'<h2>צופים</h2><div class="videos">{yoga_video(n)}</div>' if yoga_video(n) else ""
@@ -925,7 +946,7 @@ for n, data in YOGA.items():
     nxt = f'<a href="yoga-{n+1}.html">השיעור הבא ←</a>' if n < len(YOGA) else '<a href="practice.html#p=11&d=0">לשאלות ←</a>'
     page(f"yoga-{n}.html", data["title"],
          f'<header class="banner"><p class="kicker">אנטומיה ביוגה, שיעור {n} מתוך {len(YOGA)}</p><h1>{data["title"]}</h1></header>'
-         f'{intro(f"y-{n}", headings=headings_of(data["body"], "##"))}{hook(f"y-{n}")}<div id="read">{body}</div>{watch}<section class="quiz"><h2>בדקו את עצמכם</h2>{quiz_}</section><nav class="pager">{prev}{nxt}</nav>',
+         f'{intro(f"y-{n}", headings=headings_of(data["body"], "##"))}{hook(f"y-{n}")}<div id="read">{body}</div>{yoga_explainer(n)}{watch}<section class="quiz"><h2>בדקו את עצמכם</h2>{quiz_}</section><nav class="pager">{prev}{nxt}</nav>',
          color=11, description=f"אנטומיה ביוגה, שיעור {n}: {data['title']}", back=("yoga.html", YOGA_TITLE))
 
 
