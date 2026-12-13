@@ -416,6 +416,18 @@ LESSON_EXPLAINER_VIDEOS = {
 
 
 LESSON_AUDIO_OVERVIEWS = {
+    (2, 3): (
+        'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-2026-12-13-morning/anatomy-lesson-02-3-he.mp3',
+        '<strong>דיוק לפני ההאזנה:</strong> רוב נקיעות הקרסול הן בהטיה פנימה, אך תיתכן גם נקיעה בהטיה החוצה. ירידה במדרגות היא דוגמה, לא תנאי לנקע. '
+        'מפרקי כף הרגל משנים את מידת הגמישות שלהם בהליכה, אך אינם ננעלים לגמרי. שינוי בתנועה אינו כשלעצמו אבחנה של כאב בברך או בעקב. '
+        'תרגול שיווי משקל עשוי לסייע כחלק משיקום, אך אינו ״מאפס״ חיישנים ואינו מבטיח שלא יהיה נקע חוזר. '
+        '<a href="https://www.ncbi.nlm.nih.gov/books/NBK459212/">מנגנוני נקיעה</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8824326/">שיקום והפחתת הסיכון לנקע חוזר</a>',
+    ),
+    (11, 3): (
+        'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-2026-12-13-morning/anatomy-lesson-11-3-he.mp3',
+        '<strong>דיוק לפני ההאזנה:</strong> שינוי משתנה אחד בכל פעם עוזר לבודד את השפעתו בניסוי הפתק. זו אינה דרישה ללמידה מוטורית: גם תרגול מגוון יכול לסייע בהעברה, ותועלתו תלויה במשימה ובתנאים. '
+        'משוב מדיד הוא כלי שימושי בדוגמה, לא תנאי הכרחי ללמידה. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11349744/">גיוון בתרגול והעברה</a>',
+    ),
     (2, 2): (
         'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-2026-12-13/anatomy-lesson-02-2-he.mp3',
         '<strong>דיוק לפני ההאזנה:</strong> בהרמת הבוהן החיתולית הכפית נמתחת ומסייעת לקשיחות כף הרגל. היא אינה מתקצרת כרקמה, וכף הרגל אינה ננעלת לחלוטין; גם שרירי כף הרגל תורמים. כף רגל שטוחה וגמישה ללא כאב לא בהכרח דורשת טיפול. כאב בצעדים הראשונים בבוקר אינו מוכיח שרקמת צלקת נקרעת בכל בוקר. תיאור הנעליים אינו המלצה רפואית. <a href="https://www.nature.com/articles/s41598-025-97477-3">מנגנון הכננת</a> · <a href="https://www.orthoinfo.org/diseases--conditions/flexible-flatfoot-in-children">כף רגל שטוחה וגמישה</a> · <a href="https://www.orthoinfo.org/bodypart/foot-ankle/plantar-fasciitis-and-bone-spurs/">כאב בעקב</a>',
