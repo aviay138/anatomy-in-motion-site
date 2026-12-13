@@ -986,7 +986,7 @@ def explainer_feed():
         note_html = (f'<details><summary>דיוק לפני הצפייה</summary><p>{note}</p></details>' if note else '')
         orientation = " landscape" if (i, n) in LANDSCAPE_EXPLAINERS else ""
         cards.append(f'''<article class="reel{orientation}" id="lesson-{i}-{n}" aria-labelledby="title-{i}-{n}">
-<div class="screen"><video controls playsinline preload="{'metadata' if pos == 1 else 'none'}" aria-label="סרטון לשיעור {i}.{n}"><source src="{addr}" type="video/mp4"></video></div>
+<div class="screen"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><video controls playsinline muted loop preload="{'metadata' if pos == 1 else 'none'}" aria-label="סרטון לשיעור {i}.{n}"><source src="{addr}" type="video/mp4"></video></div>
 <div class="caption"><p class="episode">שיעור {i}.{n} <span aria-hidden="true">·</span> <bdi>{pos}/{len(entries)}</bdi></p>
 <h2 id="title-{i}-{n}">{title}</h2>{note_html}<a href="units/lesson-{i:02}-{n}.html#explainer-video">לשיעור המלא ←</a></div>
 </article>''')
@@ -1006,14 +1006,21 @@ body{padding:0;display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;h
 .reel-head h1{font-size:clamp(25px,6vw,39px);margin:0;color:#ffc62b}.reel-head p{font-size:11px;margin:1px 0 0;line-height:1.3}.reel-nav{display:flex;gap:5px}.reel-nav button{min-width:42px;font-size:20px;cursor:pointer}.reel-nav button:disabled{opacity:.42;cursor:default}
 .reels{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:thin;direction:ltr;outline-offset:-4px}
 .reel{direction:rtl;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:#171613}
-.screen{min-height:0;min-width:0;display:grid;place-items:center;background:#100f0d}.screen video{width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;object-position:center;background:#100f0d}
+.screen{position:relative;min-height:0;min-width:0;display:grid;place-items:center;background:#100f0d}
+.zoomin,.zoomout{position:absolute;top:calc(8px + env(safe-area-inset-top));inset-inline-start:max(8px,env(safe-area-inset-left));z-index:2;border:1px solid #f0ede4;border-radius:6px;background:rgba(23,22,19,.72);color:#f0ede4;min-width:42px;min-height:42px;font-size:21px;cursor:pointer}
+.zoomout{display:none;position:fixed}
+body.stage .reel-head,body.stage .caption{display:none}
+body.stage .reel{grid-template-rows:minmax(0,1fr)}
+body.stage .zoomin{display:none}
+body.stage .zoomout{display:grid;place-items:center}.screen video{width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;object-position:center;background:#100f0d}
 .landscape .screen video{max-width:1100px;object-fit:contain}
 .caption{width:min(100%,680px);margin:0 auto;padding:8px max(16px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid #514e47;line-height:1.35}.caption h2{font-size:clamp(25px,6vw,40px);margin:1px 0 4px}.episode{color:#ffc62b;font-size:12px;line-height:1.2;margin:0}.caption a{color:#65e0d6;font-size:14px}.caption details{font-size:13px}.caption summary{cursor:pointer;min-height:24px}.caption details p{overflow:auto;max-height:min(28vh,180px);overscroll-behavior:contain;margin:4px 0;line-height:1.55}.caption details p a{font-size:inherit}
 </style>
 </head>
 <body>
-<header class="reel-head"><a href="index.html">‹ לבית</a><div><h1>סרטונים בתנועה</h1><p>מחליקים למעלה לסרטון הבא</p></div><nav class="reel-nav" aria-label="מעבר בין סרטונים" hidden><button type="button" id="prev" aria-label="הסרטון הקודם">↑</button><button type="button" id="next" aria-label="הסרטון הבא">↓</button></nav></header>
+<header class="reel-head"><a href="index.html">‹ לבית</a><div><h1>סרטונים בתנועה</h1><p>מחליקים למעלה לסרטון הבא. הוא מתנגן לבד, והקול נדלק מכפתור הרמקול.</p></div><nav class="reel-nav" aria-label="מעבר בין סרטונים" hidden><button type="button" id="prev" aria-label="הסרטון הקודם">↑</button><button type="button" id="next" aria-label="הסרטון הבא">↓</button></nav></header>
 <main class="reels" tabindex="0" aria-label="סרטוני הסבר לפי סדר השיעורים">__REELS__</main>
+<button type="button" class="zoomout" aria-label="יציאה ממסך מלא">✕</button>
 <script>
 (() => {
   const list = document.querySelector('.reels');
@@ -1037,6 +1044,11 @@ body{padding:0;display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;h
       if (j !== i && !v.paused) v.pause();
       if (Math.abs(j-i) <= 1 && v.preload === 'none') v.preload = 'metadata';
     });
+    const current = cards[i].querySelector('video');
+    if (current.paused) {
+      const attempt = current.play();
+      if (attempt) attempt.catch(() => { current.muted = true; current.play().catch(() => {}); });
+    }
   }
   let pending = false;
   list.addEventListener('scroll', () => {
@@ -1052,8 +1064,11 @@ body{padding:0;display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;h
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) cards.forEach(card => card.querySelector('video').pause());
+    else update();
   });
   document.querySelector('.reel-nav').hidden = false;
+  cards.forEach(card => card.querySelector('.zoomin').addEventListener('click', () => document.body.classList.add('stage')));
+  document.querySelector('.zoomout').addEventListener('click', () => document.body.classList.remove('stage'));
   update();
 })();
 </script>
