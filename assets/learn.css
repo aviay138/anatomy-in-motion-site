@@ -467,3 +467,10 @@ body.app-mem{--bg:var(--paper);--card:var(--paper);--line:var(--ink);--back:var(
 figure.move b.short{color:#d6005f}figure.move b.long{color:#2b45e8}.st.bite iframe[src*="sketchfab"]{aspect-ratio:1/1}
 
 .themebtn{min-height:40px}
+
+/* The unit chooser can use two columns without widening the lesson text. */
+@media screen and (min-width: 960px) {
+  .app-learn .wrap:has(.journey) { max-width: 1120px; padding-inline: 30px; }
+  .app-learn .journey { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .app-learn .journey button { min-width: 0; }
+}
