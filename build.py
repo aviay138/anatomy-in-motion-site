@@ -406,6 +406,7 @@ def plain_words(text):
     return re.sub(r"\]\([^)]*\)|[#*|\[]", " ", text).split()
 
 LESSON_EXPLAINER_VIDEOS = {
+    (5, 3): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-05-3-2026-12-13/anatomy-lesson-05-3-he.mp4',
     (5, 1): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-05-1-2026-12-13/anatomy-lesson-05-1-he.mp4',
     (8, 2): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-08-2-2026-12-13/anatomy-lesson-08-2-he.mp4',
     (3, 3): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-03-3-2026-12-13/anatomy-lesson-03-3-he.mp4',
@@ -563,6 +564,7 @@ def audio_overview(i, n):
 
 
 EXPLAINER_DETAILS = {
+    (5, 3): ('סוד התנועה: איך באמת מרימים יד, סרטון אנימציה בעברית.', 'האיור סכמטי: 120 מעלות במפרק הכתף ועוד 60 מסיבוב השכמה הם קירוב לימודי להרמה מלאה, לא יעד תנועה או יחס קבוע. השכמה מסתובבת ונעה על בית החזה, והבריח משתתף בתנועה. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2841046/">מחקר על תנועת השכמה בהרמת היד</a>'),
     (5, 1): ('הסוד המבני של הכתף וכף היד, סרטון אנימציה קצר בעברית.', 'דיוק לפני הצפייה: האיורים סכמטיים. תנועת האגודל מול שאר האצבעות נובעת בעיקר ממפרק האוכף בבסיסו ומפעולת השרירים, לא רק מכך שיש בו שני גלילים. עצמות האמה מקבילות בתנוחה האנטומית; בסיבוב כף היד כלפי מטה החישור חוצה את הגומד. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb">עצמות הגפה העליונה</a>'),
     (8, 2): ('הסוד מאחורי ארבע שכבות שרירי הבטן, סרטון אנימציה קצר בעברית.', 'דיוק לפני הצפייה: האיור סכמטי. הישר הבטני נמצא בקדמת הבטן, ושלושת השרירים הרחבים מסודרים בשכבות בעיקר משני צדדיו. בנשיאת שקית, כמה שרירים פועלים יחד כדי להתנגד לנטייה הצידה; הגוף אינו ננעל. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax">שרירי דופן הבטן</a>'),
     (3, 3): ('סרטון הסבר מונפש בעברית המבוסס על חומרי השיעור.', 'דיוק לפני הצפייה: הפיקה משפרת את המנוף של שריר ארבעת הראשי בקירוב, והרצועות מייצבות את הברך יחד עם השרירים. קרע ברצועה הצולבת אפשרי גם בלי מגע, אך לא כל שינוי כיוון מוביל לקרע. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints">מפרק הברך</a>'),
