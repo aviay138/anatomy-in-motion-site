@@ -31,63 +31,70 @@ body{padding:0;display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;h
 .reel-head h1{font-size:clamp(25px,6vw,39px);margin:0;color:#ffc62b}.reel-head p{font-size:11px;margin:1px 0 0;line-height:1.3}.reel-nav{display:flex;gap:5px}.reel-nav button{min-width:42px;font-size:20px;cursor:pointer}.reel-nav button:disabled{opacity:.42;cursor:default}
 .reels{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:thin;direction:ltr;outline-offset:-4px}
 .reel{direction:rtl;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:#171613}
-.screen{min-height:0;min-width:0;display:grid;place-items:center;background:#100f0d}.screen video{width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;object-position:center;background:#100f0d}
+.screen{position:relative;min-height:0;min-width:0;display:grid;place-items:center;background:#100f0d}
+.zoomin,.zoomout{position:absolute;top:calc(8px + env(safe-area-inset-top));inset-inline-start:max(8px,env(safe-area-inset-left));z-index:2;border:1px solid #f0ede4;border-radius:6px;background:rgba(23,22,19,.72);color:#f0ede4;min-width:42px;min-height:42px;font-size:21px;cursor:pointer}
+.zoomout{display:none;position:fixed}
+body.stage .reel-head,body.stage .caption{display:none}
+body.stage .reel{grid-template-rows:minmax(0,1fr)}
+body.stage .zoomin{display:none}
+body.stage .zoomout{display:grid;place-items:center}.screen video{width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;object-position:center;background:#100f0d}
 .landscape .screen video{max-width:1100px;object-fit:contain}
 .caption{width:min(100%,680px);margin:0 auto;padding:8px max(16px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid #514e47;line-height:1.35}.caption h2{font-size:clamp(25px,6vw,40px);margin:1px 0 4px}.episode{color:#ffc62b;font-size:12px;line-height:1.2;margin:0}.caption a{color:#65e0d6;font-size:14px}.caption details{font-size:13px}.caption summary{cursor:pointer;min-height:24px}.caption details p{overflow:auto;max-height:min(28vh,180px);overscroll-behavior:contain;margin:4px 0;line-height:1.55}.caption details p a{font-size:inherit}
 </style>
 </head>
 <body>
-<header class="reel-head"><a href="index.html">‹ לבית</a><div><h1>סרטונים בתנועה</h1><p>מחליקים למעלה לסרטון הבא</p></div><nav class="reel-nav" aria-label="מעבר בין סרטונים" hidden><button type="button" id="prev" aria-label="הסרטון הקודם">↑</button><button type="button" id="next" aria-label="הסרטון הבא">↓</button></nav></header>
+<header class="reel-head"><a href="index.html">‹ לבית</a><div><h1>סרטונים בתנועה</h1><p>מחליקים למעלה לסרטון הבא. הוא מתנגן לבד, והקול נדלק מכפתור הרמקול.</p></div><nav class="reel-nav" aria-label="מעבר בין סרטונים" hidden><button type="button" id="prev" aria-label="הסרטון הקודם">↑</button><button type="button" id="next" aria-label="הסרטון הבא">↓</button></nav></header>
 <main class="reels" tabindex="0" aria-label="סרטוני הסבר לפי סדר השיעורים"><article class="reel" id="lesson-1-1" aria-labelledby="title-1-1">
-<div class="screen"><video controls playsinline preload="metadata" aria-label="סרטון לשיעור 1.1"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/lesson-media-batch-2026-12-12-evening/anatomy-lesson-01-1-he.mp4" type="video/mp4"></video></div>
+<div class="screen"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><video controls playsinline muted loop preload="metadata" aria-label="סרטון לשיעור 1.1"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/lesson-media-batch-2026-12-12-evening/anatomy-lesson-01-1-he.mp4" type="video/mp4"></video></div>
 <div class="caption"><p class="episode">שיעור 1.1 <span aria-hidden="true">·</span> <bdi>1/10</bdi></p>
 <h2 id="title-1-1">יציבה, תנועה ודמות הגוף</h2><details><summary>דיוק לפני הצפייה</summary><p>האיורים להמחשה. בסיס התמיכה כולל את שטחי המגע עם הקרקע ואת השטח שביניהם.</p></details><a href="units/lesson-01-1.html#explainer-video">לשיעור המלא ←</a></div>
 </article>
 <article class="reel" id="lesson-1-2" aria-labelledby="title-1-2">
-<div class="screen"><video controls playsinline preload="none" aria-label="סרטון לשיעור 1.2"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/media-lesson-1-2-he/anatomy-lesson-01-2-he.mp4" type="video/mp4"></video></div>
+<div class="screen"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><video controls playsinline muted loop preload="none" aria-label="סרטון לשיעור 1.2"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/media-lesson-1-2-he/anatomy-lesson-01-2-he.mp4" type="video/mp4"></video></div>
 <div class="caption"><p class="episode">שיעור 1.2 <span aria-hidden="true">·</span> <bdi>2/10</bdi></p>
 <h2 id="title-1-2">כיוונים, מישורים ותנועות</h2><a href="units/lesson-01-2.html#explainer-video">לשיעור המלא ←</a></div>
 </article>
 <article class="reel" id="lesson-1-3" aria-labelledby="title-1-3">
-<div class="screen"><video controls playsinline preload="none" aria-label="סרטון לשיעור 1.3"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/lesson-media-batch-2026-12-12-evening/anatomy-lesson-01-3-he.mp4" type="video/mp4"></video></div>
+<div class="screen"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><video controls playsinline muted loop preload="none" aria-label="סרטון לשיעור 1.3"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/lesson-media-batch-2026-12-12-evening/anatomy-lesson-01-3-he.mp4" type="video/mp4"></video></div>
 <div class="caption"><p class="episode">שיעור 1.3 <span aria-hidden="true">·</span> <bdi>3/10</bdi></p>
 <h2 id="title-1-3">עצמות, מפרקים ורקמות חיבור</h2><details><summary>דיוק לפני הצפייה</summary><p>סחוס מפרקי מפחית חיכוך, ולא מבטל אותו. במפרק סינוביאלי הנוזל המפרקי מסייע בסיכוך. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints">מבנה המפרק</a></p></details><a href="units/lesson-01-3.html#explainer-video">לשיעור המלא ←</a></div>
 </article>
 <article class="reel" id="lesson-2-1" aria-labelledby="title-2-1">
-<div class="screen"><video controls playsinline preload="none" aria-label="סרטון לשיעור 2.1"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-2026-12-13/anatomy-lesson-02-1-he.mp4" type="video/mp4"></video></div>
+<div class="screen"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><video controls playsinline muted loop preload="none" aria-label="סרטון לשיעור 2.1"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-2026-12-13/anatomy-lesson-02-1-he.mp4" type="video/mp4"></video></div>
 <div class="caption"><p class="episode">שיעור 2.1 <span aria-hidden="true">·</span> <bdi>4/10</bdi></p>
 <h2 id="title-2-1">עצמות השוק וכף הרגל</h2><details><summary>דיוק לפני הצפייה</summary><p>האיורים סכמטיים. שבע עצמות השורש יוצרות את החלק האחורי וחלק מהאמצע של כף הרגל; לא כולן בעקב. הטלוס מעביר עומס הן לעקב והן קדימה דרך המפרקים. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb">עצמות כף הרגל</a></p></details><a href="units/lesson-02-1.html#explainer-video">לשיעור המלא ←</a></div>
 </article>
 <article class="reel" id="lesson-3-2" aria-labelledby="title-3-2">
-<div class="screen"><video controls playsinline preload="none" aria-label="סרטון לשיעור 3.2"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-03-2-2026-12-13/anatomy-lesson-03-2-he.mp4" type="video/mp4"></video></div>
+<div class="screen"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><video controls playsinline muted loop preload="none" aria-label="סרטון לשיעור 3.2"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-03-2-2026-12-13/anatomy-lesson-03-2-he.mp4" type="video/mp4"></video></div>
 <div class="caption"><p class="episode">שיעור 3.2 <span aria-hidden="true">·</span> <bdi>5/10</bdi></p>
 <h2 id="title-3-2">עצם הירך ומפרק הירך</h2><details><summary>דיוק לפני הצפייה</summary><p>דיוק לפני הצפייה: הרצועות הספירליות תורמות משמעותית ליציבות הירך בעמידה, אך עמידה ממושכת עדיין דורשת פעילות שרירית קלה. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints">מפרק הירך</a></p></details><a href="units/lesson-03-2.html#explainer-video">לשיעור המלא ←</a></div>
 </article>
 <article class="reel" id="lesson-3-3" aria-labelledby="title-3-3">
-<div class="screen"><video controls playsinline preload="none" aria-label="סרטון לשיעור 3.3"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-03-3-2026-12-13/anatomy-lesson-03-3-he.mp4" type="video/mp4"></video></div>
+<div class="screen"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><video controls playsinline muted loop preload="none" aria-label="סרטון לשיעור 3.3"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-03-3-2026-12-13/anatomy-lesson-03-3-he.mp4" type="video/mp4"></video></div>
 <div class="caption"><p class="episode">שיעור 3.3 <span aria-hidden="true">·</span> <bdi>6/10</bdi></p>
 <h2 id="title-3-3">הברך</h2><details><summary>דיוק לפני הצפייה</summary><p>דיוק לפני הצפייה: הפיקה משפרת את המנוף של שריר ארבעת הראשי בקירוב, והרצועות מייצבות את הברך יחד עם השרירים. קרע ברצועה הצולבת אפשרי גם בלי מגע, אך לא כל שינוי כיוון מוביל לקרע. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints">מפרק הברך</a></p></details><a href="units/lesson-03-3.html#explainer-video">לשיעור המלא ←</a></div>
 </article>
 <article class="reel" id="lesson-4-1" aria-labelledby="title-4-1">
-<div class="screen"><video controls playsinline preload="none" aria-label="סרטון לשיעור 4.1"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-unit4-2026-12-13/anatomy-lesson-04-1-he.mp4" type="video/mp4"></video></div>
+<div class="screen"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><video controls playsinline muted loop preload="none" aria-label="סרטון לשיעור 4.1"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-unit4-2026-12-13/anatomy-lesson-04-1-he.mp4" type="video/mp4"></video></div>
 <div class="caption"><p class="episode">שיעור 4.1 <span aria-hidden="true">·</span> <bdi>7/10</bdi></p>
 <h2 id="title-4-1">עמוד השדרה כולו</h2><details><summary>דיוק לפני הצפייה</summary><p>דיוק לפני הצפייה: 24 הוא המספר המקובל של החוליות הנפרדות, בלי חוליות העצה ועצם הזנב המאוחות. הסיבוב בצוואר מתחלק בין כמה מפרקים. דימוי הקפיץ ממחיש חלוקת עומס, לא ספיגה של כל הזעזוע או קיבוע מוחלט של הראש. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column">מבנה עמוד השדרה</a> · <a href="https://www.kenhub.com/en/library/anatomy/intervertebral-joints">המפרקים בין החוליות</a></p></details><a href="units/lesson-04-1.html#explainer-video">לשיעור המלא ←</a></div>
 </article>
 <article class="reel" id="lesson-4-2" aria-labelledby="title-4-2">
-<div class="screen"><video controls playsinline preload="none" aria-label="סרטון לשיעור 4.2"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-unit4-2026-12-13/anatomy-lesson-04-2-he.mp4" type="video/mp4"></video></div>
+<div class="screen"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><video controls playsinline muted loop preload="none" aria-label="סרטון לשיעור 4.2"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-unit4-2026-12-13/anatomy-lesson-04-2-he.mp4" type="video/mp4"></video></div>
 <div class="caption"><p class="episode">שיעור 4.2 <span aria-hidden="true">·</span> <bdi>8/10</bdi></p>
 <h2 id="title-4-2">החוליה, הדיסק ומפרקי הגב</h2><details><summary>דיוק לפני הצפייה</summary><p>דיוק לפני הצפייה: דיסקים אינם נמצאים בין כל זוג חוליות, למשל אין דיסק בין שתי החוליות הראשונות בצוואר. מפרקי הפאסט מכוונים ומגבילים את התנועה, אך אינם ננעלים לגמרי. אי אפשר לקבוע לפי תחושת עצירה בלבד מה מגביל את התנועה. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column">מבנה עמוד השדרה</a> · <a href="https://www.kenhub.com/en/library/anatomy/intervertebral-joints">המפרקים בין החוליות</a></p></details><a href="units/lesson-04-2.html#explainer-video">לשיעור המלא ←</a></div>
 </article>
 <article class="reel landscape" id="lesson-7-2" aria-labelledby="title-7-2">
-<div class="screen"><video controls playsinline preload="none" aria-label="סרטון לשיעור 7.2"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/video-lesson-7-2-he/anatomy-lesson-07-2-he.mp4" type="video/mp4"></video></div>
+<div class="screen"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><video controls playsinline muted loop preload="none" aria-label="סרטון לשיעור 7.2"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/video-lesson-7-2-he/anatomy-lesson-07-2-he.mp4" type="video/mp4"></video></div>
 <div class="caption"><p class="episode">שיעור 7.2 <span aria-hidden="true">·</span> <bdi>9/10</bdi></p>
 <h2 id="title-7-2">שרירי הירך</h2><details><summary>דיוק לפני הצפייה</summary><p>דיוק לפני הצפייה: בעמידה על רגל אחת, העכוז התיכון והקטן ברגל התומכת הם המרחיקים העיקריים שמונעים מהאגן לצנוח בצד השני. המקרבים מסייעים בתנועת הירך, אבל אינם המייצבים העיקריים בדוגמה הזו. במשולש הירך, התעלה הפמורלית עם כלי הלימפה נמצאת פנימה מהווריד ואינה חלל ריק לגמרי. הדוגמה על חסם העצב הספני מתייחסת בעיקר לתחושה בצד הפנימי של השוק, הקרסול וכף הרגל, ולא לכל האזור מהברך מטה. <a href="https://www.ncbi.nlm.nih.gov/books/NBK555987/">יציבות האגן</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK541140/">משולש הירך</a> · <a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK536967/">העצב הספני</a></p></details><a href="units/lesson-07-2.html#explainer-video">לשיעור המלא ←</a></div>
 </article>
 <article class="reel landscape" id="lesson-8-1" aria-labelledby="title-8-1">
-<div class="screen"><video controls playsinline preload="none" aria-label="סרטון לשיעור 8.1"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/video-lesson-8-1-he/anatomy-lesson-08-1-landscape-he.mp4" type="video/mp4"></video></div>
+<div class="screen"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><video controls playsinline muted loop preload="none" aria-label="סרטון לשיעור 8.1"><source src="https://github.com/aviay138/anatomy-in-motion-site/releases/download/video-lesson-8-1-he/anatomy-lesson-08-1-landscape-he.mp4" type="video/mp4"></video></div>
 <div class="caption"><p class="episode">שיעור 8.1 <span aria-hidden="true">·</span> <bdi>10/10</bdi></p>
 <h2 id="title-8-1">תקרה ורצפה: סרעפת ורצפת האגן</h2><details><summary>דיוק לפני הצפייה</summary><p>דיוק אנטומי: הסרעפת נאחזת בזיז החרב של עצם החזה, בשש הצלעות התחתונות ובחוליות המותן, לא ב״צלעות המותן״. הלחץ התוך־בטני משתנה עם הנשימה והמאמץ; הוא אינו קבוע. דימוי הפחית ואיורי הסרטון נועדו להמחשה, ודוגמת דחיפת הרכב אינה המלצה לעצור נשימה. <a href="https://www.ncbi.nlm.nih.gov/books/NBK538321/">חיבורי הסרעפת</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12529849/">נשימה ולחץ תוך־בטני</a></p></details><a href="units/lesson-08-1.html#explainer-video">לשיעור המלא ←</a></div>
 </article></main>
+<button type="button" class="zoomout" aria-label="יציאה ממסך מלא">✕</button>
 <script>
 (() => {
   const list = document.querySelector('.reels');
@@ -111,6 +118,11 @@ body{padding:0;display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;h
       if (j !== i && !v.paused) v.pause();
       if (Math.abs(j-i) <= 1 && v.preload === 'none') v.preload = 'metadata';
     });
+    const current = cards[i].querySelector('video');
+    if (current.paused) {
+      const attempt = current.play();
+      if (attempt) attempt.catch(() => { current.muted = true; current.play().catch(() => {}); });
+    }
   }
   let pending = false;
   list.addEventListener('scroll', () => {
@@ -126,8 +138,11 @@ body{padding:0;display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;h
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) cards.forEach(card => card.querySelector('video').pause());
+    else update();
   });
   document.querySelector('.reel-nav').hidden = false;
+  cards.forEach(card => card.querySelector('.zoomin').addEventListener('click', () => document.body.classList.add('stage')));
+  document.querySelector('.zoomout').addEventListener('click', () => document.body.classList.remove('stage'));
   update();
 })();
 </script>
