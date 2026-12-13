@@ -919,7 +919,8 @@ page("yoga.html", YOGA_TITLE,
      color=11, scripts=True, description="אנטומיה ביוגה: תשעה שיעורים על תנוחות, נשימה ושרירים.")
 # Lesson-page explainers are separate from the YouTube videos used in Steps.
 YOGA_EXPLAINERS = {
-    1: ('https://github.com/aviay138/anatomy-in-motion-site/releases/download/yoga-media-lesson-01-2026-12-13/yoga-lesson-01-he.mp4', 'תנוחת הכיסא מדגימה שלוש שאלות: אילו מפרקים זזים, אילו שרירים עובדים, ואיפה מרגישים התארכות?'),
+    1: ('https://github.com/aviay138/anatomy-in-motion-site/releases/download/yoga-media-lesson-01-2026-12-13/yoga-lesson-01-he.mp4', 'תנוחת הכיסא מדגימה שלוש שאלות: אילו מפרקים זזים, אילו שרירים עובדים, ואיפה מרגישים התארכות?', 'האיורים להמחשה. זהו הסבר על אנטומיה, לא תרגול מודרך. בסיס התמיכה כולל את השטח שבין כפות הרגליים.'),
+    2: ('https://github.com/aviay138/anatomy-in-motion-site/releases/download/yoga-media-lesson-02-2026-12-13/yoga-lesson-02-he.mp4', 'מה עושה הסרעפת בנשימה שקטה, ולמה הבטן יכולה לזוז אף שהאוויר נכנס לריאות בלבד?', 'האיורים להמחשה. החץ שמתחת לסרעפת מסמן תנועה של הסרעפת ותכולת הבטן, לא זרימת אוויר. בשאיפה שקטה הסרעפת מתכווצת; בנשיפה שקטה היא מרפה. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing">מקור: OpenStax</a>.'),
 }
 
 
@@ -927,11 +928,11 @@ def yoga_explainer(n):
     entry = YOGA_EXPLAINERS.get(n)
     if not entry:
         return ""
-    url, summary = entry
+    url, summary, note = entry
     src = html.escape(url, quote=True)
     return (f'<section class="media" id="yoga-explainer" style="scroll-margin-top:72px" aria-labelledby="yoga-explainer-heading">'
             f'<h2 id="yoga-explainer-heading">סרטון הסבר קצר בעברית</h2><p>{summary}</p>'
-            '<p class="note">האיורים להמחשה. זהו הסבר על אנטומיה, לא תרגול מודרך. בסיס התמיכה כולל את השטח שבין כפות הרגליים.</p>'
+            f'<p class="note">{note}</p>'
             '<video controls playsinline preload="metadata" width="360" height="640" '
             f'style="display:block;width:min(100%,360px,34vh);height:auto;margin-inline:auto" aria-label="סרטון הסבר ליוגה, שיעור {n}">'
             f'<source src="{src}" type="video/mp4"></video>'
