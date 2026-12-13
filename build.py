@@ -421,6 +421,7 @@ LESSON_EXPLAINER_VIDEOS = {
 
 
 LESSON_AUDIO_OVERVIEWS = {
+    (4, 3): ('https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-04-3-2026-12-13/anatomy-lesson-04-3-he.mp3', '<strong>דיוק לפני ההאזנה:</strong> האוויר זורם פנימה בגלל הפרש לחצים שנוצר מפעולת שרירי השאיפה. הלחץ בחלל הפלאורה נמוך בדרך כלל ביחס ללחץ בריאות בנשימה שקטה; זה אינו ואקום. נפח שארי וחומר פעיל שטח מסייעים לשמור על הנאדיות פתוחות. 500 מ״ל הוא נפח נשימה שקטה משוער במבוגר, ו-60 ממ״כ מתייחס ללחץ החלקי של החמצן בדם, לא לרוויה או לסף אחיד. דום נשימה מרכזי יכול לנבוע מכמה מנגנונים; הוא אינו פשוט חוסר תגובה לעלייה בפחמן דו־חמצני. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing">מנגנון הנשימה</a> · <a href="https://www.mayoclinic.org/diseases-conditions/central-sleep-apnea/symptoms-causes/syc-20352109">דום נשימה מרכזי</a>'),
     (3, 3): (
         'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-03-3-2026-12-13/anatomy-lesson-03-3-he.mp3',
         '<strong>דיוק לפני ההאזנה:</strong> לקרעים באזור ההיקפי של המיניסקוס (האזור האדום) יש אספקת דם ויכולת החלמה מסוימת, בניגוד לקרעים עמוקים באזור הלבן. הפיקה משפרת את המנוף של שריר ארבעת הראשי בקירוב, וטווחי התנועה משתנים בין אנשים. <a href="https://www.orthoinfo.org/bodypart/kneelower-leg/meniscus-repair/">אזורי הדם במיניסקוס</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints">מפרק הברך</a>',
