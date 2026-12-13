@@ -406,6 +406,7 @@ def plain_words(text):
     return re.sub(r"\]\([^)]*\)|[#*|\[]", " ", text).split()
 
 LESSON_EXPLAINER_VIDEOS = {
+    (5, 2): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-05-2-2026-12-13/anatomy-lesson-05-2-he.mp4',
     (4, 3): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-04-3-2026-12-13/anatomy-lesson-04-3-he.mp4',
     (5, 3): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-05-3-2026-12-13/anatomy-lesson-05-3-he.mp4',
     (5, 1): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-05-1-2026-12-13/anatomy-lesson-05-1-he.mp4',
@@ -565,6 +566,7 @@ def audio_overview(i, n):
 
 
 EXPLAINER_DETAILS = {
+    (5, 2): ('איך היד מסתובבת: סוד מפרקי הזרוע, סרטון אנימציה קצר בעברית.', 'האיורים סכמטיים. דימוי הציר מתייחס לכפיפה וליישור במרפק, אבל מכלול המרפק כולל גם את המפרק העליון בין החישור לגומד. סיבוב האמה מתרחש בשני המפרקים בין העצמות, סמוך למרפק וסמוך לשורש כף היד. שורש כף היד עצמו גם מתכופף ומתיישר. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints">מפרקי הכתף והמרפק</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb">עצמות הגפה העליונה</a>'),
     (4, 3): ('מנגנון הנשימה: איך אוויר באמת נכנס לגוף? סרטון אנימציה קצר בעברית.', 'האיור סכמטי וערכי הלחץ הם להמחשה. בשאיפה שקטה הסרעפת היא השריר העיקרי, והשרירים הבין־צלעיים יכולים לסייע בהרחבת בית החזה. האוויר זורם פנימה כשהלחץ בנאדיות נמוך לרגע מלחץ האוויר בחוץ. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing">מנגנון הנשימה</a>'),
     (5, 3): ('סוד התנועה: איך באמת מרימים יד, סרטון אנימציה בעברית.', 'האיור סכמטי: 120 מעלות במפרק הכתף ועוד 60 מסיבוב השכמה הם קירוב לימודי להרמה מלאה, לא יעד תנועה או יחס קבוע. השכמה מסתובבת ונעה על בית החזה, והבריח משתתף בתנועה. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2841046/">מחקר על תנועת השכמה בהרמת היד</a>'),
     (5, 1): ('הסוד המבני של הכתף וכף היד, סרטון אנימציה קצר בעברית.', 'דיוק לפני הצפייה: האיורים סכמטיים. תנועת האגודל מול שאר האצבעות נובעת בעיקר ממפרק האוכף בבסיסו ומפעולת השרירים, לא רק מכך שיש בו שני גלילים. עצמות האמה מקבילות בתנוחה האנטומית; בסיבוב כף היד כלפי מטה החישור חוצה את הגומד. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb">עצמות הגפה העליונה</a>'),
