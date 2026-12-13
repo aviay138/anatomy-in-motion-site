@@ -406,6 +406,8 @@ def plain_words(text):
     return re.sub(r"\]\([^)]*\)|[#*|\[]", " ", text).split()
 
 LESSON_EXPLAINER_VIDEOS = {
+    (2, 2): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-02-2-2026-12-14/anatomy-lesson-02-2-he.mp4',
+    (2, 3): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-02-3-2026-12-14/anatomy-lesson-02-3-he.mp4',
     (5, 2): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-05-2-2026-12-13/anatomy-lesson-05-2-he.mp4',
     (4, 3): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-04-3-2026-12-13/anatomy-lesson-04-3-he.mp4',
     (5, 3): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-05-3-2026-12-13/anatomy-lesson-05-3-he.mp4',
@@ -566,6 +568,8 @@ def audio_overview(i, n):
 
 
 EXPLAINER_DETAILS = {
+    (2, 2): ('איך קשתות כף הרגל עובדות בעומס, סרטון אנימציה קצר בעברית.', 'האיור סכמטי: החיתולית הכפית נמצאת בסוליית כף הרגל ואינה עולה בשוק. בהרמת הבוהן היא נמתחת ותורמת לקשיחות כף הרגל, אבל כף הרגל אינה ננעלת. גם השרירים ומבנים נוספים תורמים. <a href="https://www.nature.com/articles/s41598-025-97477-3">מנגנון הכננת</a>'),
+    (2, 3): ('הקרסול וכף הרגל: חלוקת העבודה שמייצבת אותנו, סרטון אנימציה קצר בעברית.', 'התרשים הוא דגם, לא ציור של העצמות. הכיפוף למעלה ולמטה מתרחש בעיקר במפרק בין השוקה, השוקית והטלוס. הטיית הסוליה מערבת את המפרק שמתחת לטלוס ומפרקים נוספים. נקעים שונים יכולים לפגוע ברצועות שונות. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb">עצמות השוק וכף הרגל</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK459212/">מנגנוני נקיעה</a>'),
     (5, 2): ('איך היד מסתובבת: סוד מפרקי הזרוע, סרטון אנימציה קצר בעברית.', 'האיורים סכמטיים. דימוי הציר מתייחס לכפיפה וליישור במרפק, אבל מכלול המרפק כולל גם את המפרק העליון בין החישור לגומד. סיבוב האמה מתרחש בשני המפרקים בין העצמות, סמוך למרפק וסמוך לשורש כף היד. שורש כף היד עצמו גם מתכופף ומתיישר. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints">מפרקי הכתף והמרפק</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb">עצמות הגפה העליונה</a>'),
     (4, 3): ('מנגנון הנשימה: איך אוויר באמת נכנס לגוף? סרטון אנימציה קצר בעברית.', 'האיור סכמטי וערכי הלחץ הם להמחשה. בשאיפה שקטה הסרעפת היא השריר העיקרי, והשרירים הבין־צלעיים יכולים לסייע בהרחבת בית החזה. האוויר זורם פנימה כשהלחץ בנאדיות נמוך לרגע מלחץ האוויר בחוץ. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing">מנגנון הנשימה</a>'),
     (5, 3): ('סוד התנועה: איך באמת מרימים יד, סרטון אנימציה בעברית.', 'האיור סכמטי: 120 מעלות במפרק הכתף ועוד 60 מסיבוב השכמה הם קירוב לימודי להרמה מלאה, לא יעד תנועה או יחס קבוע. השכמה מסתובבת ונעה על בית החזה, והבריח משתתף בתנועה. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2841046/">מחקר על תנועת השכמה בהרמת היד</a>'),
