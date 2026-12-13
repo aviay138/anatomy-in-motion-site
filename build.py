@@ -406,6 +406,8 @@ def plain_words(text):
     return re.sub(r"\]\([^)]*\)|[#*|\[]", " ", text).split()
 
 LESSON_EXPLAINER_VIDEOS = {
+    (4, 1): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-unit4-2026-12-13/anatomy-lesson-04-1-he.mp4',
+    (4, 2): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-unit4-2026-12-13/anatomy-lesson-04-2-he.mp4',
     (2, 1): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-2026-12-13/anatomy-lesson-02-1-he.mp4',
     (7, 2): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/video-lesson-7-2-he/anatomy-lesson-07-2-he.mp4',
     (8, 1): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/video-lesson-8-1-he/anatomy-lesson-08-1-landscape-he.mp4',
@@ -416,6 +418,8 @@ LESSON_EXPLAINER_VIDEOS = {
 
 
 LESSON_AUDIO_OVERVIEWS = {
+    (4, 1): ('https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-unit4-2026-12-13/anatomy-lesson-04-1-he.mp3', '<strong>דיוק לפני ההאזנה:</strong> הקימורים, הדיסקים, המפרקים והרקמות סביבם פועלים יחד בהעברת עומסים. דימויי הקפיץ והמיסב נועדו להמחשה. 33 הוא מספר מקובל הכולל את חוליות העצה ועצם הזנב, שמספרן עשוי להשתנות. אין דיסק בין C1 ל-C2, ומפרקי הפאסט מגבילים סיבוב במותן בלי למנוע אותו לחלוטין. תעלת השדרה מגינה על חוט השדרה אך אינה אטומה. הדוגמה על ניקור מותני אינה הוראה לביצוע: זה הליך קליני, וקו האגן הוא נקודת ציון משוערת. תסמינים ברגל לבדם אינם אבחנה. <a href="https://www.merckmanuals.com/professional/neurologic-disorders/how-to-do-lumbar-puncture/how-to-do-lumbar-puncture">ניקור מותני</a> · <a href="https://www.mayoclinic.org/diseases-conditions/herniated-disk/symptoms-causes/syc-20354095">פריצת דיסק</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column">מבנה עמוד השדרה</a> · <a href="https://www.kenhub.com/en/library/anatomy/intervertebral-joints">המפרקים בין החוליות</a>'),
+    (4, 2): ('https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-unit4-2026-12-13/anatomy-lesson-04-2-he.mp3', '<strong>דיוק לפני ההאזנה:</strong> גובה הגוף עשוי להשתנות במהלך היום, אך אין שינוי אחיד של סנטימטר לכל אדם. מפרקי הפאסט מגבילים סיבוב במותן אך אינם מונעים אותו לגמרי. חומרי הזנה מגיעים לדיסק בעיקר בפעפוע, לא רק דרך שינויי עומס. ישיבה כפופה אינה גורמת בהכרח לפריצת דיסק, ותחושת עקצוץ אינה אבחנה. פחות ישיבה ויותר תנועה הם המלצות כלליות, לא טיפול או הוכחה שהישיבה מכבה את שריפת השומן או מפחיתה את החמצן למוח. <a href="https://ncbi.nlm.nih.gov/pmc/articles/PMC6112070/">הזנת הדיסק</a> · <a href="https://www.mayoclinic.org/diseases-conditions/herniated-disk/symptoms-causes/syc-20354095">פריצת דיסק</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity">פעילות וישיבה</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column">מבנה עמוד השדרה</a> · <a href="https://www.kenhub.com/en/library/anatomy/intervertebral-joints">המפרקים בין החוליות</a>'),
     (2, 3): (
         'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-2026-12-13-morning/anatomy-lesson-02-3-he.mp3',
         '<strong>דיוק לפני ההאזנה:</strong> רוב נקיעות הקרסול הן בהטיה פנימה, אך תיתכן גם נקיעה בהטיה החוצה. ירידה במדרגות היא דוגמה, לא תנאי לנקע. '
@@ -543,6 +547,8 @@ def audio_overview(i, n):
 
 
 EXPLAINER_DETAILS = {
+    (4, 1): ('סרטון הסבר מונפש בעברית המבוסס על חומרי השיעור.', 'דיוק לפני הצפייה: 24 הוא המספר המקובל של החוליות הנפרדות, בלי חוליות העצה ועצם הזנב המאוחות. הסיבוב בצוואר מתחלק בין כמה מפרקים. דימוי הקפיץ ממחיש חלוקת עומס, לא ספיגה של כל הזעזוע או קיבוע מוחלט של הראש. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column">מבנה עמוד השדרה</a> · <a href="https://www.kenhub.com/en/library/anatomy/intervertebral-joints">המפרקים בין החוליות</a>'),
+    (4, 2): ('סרטון הסבר מונפש בעברית המבוסס על חומרי השיעור.', 'דיוק לפני הצפייה: דיסקים אינם נמצאים בין כל זוג חוליות, למשל אין דיסק בין שתי החוליות הראשונות בצוואר. מפרקי הפאסט מכוונים ומגבילים את התנועה, אך אינם ננעלים לגמרי. אי אפשר לקבוע לפי תחושת עצירה בלבד מה מגביל את התנועה. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column">מבנה עמוד השדרה</a> · <a href="https://www.kenhub.com/en/library/anatomy/intervertebral-joints">המפרקים בין החוליות</a>'),
     (2, 1): ('סרטון אנימציה קצר בעברית על השוקה, השוקית ועצמות כף הרגל, שנוצר ב-NotebookLM.', 'האיורים סכמטיים. שבע עצמות השורש יוצרות את החלק האחורי וחלק מהאמצע של כף הרגל; לא כולן בעקב. הטלוס מעביר עומס הן לעקב והן קדימה דרך המפרקים. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb">עצמות כף הרגל</a>'),
     (7, 2): ('אדריכלות הירך: מיציבות לכוח. סרטון הסבר בעברית על שרירי הירך, שנוצר ב-NotebookLM.',
              'דיוק לפני הצפייה: בעמידה על רגל אחת, העכוז התיכון והקטן ברגל התומכת הם המרחיקים העיקריים שמונעים מהאגן לצנוח בצד השני. המקרבים מסייעים בתנועת הירך, אבל אינם המייצבים העיקריים בדוגמה הזו. '
