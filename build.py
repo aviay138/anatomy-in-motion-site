@@ -959,15 +959,15 @@ page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hi
 
 
 def explainer_feed():
-    entries = sorted((key, url) for key, url in LESSON_EXPLAINER_VIDEOS.items()
-                     if key not in LANDSCAPE_EXPLAINERS)
+    entries = sorted(LESSON_EXPLAINER_VIDEOS.items())
     cards = []
     for pos, ((i, n), url) in enumerate(entries, 1):
         title = html.escape(LESSONS[i, n]['title'])
         addr = html.escape(url, quote=True)
         note = EXPLAINER_DETAILS.get((i, n), ('', ''))[1]
         note_html = (f'<details><summary>דיוק לפני הצפייה</summary><p>{note}</p></details>' if note else '')
-        cards.append(f'''<article class="reel" id="lesson-{i}-{n}" aria-labelledby="title-{i}-{n}">
+        orientation = " landscape" if (i, n) in LANDSCAPE_EXPLAINERS else ""
+        cards.append(f'''<article class="reel{orientation}" id="lesson-{i}-{n}" aria-labelledby="title-{i}-{n}">
 <div class="screen"><video controls playsinline preload="{'metadata' if pos == 1 else 'none'}" aria-label="סרטון לשיעור {i}.{n}"><source src="{addr}" type="video/mp4"></video></div>
 <div class="caption"><p class="episode">שיעור {i}.{n} <span aria-hidden="true">·</span> <bdi>{pos}/{len(entries)}</bdi></p>
 <h2 id="title-{i}-{n}">{title}</h2>{note_html}<a href="units/lesson-{i:02}-{n}.html#explainer-video">לשיעור המלא ←</a></div>
@@ -989,6 +989,7 @@ body{padding:0;display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;h
 .reels{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:thin;direction:ltr;outline-offset:-4px}
 .reel{direction:rtl;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:#171613}
 .screen{min-height:0;min-width:0;display:grid;place-items:center;background:#100f0d}.screen video{width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;object-position:center;background:#100f0d}
+.landscape .screen video{max-width:1100px;object-fit:contain}
 .caption{width:min(100%,680px);margin:0 auto;padding:8px max(16px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid #514e47;line-height:1.35}.caption h2{font-size:clamp(25px,6vw,40px);margin:1px 0 4px}.episode{color:#ffc62b;font-size:12px;line-height:1.2;margin:0}.caption a{color:#65e0d6;font-size:14px}.caption details{font-size:13px}.caption summary{cursor:pointer;min-height:24px}.caption details p{overflow:auto;max-height:min(28vh,180px);overscroll-behavior:contain;margin:4px 0;line-height:1.55}.caption details p a{font-size:inherit}
 </style>
 </head>
