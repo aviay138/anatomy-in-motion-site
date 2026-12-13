@@ -465,3 +465,43 @@ background:radial-gradient(ellipse at 50% 42%,#fff 0,#eef0ff 38%,#d9defc 70%,#cf
 @media (prefers-reduced-motion:reduce){.buddy *{animation:none!important}}
 
 #media{scroll-margin-top:72px}
+
+/* Wide screens: keep the touch layout below this breakpoint. */
+@media screen and (min-width: 960px) {
+  body.home .splash { display: none; }
+  body.home, body.inner { --desktop-nav: 184px; padding-inline-start: var(--desktop-nav); padding-bottom: 24px; }
+  body.home > .top, body.inner > .top { margin-inline-start: calc(-1 * var(--desktop-nav)); padding-inline: 24px; }
+  body > nav.tabs {
+    inset-block: 62px 0; inset-inline: 0 auto; width: var(--desktop-nav);
+    flex-direction: column; justify-content: flex-start; gap: 8px;
+    padding: 22px 14px; border-top: 0; border-inline-end: 2px solid var(--line); overflow-y: auto;
+  }
+  body > nav.tabs a {
+    flex: 0 0 auto; max-width: none; min-height: 46px; display: flex;
+    justify-content: flex-start; align-items: center; gap: 10px; padding: 6px 12px; font-size: 16px;
+  }
+  .stepnav { bottom: 0; }
+  body.home .wrap, body.inner .wrap { max-width: 1240px; padding-inline: clamp(24px, 3.3vw, 56px); }
+  body.home footer, body.inner footer { max-width: 1130px; margin-inline: auto; }
+  .ana-hero {
+    display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(210px, 1fr);
+    grid-template-areas: 'wordmark figure' 'intro figure' 'search figure';
+    gap: 12px 34px; align-items: center; align-content: center;
+    padding: 32px 0 16px; text-align: start;
+  }
+  .ana-hero .logo { grid-area: wordmark; text-align: start; margin-block: 0; }
+  .ana-hero .logo .w1 { font-size: clamp(92px, 9.8vw, 148px); }
+  .ana-hero .logo .w2 { font-size: clamp(58px, 6.1vw, 86px); }
+  .ana-hero .stage { grid-area: figure; width: min(90%, 275px); margin: 0 auto; }
+  .ana-hero .ana-intro { grid-area: intro; max-width: 48ch; margin: 0; }
+  .ana-hero .search { grid-area: search; min-width: 0; }
+  .ana-hero .ana-stamp { inset-block: auto 17px; inset-inline: auto 0; width: clamp(70px, 7.4vw, 105px); font-size: clamp(25px, 2.5vw, 34px); }
+  body.home #content { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 16px; }
+  body.home #content > * { grid-column: 1 / -1; min-width: 0; }
+  body.home #content > .dictlink { grid-column: auto / span 2; }
+  body.home #content > .band { grid-column: auto / span 2; }
+  body.home #content > .dictlink strong, body.home #content > .band strong { font-size: 31px; }
+  body.home #content > .band { min-height: 110px; }
+  body.inner .lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.inner #read { max-width: 86ch; }
+}
