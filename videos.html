@@ -34,11 +34,11 @@ body{padding:0;display:grid;grid-template-columns:100%;grid-template-rows:auto m
 .screen{position:relative;min-height:0;min-width:0;display:grid;place-items:center;background:#100f0d}
 .zoomin,.zoomout{position:absolute;top:calc(8px + env(safe-area-inset-top));inset-inline-start:max(8px,env(safe-area-inset-left));z-index:2;border:1px solid #f0ede4;border-radius:6px;background:rgba(23,22,19,.72);color:#f0ede4;min-width:42px;min-height:42px;font-size:21px;cursor:pointer}
 .zoomout{display:none;position:fixed}
-body.stage{grid-template-rows:minmax(0,1fr)}
-body.stage .reel-head,body.stage .caption{display:none}
-body.stage .reel{grid-template-rows:minmax(0,1fr)}
-body.stage .zoomin{display:none}
-body.stage .zoomout{display:grid;place-items:center}.screen video{width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;object-position:center;background:#100f0d}
+body.fullfeed{grid-template-rows:minmax(0,1fr)}
+body.fullfeed .reel-head,body.fullfeed .caption{display:none}
+body.fullfeed .reel{grid-template-rows:minmax(0,1fr)}
+body.fullfeed .zoomin{display:none}
+body.fullfeed .zoomout{display:grid;place-items:center}.screen video{width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;object-position:center;background:#100f0d}
 .landscape .screen video{max-width:1100px;object-fit:contain}
 .caption{width:min(100%,680px);margin:0 auto;padding:8px max(16px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid #514e47;line-height:1.35}.caption h2{font-size:clamp(25px,6vw,40px);margin:1px 0 4px}.episode{color:#ffc62b;font-size:12px;line-height:1.2;margin:0}.caption a{color:#65e0d6;font-size:14px}.caption details{font-size:13px}.caption summary{cursor:pointer;min-height:24px}.caption details p{overflow:auto;max-height:min(28vh,180px);overscroll-behavior:contain;margin:4px 0;line-height:1.55}.caption details p a{font-size:inherit}
 </style>
@@ -142,8 +142,8 @@ body.stage .zoomout{display:grid;place-items:center}.screen video{width:100%;hei
     else update();
   });
   document.querySelector('.reel-nav').hidden = false;
-  cards.forEach(card => card.querySelector('.zoomin').addEventListener('click', () => document.body.classList.add('stage')));
-  document.querySelector('.zoomout').addEventListener('click', () => document.body.classList.remove('stage'));
+  cards.forEach(card => card.querySelector('.zoomin').addEventListener('click', () => document.body.classList.add('fullfeed')));
+  document.querySelector('.zoomout').addEventListener('click', () => document.body.classList.remove('fullfeed'));
   update();
 })();
 </script>
