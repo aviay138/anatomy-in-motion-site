@@ -406,6 +406,7 @@ def plain_words(text):
     return re.sub(r"\]\([^)]*\)|[#*|\[]", " ", text).split()
 
 LESSON_EXPLAINER_VIDEOS = {
+    (8, 2): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-08-2-2026-12-13/anatomy-lesson-08-2-he.mp4',
     (3, 3): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-03-3-2026-12-13/anatomy-lesson-03-3-he.mp4',
     (3, 2): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-03-2-2026-12-13/anatomy-lesson-03-2-he.mp4',
     (4, 1): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-unit4-2026-12-13/anatomy-lesson-04-1-he.mp4',
@@ -557,6 +558,7 @@ def audio_overview(i, n):
 
 
 EXPLAINER_DETAILS = {
+    (8, 2): ('הסוד מאחורי ארבע שכבות שרירי הבטן, סרטון אנימציה קצר בעברית.', 'דיוק לפני הצפייה: האיור סכמטי. הישר הבטני נמצא בקדמת הבטן, ושלושת השרירים הרחבים מסודרים בשכבות בעיקר משני צדדיו. בנשיאת שקית, כמה שרירים פועלים יחד כדי להתנגד לנטייה הצידה; הגוף אינו ננעל. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax">שרירי דופן הבטן</a>'),
     (3, 3): ('סרטון הסבר מונפש בעברית המבוסס על חומרי השיעור.', 'דיוק לפני הצפייה: הפיקה משפרת את המנוף של שריר ארבעת הראשי בקירוב, והרצועות מייצבות את הברך יחד עם השרירים. קרע ברצועה הצולבת אפשרי גם בלי מגע, אך לא כל שינוי כיוון מוביל לקרע. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints">מפרק הברך</a>'),
     (3, 2): ('סרטון הסבר מונפש בעברית המבוסס על חומרי השיעור.', 'דיוק לפני הצפייה: הרצועות הספירליות תורמות משמעותית ליציבות הירך בעמידה, אך עמידה ממושכת עדיין דורשת פעילות שרירית קלה. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints">מפרק הירך</a>'),
     (4, 1): ('סרטון הסבר מונפש בעברית המבוסס על חומרי השיעור.', 'דיוק לפני הצפייה: 24 הוא המספר המקובל של החוליות הנפרדות, בלי חוליות העצה ועצם הזנב המאוחות. הסיבוב בצוואר מתחלק בין כמה מפרקים. דימוי הקפיץ ממחיש חלוקת עומס, לא ספיגה של כל הזעזוע או קיבוע מוחלט של הראש. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column">מבנה עמוד השדרה</a> · <a href="https://www.kenhub.com/en/library/anatomy/intervertebral-joints">המפרקים בין החוליות</a>'),
