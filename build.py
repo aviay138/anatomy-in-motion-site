@@ -489,11 +489,10 @@ LESSON_AUDIO_OVERVIEWS = {
         '<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9460090/">שיקום לאחר שחזור רצועה צולבת</a>',
     ),
     (2, 1): (
-        "https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-2-1-he/anatomy-lesson-02-1-he.mp3",
-        '<strong>תיקוני דיוק:</strong> גיד הפיקה מחבר את הפיקה לבליטה בקדמת השוקה שמתחת לברך. '
-        'לשוק ארבעה מדורי שרירים: קדמי, צדי, אחורי שטחי ואחורי עמוק. הקרום הבין־גרמי מחבר את השוקה לשוקית, ואינו מחלק לבדו את כל המדורים. '
-        '<a href="https://www.ncbi.nlm.nih.gov/books/NBK526053/">השוקה וגיד הפיקה</a> · '
-        '<a href="https://www.ncbi.nlm.nih.gov/books/NBK539725/">מדורי השוק</a>',
+        'https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-2-1-he-long/anatomy-lesson-02-1-he.mp3',
+        '<strong>דיוק לפני ההאזנה:</strong> השוקה נושאת את רוב העומס; השוקית נושאת חלק קטן ומשתנה ומייצבת את הקרסול. שבע עצמות השורש נמצאות בחלק האחורי ובחלק האמצעי של כף הרגל, לא כולן בעקב. '
+        'יש ארבעה מדורי שרירים בשוק: קדמי, צדי, אחורי שטחי ואחורי עמוק. ״נעילה״ בברך ובכף הרגל היא דימוי לעלייה ביציבות ובקשיחות, לא לחוסר תנועה. '
+        '<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb">עצמות כף הרגל</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/6705357/">העברת עומס בשוקית</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK539725/">מדורי השוק</a>',
     ),
     (1, 1): (
         "https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-1-1-he/anatomy-lesson-01-1-he.mp3",
