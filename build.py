@@ -1000,7 +1000,7 @@ __HEAD__
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/style.css">
 <style>
 html,body{height:100%;overflow:hidden}
-body{padding:0;display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;background:#171613;color:#f0ede4}
+body{padding:0;display:grid;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;background:#171613;color:#f0ede4}
 .reel-head{min-height:52px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:calc(5px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 5px max(12px,env(safe-area-inset-left));background:#171613;border-bottom:2px solid #ffc62b}
 .reel-head a,.reel-nav button{border:1px solid #f0ede4;border-radius:6px;display:grid;place-items:center;min-height:42px;padding:0 9px;color:#f0ede4;background:#171613;text-decoration:none;font-size:14px;white-space:nowrap}
 .reel-head h1{font-size:clamp(25px,6vw,39px);margin:0;color:#ffc62b}.reel-head p{font-size:11px;margin:1px 0 0;line-height:1.3}.reel-nav{display:flex;gap:5px}.reel-nav button{min-width:42px;font-size:20px;cursor:pointer}.reel-nav button:disabled{opacity:.42;cursor:default}
@@ -1009,6 +1009,7 @@ body{padding:0;display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;h
 .screen{position:relative;min-height:0;min-width:0;display:grid;place-items:center;background:#100f0d}
 .zoomin,.zoomout{position:absolute;top:calc(8px + env(safe-area-inset-top));inset-inline-start:max(8px,env(safe-area-inset-left));z-index:2;border:1px solid #f0ede4;border-radius:6px;background:rgba(23,22,19,.72);color:#f0ede4;min-width:42px;min-height:42px;font-size:21px;cursor:pointer}
 .zoomout{display:none;position:fixed}
+body.stage{grid-template-rows:minmax(0,1fr)}
 body.stage .reel-head,body.stage .caption{display:none}
 body.stage .reel{grid-template-rows:minmax(0,1fr)}
 body.stage .zoomin{display:none}
