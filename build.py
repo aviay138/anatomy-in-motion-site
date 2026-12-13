@@ -406,6 +406,7 @@ def plain_words(text):
     return re.sub(r"\]\([^)]*\)|[#*|\[]", " ", text).split()
 
 LESSON_EXPLAINER_VIDEOS = {
+    (3, 3): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-03-3-2026-12-13/anatomy-lesson-03-3-he.mp4',
     (3, 2): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-03-2-2026-12-13/anatomy-lesson-03-2-he.mp4',
     (4, 1): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-unit4-2026-12-13/anatomy-lesson-04-1-he.mp4',
     (4, 2): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-unit4-2026-12-13/anatomy-lesson-04-2-he.mp4',
@@ -419,6 +420,10 @@ LESSON_EXPLAINER_VIDEOS = {
 
 
 LESSON_AUDIO_OVERVIEWS = {
+    (3, 3): (
+        'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-03-3-2026-12-13/anatomy-lesson-03-3-he.mp3',
+        '<strong>דיוק לפני ההאזנה:</strong> לקרעים באזור ההיקפי של המיניסקוס (האזור האדום) יש אספקת דם ויכולת החלמה מסוימת, בניגוד לקרעים עמוקים באזור הלבן. הפיקה משפרת את המנוף של שריר ארבעת הראשי בקירוב, וטווחי התנועה משתנים בין אנשים. <a href="https://www.orthoinfo.org/bodypart/kneelower-leg/meniscus-repair/">אזורי הדם במיניסקוס</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints">מפרק הברך</a>',
+    ),
     (3, 2): (
         'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-03-2-2026-12-13/anatomy-lesson-03-2-he.mp3',
         '<strong>דיוק לפני ההאזנה:</strong> כפיפת הירך האופיינית היא בערך 120 מעלות, אך הטווח משתנה בין אנשים ובין תנוחת הברך. עמידה זקופה נשענת חלקית על הרצועות הפסיביות, אך גם על פעילות שרירית קלה. כפיפה עם גב עגול מעלה את העומס על הגב, אך אינה גורמת בהכרח לפריצת דיסק, שמתפתחת לרוב בהדרגה. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints">מפרק הירך</a> · <a href="https://www.mayoclinic.org/diseases-conditions/herniated-disk/symptoms-causes/syc-20354095">פריצת דיסק</a>',
@@ -552,6 +557,7 @@ def audio_overview(i, n):
 
 
 EXPLAINER_DETAILS = {
+    (3, 3): ('סרטון הסבר מונפש בעברית המבוסס על חומרי השיעור.', 'דיוק לפני הצפייה: הפיקה משפרת את המנוף של שריר ארבעת הראשי בקירוב, והרצועות מייצבות את הברך יחד עם השרירים. קרע ברצועה הצולבת אפשרי גם בלי מגע, אך לא כל שינוי כיוון מוביל לקרע. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints">מפרק הברך</a>'),
     (3, 2): ('סרטון הסבר מונפש בעברית המבוסס על חומרי השיעור.', 'דיוק לפני הצפייה: הרצועות הספירליות תורמות משמעותית ליציבות הירך בעמידה, אך עמידה ממושכת עדיין דורשת פעילות שרירית קלה. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints">מפרק הירך</a>'),
     (4, 1): ('סרטון הסבר מונפש בעברית המבוסס על חומרי השיעור.', 'דיוק לפני הצפייה: 24 הוא המספר המקובל של החוליות הנפרדות, בלי חוליות העצה ועצם הזנב המאוחות. הסיבוב בצוואר מתחלק בין כמה מפרקים. דימוי הקפיץ ממחיש חלוקת עומס, לא ספיגה של כל הזעזוע או קיבוע מוחלט של הראש. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column">מבנה עמוד השדרה</a> · <a href="https://www.kenhub.com/en/library/anatomy/intervertebral-joints">המפרקים בין החוליות</a>'),
     (4, 2): ('סרטון הסבר מונפש בעברית המבוסס על חומרי השיעור.', 'דיוק לפני הצפייה: דיסקים אינם נמצאים בין כל זוג חוליות, למשל אין דיסק בין שתי החוליות הראשונות בצוואר. מפרקי הפאסט מכוונים ומגבילים את התנועה, אך אינם ננעלים לגמרי. אי אפשר לקבוע לפי תחושת עצירה בלבד מה מגביל את התנועה. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column">מבנה עמוד השדרה</a> · <a href="https://www.kenhub.com/en/library/anatomy/intervertebral-joints">המפרקים בין החוליות</a>'),
