@@ -406,6 +406,7 @@ def plain_words(text):
     return re.sub(r"\]\([^)]*\)|[#*|\[]", " ", text).split()
 
 LESSON_EXPLAINER_VIDEOS = {
+    (2, 1): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-2026-12-13/anatomy-lesson-02-1-he.mp4',
     (7, 2): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/video-lesson-7-2-he/anatomy-lesson-07-2-he.mp4',
     (8, 1): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/video-lesson-8-1-he/anatomy-lesson-08-1-landscape-he.mp4',
     (1, 1): "https://github.com/aviay138/anatomy-in-motion-site/releases/download/lesson-media-batch-2026-12-12-evening/anatomy-lesson-01-1-he.mp4",
@@ -415,6 +416,18 @@ LESSON_EXPLAINER_VIDEOS = {
 
 
 LESSON_AUDIO_OVERVIEWS = {
+    (2, 2): (
+        'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-2026-12-13/anatomy-lesson-02-2-he.mp3',
+        '<strong>דיוק לפני ההאזנה:</strong> בהרמת הבוהן החיתולית הכפית נמתחת ומסייעת לקשיחות כף הרגל. היא אינה מתקצרת כרקמה, וכף הרגל אינה ננעלת לחלוטין; גם שרירי כף הרגל תורמים. כף רגל שטוחה וגמישה ללא כאב לא בהכרח דורשת טיפול. כאב בצעדים הראשונים בבוקר אינו מוכיח שרקמת צלקת נקרעת בכל בוקר. תיאור הנעליים אינו המלצה רפואית. <a href="https://www.nature.com/articles/s41598-025-97477-3">מנגנון הכננת</a> · <a href="https://www.orthoinfo.org/diseases--conditions/flexible-flatfoot-in-children">כף רגל שטוחה וגמישה</a> · <a href="https://www.orthoinfo.org/bodypart/foot-ankle/plantar-fasciitis-and-bone-spurs/">כאב בעקב</a>',
+    ),
+    (4, 4): (
+        'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-2026-12-13/anatomy-lesson-04-4-he.mp3',
+        '<strong>דיוק לפני ההאזנה:</strong> מסת הראש הבוגר היא כמה קילוגרמים, לא עשרות. העומס על הצוואר אינו זהה למסת הראש. שרירי הסולמות יכולים לסייע בשאיפה; מידת השתתפותם תלויה במנח ובמאמץ הנשימה. סיבוב הראש משלב כמה מפרקים ושרירים; דימוי ההגה נועד להמחשה. <a href="https://pubmed.ncbi.nlm.nih.gov/19428013/">מסת הראש</a> · <a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK557555/">תנועות הצוואר</a>',
+    ),
+    (11, 1): (
+        'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-2026-12-13/anatomy-lesson-11-1-he.mp3',
+        '<strong>דיוק לפני ההאזנה:</strong> הדוגמה בפתיחה נועדה להמחשה; בשיעור משתמשים בכוס פלסטיק ריקה, והמשקל שבסקירה אינו נתון פיזיולוגי. גרעיני הבסיס, המוחון וקליפת המוח פועלים ברשת. ״שחרור הבלם״ אינו אומר שהגוף יכול לבצע רק פעולה אחת בכל רגע. גיוס יחידות ותדירות הירי משנים כוח יחד; אין כלל שלפיו גיוס תמיד גס או שתדירות גבוהה לבדה קובעת עייפות. ״אלפי תיקונים בשנייה״ אינו קצב מדוד או קבוע. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6503669/">רשת בקרת התנועה</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5629984/">גיוס יחידות ותדירות הירי</a>',
+    ),
     (11, 2): (
         'https://github.com/aviay138/anatomy-in-motion-site/releases/download/audio-lesson-11-2-he/anatomy-lesson-11-2-he.mp3',
         '<strong>דיוק לפני ההאזנה:</strong> כישורי השריר רגישים בעיקר לאורך השריר ולשינוי באורכו, וקולטני גולג׳י בגידים רגישים למתח מכני. הקולטנים אינם מזהים סכנה בעצמם. '
@@ -519,6 +532,7 @@ def audio_overview(i, n):
 
 
 EXPLAINER_DETAILS = {
+    (2, 1): ('סרטון אנימציה קצר בעברית על השוקה, השוקית ועצמות כף הרגל, שנוצר ב-NotebookLM.', 'האיורים סכמטיים. שבע עצמות השורש יוצרות את החלק האחורי וחלק מהאמצע של כף הרגל; לא כולן בעקב. הטלוס מעביר עומס הן לעקב והן קדימה דרך המפרקים. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb">עצמות כף הרגל</a>'),
     (7, 2): ('אדריכלות הירך: מיציבות לכוח. סרטון הסבר בעברית על שרירי הירך, שנוצר ב-NotebookLM.',
              'דיוק לפני הצפייה: בעמידה על רגל אחת, העכוז התיכון והקטן ברגל התומכת הם המרחיקים העיקריים שמונעים מהאגן לצנוח בצד השני. המקרבים מסייעים בתנועת הירך, אבל אינם המייצבים העיקריים בדוגמה הזו. '
              'במשולש הירך, התעלה הפמורלית עם כלי הלימפה נמצאת פנימה מהווריד ואינה חלל ריק לגמרי. הדוגמה על חסם העצב הספני מתייחסת בעיקר לתחושה בצד הפנימי של השוק, הקרסול וכף הרגל, ולא לכל האזור מהברך מטה. '
