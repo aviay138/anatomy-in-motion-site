@@ -986,7 +986,7 @@ def explainer_feed():
         note_html = (f'<details><summary>דיוק לפני הצפייה</summary><p>{note}</p></details>' if note else '')
         orientation = " landscape" if (i, n) in LANDSCAPE_EXPLAINERS else ""
         cards.append(f'''<article class="reel{orientation}" id="lesson-{i}-{n}" aria-labelledby="title-{i}-{n}">
-<div class="screen"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><video controls playsinline muted loop preload="{'metadata' if pos == 1 else 'none'}" aria-label="סרטון לשיעור {i}.{n}"><source src="{addr}" type="video/mp4"></video></div>
+<div class="screen"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><button type="button" class="reel-sound" aria-label="הפעלת קול" aria-pressed="false">🔇</button><video controls playsinline muted loop preload="{'metadata' if pos == 1 else 'none'}" aria-label="סרטון לשיעור {i}.{n}"><source src="{addr}" type="video/mp4"></video></div>
 <div class="caption"><p class="episode">שיעור {i}.{n} <span aria-hidden="true">·</span> <bdi>{pos}/{len(entries)}</bdi></p>
 <h2 id="title-{i}-{n}">{title}</h2>{note_html}<a href="units/lesson-{i:02}-{n}.html#explainer-video">לשיעור המלא ←</a></div>
 </article>''')
@@ -1007,8 +1007,10 @@ body{padding:0;display:grid;grid-template-columns:100%;grid-template-rows:auto m
 .reels{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:thin;direction:ltr;outline-offset:-4px}
 .reel{direction:rtl;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:#171613}
 .screen{position:relative;min-height:0;min-width:0;display:grid;place-items:center;background:#100f0d}
-.zoomin,.zoomout{position:absolute;top:calc(8px + env(safe-area-inset-top));inset-inline-start:max(8px,env(safe-area-inset-left));z-index:2;border:1px solid #f0ede4;border-radius:6px;background:rgba(23,22,19,.72);color:#f0ede4;min-width:42px;min-height:42px;font-size:21px;cursor:pointer}
+.zoomin,.zoomout,.reel-sound{position:absolute;top:calc(8px + env(safe-area-inset-top));inset-inline-start:max(8px,env(safe-area-inset-left));z-index:2;border:1px solid #f0ede4;border-radius:6px;background:rgba(23,22,19,.72);color:#f0ede4;min-width:42px;min-height:42px;font-size:21px;cursor:pointer}
 .zoomout{display:none;position:fixed}
+.reel-sound{top:calc(60px + env(safe-area-inset-top));min-height:44px;min-width:44px;background:#171613}
+.reel-sound[aria-pressed=true]{border-color:#ffc62b;color:#ffc62b}
 body.fullfeed{grid-template-rows:minmax(0,1fr)}
 body.fullfeed .reel-head,body.fullfeed .caption{display:none}
 body.fullfeed .reel{grid-template-rows:minmax(0,1fr)}
@@ -1019,7 +1021,7 @@ body.fullfeed .zoomout{display:grid;place-items:center}.screen video{width:100%;
 </style>
 </head>
 <body>
-<header class="reel-head"><a href="index.html">‹ לבית</a><div><h1>סרטונים בתנועה</h1><p>מחליקים למעלה לסרטון הבא. הוא מתנגן לבד, והקול נדלק מכפתור הרמקול.</p></div><nav class="reel-nav" aria-label="מעבר בין סרטונים" hidden><button type="button" id="prev" aria-label="הסרטון הקודם">↑</button><button type="button" id="next" aria-label="הסרטון הבא">↓</button></nav></header>
+<header class="reel-head"><a href="index.html">‹ לבית</a><div><h1>סרטונים בתנועה</h1><p>מחליקים למעלה לסרטון הבא. הסרטון מתחיל בלי קול. להפעלת קול, לחצו על הרמקול בפינה הימנית.</p></div><nav class="reel-nav" aria-label="מעבר בין סרטונים" hidden><button type="button" id="prev" aria-label="הסרטון הקודם">↑</button><button type="button" id="next" aria-label="הסרטון הבא">↓</button></nav></header>
 <main class="reels" tabindex="0" aria-label="סרטוני הסבר לפי סדר השיעורים">__REELS__</main>
 <button type="button" class="zoomout" aria-label="יציאה ממסך מלא">✕</button>
 <script>
@@ -1029,27 +1031,64 @@ body.fullfeed .zoomout{display:grid;place-items:center}.screen video{width:100%;
   const prev = document.querySelector('#prev');
   const next = document.querySelector('#next');
   if (!cards.length) return;
-  let selected = 0;
+  let selected = -1;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   function go(index) {
     if (!cards[index]) return;
     list.scrollTo({top: cards[index].offsetTop - cards[0].offsetTop, behavior: reduced.matches ? 'auto' : 'smooth'});
   }
-  function update() {
+  const videos = cards.map(card => card.querySelector('video'));
+  const soundButtons = cards.map(card => card.querySelector('.reel-sound'));
+  const observedMuted = videos.map(v => v.muted);
+  let wantsSound = false;
+  let playRequest = 0;
+  function showSound(i) {
+    const audible = !videos[i].muted && videos[i].volume > 0;
+    const b = soundButtons[i];
+    b.textContent = audible ? '🔊' : '🔇';
+    b.setAttribute('aria-pressed', String(audible));
+    b.setAttribute('aria-label', audible ? 'השתקת קול' : 'הפעלת קול');
+  }
+  function play(i, withSound) {
+    const token = ++playRequest;
+    const v = videos[i];
+    observedMuted[i] = v.muted = !withSound;
+    showSound(i);
+    // Keep this play() in the tap handler when the viewer turns sound on.
+    // When an unmuted autoplay is blocked on a later reel, start it muted.
+    v.play().catch(error => {
+      if (token !== playRequest || i !== selected || document.hidden || !withSound || error.name === 'AbortError') return;
+      observedMuted[i] = v.muted = true;
+      showSound(i);
+      v.play().catch(() => {});
+    });
+  }
+  soundButtons.forEach((b, i) => b.addEventListener('click', () => {
+    if (i !== selected) return;
+    const v = videos[i];
+    wantsSound = v.muted || v.volume === 0;
+    if (wantsSound && v.volume === 0) v.volume = 1;
+    play(i, wantsSound);
+  }));
+  videos.forEach((v, i) => v.addEventListener('volumechange', () => {
+    // Track native mute buttons on browsers that show them, but do not mistake
+    // our own muted fallback or a late event on another reel for user intent.
+    if (i === selected && observedMuted[i] !== v.muted) wantsSound = !v.muted;
+    observedMuted[i] = v.muted;
+    showSound(i);
+  }));
+  function update(force = false) {
+    if (document.hidden) return;
     const i = Math.max(0, Math.min(cards.length - 1, Math.round(list.scrollTop / (list.clientHeight || 1))));
+    if (!force && i === selected) return;
     selected = i;
     prev.disabled = i === 0;
     next.disabled = i === cards.length - 1;
-    cards.forEach((card, j) => {
-      const v = card.querySelector('video');
+    videos.forEach((v, j) => {
       if (j !== i && !v.paused) v.pause();
       if (Math.abs(j-i) <= 1 && v.preload === 'none') v.preload = 'metadata';
     });
-    const current = cards[i].querySelector('video');
-    if (current.paused) {
-      const attempt = current.play();
-      if (attempt) attempt.catch(() => { current.muted = true; current.play().catch(() => {}); });
-    }
+    play(i, wantsSound);
   }
   let pending = false;
   list.addEventListener('scroll', () => {
@@ -1065,7 +1104,7 @@ body.fullfeed .zoomout{display:grid;place-items:center}.screen video{width:100%;
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) cards.forEach(card => card.querySelector('video').pause());
-    else update();
+    else update(true);
   });
   document.querySelector('.reel-nav').hidden = false;
   cards.forEach(card => card.querySelector('.zoomin').addEventListener('click', () => document.body.classList.add('fullfeed')));
