@@ -406,6 +406,7 @@ def plain_words(text):
     return re.sub(r"\]\([^)]*\)|[#*|\[]", " ", text).split()
 
 LESSON_EXPLAINER_VIDEOS = {
+    (6, 1): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-06-1-2026-12-14/anatomy-lesson-06-1-he.mp4',
     (3, 1): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-03-1-2026-12-14/anatomy-lesson-03-1-he.mp4',
     (2, 2): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-02-2-2026-12-14/anatomy-lesson-02-2-he.mp4',
     (2, 3): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-02-3-2026-12-14/anatomy-lesson-02-3-he.mp4',
@@ -570,6 +571,7 @@ def audio_overview(i, n):
 
 
 EXPLAINER_DETAILS = {
+    (6, 1): ('איך שריר מתכווץ ומווסת מתח? סרטון אנימציה קצר בעברית.', 'האיורים סכמטיים. בסרטון ״סיבים דקים ועבים״ הם חוטי האקטין והמיוזין בתוך הסרקומר, לא תאי השריר השלמים. מערכת העצבים מווסתת את המתח באמצעות גיוס יחידות מוטוריות ושינוי קצב האותות. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension">יחידות מוטוריות</a>'),
     (3, 1): ('עצמות האגן: מכאן מתחיל מפרק הירך, סרטון אנימציה קצר בעברית.', 'האיורים סכמטיים. הכסל, השת ועצם החיק נפגשים באזור המכתש ותורמים לשטח שלו. יש שני מפרקי ירך, אחד בכל צד; טבעת האגן כוללת גם את חיבור עצמות החיק מלפנים. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/8-3-the-pelvic-girdle-and-pelvis">מבנה האגן</a>'),
     (2, 2): ('איך קשתות כף הרגל עובדות בעומס, סרטון אנימציה קצר בעברית.', 'האיור סכמטי: החיתולית הכפית נמצאת בסוליית כף הרגל ואינה עולה בשוק. בהרמת הבוהן היא נמתחת ותורמת לקשיחות כף הרגל, אבל כף הרגל אינה ננעלת. גם השרירים ומבנים נוספים תורמים. <a href="https://www.nature.com/articles/s41598-025-97477-3">מנגנון הכננת</a>'),
     (2, 3): ('הקרסול וכף הרגל: חלוקת העבודה שמייצבת אותנו, סרטון אנימציה קצר בעברית.', 'התרשים הוא דגם, לא ציור של העצמות. הכיפוף למעלה ולמטה מתרחש בעיקר במפרק בין השוקה, השוקית והטלוס. הטיית הסוליה מערבת את המפרק שמתחת לטלוס ומפרקים נוספים. נקעים שונים יכולים לפגוע ברצועות שונות. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb">עצמות השוק וכף הרגל</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK459212/">מנגנוני נקיעה</a>'),
