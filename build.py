@@ -1021,18 +1021,28 @@ page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hi
 
 
 def explainer_feed():
-    entries = sorted(LESSON_EXPLAINER_VIDEOS.items())
+    entries = [
+        (f'lesson-{i}-{n}', LESSONS[i, n]['title'], f'שיעור {i}.{n}', url,
+         EXPLAINER_DETAILS.get((i, n), ('', ''))[1],
+         f'units/lesson-{i:02}-{n}.html#explainer-video', (i, n) in LANDSCAPE_EXPLAINERS)
+        for (i, n), url in sorted(LESSON_EXPLAINER_VIDEOS.items())
+    ]
+    entries.extend(
+        (f'yoga-{n}', YOGA[n]['title'], f'יוגה, שיעור {n}', url, note,
+         f'yoga-{n}.html#yoga-explainer', False)
+        for n, (url, _, note) in sorted(YOGA_EXPLAINERS.items())
+    )
     cards = []
-    for pos, ((i, n), url) in enumerate(entries, 1):
-        title = html.escape(LESSONS[i, n]['title'])
+    for pos, (key, title, episode, url, note, link, landscape) in enumerate(entries, 1):
+        title = html.escape(title)
         addr = html.escape(url, quote=True)
-        note = EXPLAINER_DETAILS.get((i, n), ('', ''))[1]
         note_html = (f'<details><summary>דיוק לפני הצפייה</summary><p>{note}</p></details>' if note else '')
-        orientation = " landscape" if (i, n) in LANDSCAPE_EXPLAINERS else ""
-        cards.append(f'''<article class="reel{orientation}" id="lesson-{i}-{n}" aria-labelledby="title-{i}-{n}">
-<div class="screen"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><button type="button" class="reel-sound" aria-label="הפעלת קול" aria-pressed="false">🔇</button><video controls playsinline muted loop preload="{'metadata' if pos == 1 else 'none'}" aria-label="סרטון לשיעור {i}.{n}"><source src="{addr}" type="video/mp4"></video></div>
-<div class="caption"><p class="episode">שיעור {i}.{n} <span aria-hidden="true">·</span> <bdi>{pos}/{len(entries)}</bdi></p>
-<h2 id="title-{i}-{n}">{title}</h2>{note_html}<a href="units/lesson-{i:02}-{n}.html#explainer-video">לשיעור המלא ←</a></div>
+        orientation = " landscape" if landscape else ""
+        heading_id = f'title-{key.removeprefix("lesson-")}'
+        cards.append(f'''<article class="reel{orientation}" id="{key}" aria-labelledby="{heading_id}">
+<div class="screen"><button type="button" class="zoomin" aria-label="מסך מלא">⛶</button><button type="button" class="reel-sound" aria-label="הפעלת קול" aria-pressed="false">🔇</button><video controls playsinline muted loop preload="{'metadata' if pos == 1 else 'none'}" aria-label="סרטון לשיעור {episode.removeprefix('שיעור ')}"><source src="{addr}" type="video/mp4"></video></div>
+<div class="caption"><p class="episode">{episode} <span aria-hidden="true">·</span> <bdi>{pos}/{len(entries)}</bdi></p>
+<h2 id="{heading_id}">{title}</h2>{note_html}<a href="{link}">לשיעור המלא ←</a></div>
 </article>''')
     reels = '\n'.join(cards) or '<p>עדיין אין סרטוני הסבר לצפייה.</p>'
     markup = '''<!doctype html>
@@ -1153,7 +1163,13 @@ body.fullfeed .zoomout{display:grid;place-items:center}.screen video{width:100%;
   document.querySelector('.reel-nav').hidden = false;
   cards.forEach(card => card.querySelector('.zoomin').addEventListener('click', () => document.body.classList.add('fullfeed')));
   document.querySelector('.zoomout').addEventListener('click', () => document.body.classList.remove('fullfeed'));
-  update();
+  function showLinkedReel() {
+    const index = cards.findIndex(card => `#${card.id}` === location.hash);
+    if (index >= 0) list.scrollTop = cards[index].offsetTop - cards[0].offsetTop;
+    update();
+  }
+  window.addEventListener('hashchange', showLinkedReel);
+  showLinkedReel();
 })();
 </script>
 </body>
