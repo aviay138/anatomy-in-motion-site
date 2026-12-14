@@ -926,6 +926,7 @@ page("yoga.html", YOGA_TITLE,
      color=11, scripts=True, description="אנטומיה ביוגה: תשעה שיעורים על תנוחות, נשימה ושרירים.")
 # Lesson-page explainers are separate from the YouTube videos used in Steps.
 YOGA_EXPLAINERS = {
+    3: ('https://github.com/aviay138/anatomy-in-motion-site/releases/download/yoga-media-lesson-03-2026-12-14/yoga-lesson-03-he.mp4', 'כיווץ איזומטרי: למה השרירים עובדים גם כשנשארים בתנוחת עמידה?', 'האיורים להמחשה, לא לתרגול מודרך. בתנוחה שנראית יציבה עדיין יכולות להיות תנודות קטנות. כיווץ איזומטרי מתאר הפקת כוח בלי שינוי ניכר באורך השריר. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension">כיווץ שריר, OpenStax</a>.'),
     1: ('https://github.com/aviay138/anatomy-in-motion-site/releases/download/yoga-media-lesson-01-2026-12-13/yoga-lesson-01-he.mp4', 'תנוחת הכיסא מדגימה שלוש שאלות: אילו מפרקים זזים, אילו שרירים עובדים, ואיפה מרגישים התארכות?', 'האיורים להמחשה. זהו הסבר על אנטומיה, לא תרגול מודרך. בסיס התמיכה כולל את השטח שבין כפות הרגליים.'),
     2: ('https://github.com/aviay138/anatomy-in-motion-site/releases/download/yoga-media-lesson-02-2026-12-13/yoga-lesson-02-he.mp4', 'מה עושה הסרעפת בנשימה שקטה, ולמה הבטן יכולה לזוז אף שהאוויר נכנס לריאות בלבד?', 'האיורים להמחשה. החץ שמתחת לסרעפת מסמן תנועה של הסרעפת ותכולת הבטן, לא זרימת אוויר. בשאיפה שקטה הסרעפת מתכווצת; בנשיפה שקטה היא מרפה. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/22-3-the-process-of-breathing">מקור: OpenStax</a>.'),
 }
