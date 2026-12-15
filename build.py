@@ -406,6 +406,7 @@ def plain_words(text):
     return re.sub(r"\]\([^)]*\)|[#*|\[]", " ", text).split()
 
 LESSON_EXPLAINER_VIDEOS = {
+    (7, 1): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-07-1-2026-12-15/anatomy-lesson-07-1-he.mp4',
     (6, 3): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-06-3-2026-12-15/anatomy-lesson-06-3-he.mp4',
     (6, 2): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-06-2-2026-12-15/anatomy-lesson-06-2-he.mp4',
     (6, 1): 'https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-06-1-2026-12-14/anatomy-lesson-06-1-he.mp4',
@@ -574,6 +575,7 @@ def audio_overview(i, n):
 
 
 EXPLAINER_DETAILS = {
+    (7, 1): ('איך שרירי העכוז מייצבים אותנו בהליכה? סרטון אנימציה קצר בעברית.', 'האיורים סכמטיים. בהליכה רגילה האגן נשמר כמעט אופקי, עם שקיעה קטנה ותקינה בצד הרגל המרחפת; הוא אינו ננעל אופקי לחלוטין. העכוז התיכון והקטן ברגל התומכת הם המייצבים העיקריים. הדחיפה קדימה מגיעה בעיקר משרירי השוק, והעכוז הגדול תורם בעיקר ביישור הירך בתחילת הצעד, בעלייה ובריצה. <a href="https://www.ncbi.nlm.nih.gov/books/NBK555987/">יציבות האגן בעמידה על רגל אחת</a>'),
     (6, 3): ('איך שרירים באמת מתחזקים, ומה מתיחה עושה? סרטון אנימציה קצר בעברית.', 'האיורים סכמטיים. ההתחזקות מונעת ממתח מכני בעומס הדרגתי; הקרעים המיקרוסקופיים הם דגם אחד ואינם ״מסיביים״. הבנייה מודגשת במנוחה, אך אינה מתרחשת אך ורק במנוחה. נעליים סגורות מפחיתות את פעילות שרירי כף הרגל, ואינן בהכרח מנוונות את הקשר העצבי אליהם. מתיחה סטטית מגדילה את הטווח בעיקר בהסתגלות עצבית ובסבילות, לא בהארכה קבועה של הרקמה. <a href="https://www.youtube.com/watch?v=2tM1LFFxeKg">איך שרירים גדלים, TED-Ed</a> · <a href="https://www.youtube.com/watch?v=g1pb2aK2we4">מה מתיחה משנה בשריר, TED-Ed</a>'),
     (6, 2): ('איך שריר מחזיק משקל בלי לזוז? סרטון אנימציה קצר בעברית.', 'האיורים סכמטיים. בהחזקת משקל במקום השרירים פעילים וצורכים אנרגיה, אבל בלי תנועה לא מבוצעת עבודה מכנית על הבקבוק. הכוח הדרוש אינו בהכרח שווה למשקל; הוא תלוי בזווית המפרק ובזרוע המומנט. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension">ויסות מתח שריר</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems">מנופים ושרירי שלד</a>'),
     (6, 1): ('איך שריר מתכווץ ומווסת מתח? סרטון אנימציה קצר בעברית.', 'האיורים סכמטיים. בסרטון ״סיבים דקים ועבים״ הם חוטי האקטין והמיוזין בתוך הסרקומר, לא תאי השריר השלמים. מערכת העצבים מווסתת את המתח באמצעות גיוס יחידות מוטוריות ושינוי קצב האותות. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension">יחידות מוטוריות</a>'),
