@@ -435,6 +435,8 @@ LESSON_EXPLAINER_VIDEOS = {
 
 
 LESSON_AUDIO_OVERVIEWS = {
+    (9, 1): ('https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-09-1-2026-12-15/anatomy-lesson-09-1-he.mp3', 'מקורות: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2857390/">שרירי השכמה בהרמת היד</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6849091/">המשנן הקדמי</a> · <a href="https://tuftsmedicine.pressbooks.pub/rwillson/chapter/scapular-region-and-arm/">האנטומיה של השכמה והזרוע</a>'),
+    (8, 3): ('https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-08-3-2026-12-15/anatomy-lesson-08-3-he.mp3', 'מקורות: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2716159/">מבנה המולטיפידוס</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/16226632/">הרפיה בכיפוף</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3512278/">הפאשיה המותנית</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/19154838/">תרגילי ייצוב</a>'),
     (6, 2): ('https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-06-2-2026-12-15/anatomy-lesson-06-2-he.mp3', '<strong>דיוק לפני ההאזנה:</strong> דוגמת הטלפון בסוף היא להמחשה בלבד. גם המשקל וגם אורך זרוע המומנט קובעים את הכוח הדרוש מהשריר. אין מספר מבוסס לכוח שמפעילים שרירי הייצוב ואין זמן תגובה ידוע להם. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension">ויסות מתח שריר</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems">מנופים ושרירי שלד</a>'),
     (5, 3): ('https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-05-3-2026-12-13/anatomy-lesson-05-3-he.mp3', '<strong>דיוק לפני ההאזנה:</strong> השכמה יכולה להתחיל לנוע כבר בתחילת ההרמה. היחס 2:1 הוא קירוב, לא כלל. היחסים 2.3 ו־2.7 והסיבוב סביב 125 מעלות הם ממוצעים בפרוטוקול מחקר אחד, לא ספים או הוכחה לאסטרטגיה עצבית מסוימת. מפרקי הבריח והרצועות תורמים ליציבות לצד השרירים. שינוי בתנועת הגב בזמן הרמת היד אינו אבחנה. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2841046/">מחקר תנועת השכמה</a>'),
     (8, 2): ('https://github.com/aviay138/anatomy-in-motion-site/releases/download/anatomy-media-lesson-08-2-2026-12-13/anatomy-lesson-08-2-he.mp3', '<strong>דיוק לפני ההאזנה:</strong> הסיבים בכל שכבה אינם מקבילים בכל האזור; דימויי הדיקט והחגורה הם המחשות. מראה הקוביות תלוי במבנה המפגשים הגידיים, בעובי השריר ובשומן שמתחת לעור, ולא רק בשומן. בייצוב הגו ובנשיפה מאומצת פועלים יחד כמה שרירים. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax">שרירי דופן הבטן ובית החזה</a>'),
@@ -563,14 +565,19 @@ LESSON_AUDIO_OVERVIEWS = {
 }
 
 
+SCRIPTED_AUDIO_LESSONS = {(8, 3), (9, 1)}
+
+
 def audio_overview(i, n):
     record = LESSON_AUDIO_OVERVIEWS.get((i, n))
     if not record:
         return ""
     url, note = record
     addr = html.escape(url, quote=True)
+    intro_text = ("קריינות בעברית לפי תסריט שנבדק מול המקורות." if (i, n) in SCRIPTED_AUDIO_LESSONS
+                  else "סקירה בעברית שנוצרה ב-NotebookLM לפי חומרי השיעור.")
     return (f'<section class="media" id="audio-overview" style="scroll-margin-top:72px" aria-labelledby="audio-heading">'
-            f'<h2 id="audio-heading">סקירה קולית</h2><p>סקירה בעברית שנוצרה ב-NotebookLM לפי חומרי השיעור.</p>'
+            f'<h2 id="audio-heading">סקירה קולית</h2><p>{intro_text}</p>'
             f'<p class="note" id="audio-corrections">{note}</p>'
             f'<audio controls preload="none" style="display:block;width:min(100%,420px)" '
             f'aria-label="סקירה קולית לשיעור {i}.{n}" aria-describedby="audio-corrections"><source src="{addr}" type="audio/mpeg"></audio>'
