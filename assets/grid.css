@@ -1,0 +1,165 @@
+/* אטלס על לוח שרטוט: רשת גלויה, קווי מידה, ידיות סימון ואות ספר.
+   נטען אחרי style.css / learn.css. כדי לחזור לעיצוב הקודם מספיק להסיר את הקישור לקובץ הזה ב-build.py. */
+@font-face{font-family:Atlas;font-weight:300 900;font-display:swap;src:url(type/frank-ruhl-libre-hebrew-wght-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Atlas;font-weight:300 900;font-display:swap;src:url(type/frank-ruhl-libre-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2013-2026}
+:root{--paper:#efeee9;--card:#fbfaf7;--ink:#15161c;--line:#15161c;--muted:#53545c;--display:Atlas,"Frank Ruhl Libre",Georgia,serif;
+  --blue:#2b45e8;--red:#cf3a22;--col:rgba(74,84,214,.055);--rule:rgba(74,96,230,.24);--teal:#2b45e8}
+:root[data-theme=dark]{--paper:#14161d;--card:#1d2029;--ink:#eeeee8;--line:#8d92a6;--muted:#b4b7c4;--blue:#8fa0ff;--red:#ff8a70;--col:rgba(140,155,255,.055);--rule:rgba(140,155,255,.2);--teal:#8fa0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#14161d;--card:#1d2029;--ink:#eeeee8;--line:#8d92a6;--muted:#b4b7c4;--blue:#8fa0ff;--red:#ff8a70;--col:rgba(140,155,255,.055);--rule:rgba(140,155,255,.2);--teal:#8fa0ff}}
+
+/* הרשת: טורים עם מרווחים לכל גובה הדף */
+body{background:var(--paper)}
+.wrap{position:relative}
+.wrap::before{content:"";position:absolute;z-index:-1;inset:0 18px;pointer-events:none;--w:calc((100% - 60px)/6);
+  background:repeating-linear-gradient(90deg,var(--rule) 0 1px,var(--col) 1px calc(16.6667% - 11px),var(--rule) calc(16.6667% - 11px) calc(16.6667% - 10px),transparent calc(16.6667% - 10px) calc(16.6667% + 2px))}
+body.home,body.inner,body.app-learn{isolation:isolate}
+h1,h2,.wrap h2,.logo,.ana-hero h1,.sectionhead h2{font-family:var(--display);font-weight:500;line-height:1.02;letter-spacing:-.015em}
+
+/* ידיות סימון בפינות, כמו אובייקט שנבחר בתוכנת עיצוב */
+.ana-unit,.lessoncard,.today,.simple,.hook,.game,.stage,.dictlink,.point,.ana-quiz,.quizapp .panel,.goals,.banner .plate{--h:var(--c,var(--blue))}
+.ana-unit::before,.today::before,.simple::before,.stage::after,.point::before,.quizapp .panel::before,.plate::before,.game::before{content:"";position:absolute;inset:-4px;pointer-events:none;z-index:2;
+  --d:linear-gradient(var(--card),var(--card));--e:linear-gradient(var(--h),var(--h));
+  background:var(--d) 1px 1px/5px 5px,var(--e) 0 0/7px 7px,var(--d) calc(100% - 1px) 1px/5px 5px,var(--e) 100% 0/7px 7px,var(--d) 1px calc(100% - 1px)/5px 5px,var(--e) 0 100%/7px 7px,var(--d) calc(100% - 1px) calc(100% - 1px)/5px 5px,var(--e) 100% 100%/7px 7px;background-repeat:no-repeat}
+.today,.simple,.point,.quizapp .panel,.plate,.game{position:relative}
+
+/* קו מידה */
+.dim{display:flex;align-items:center;gap:8px;color:var(--red);font:600 13px/1 AnaPlex,Arial,sans-serif;margin:8px 0 0}
+.dim::before,.dim::after{content:"";flex:1;height:9px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat}
+.dim::before{border-inline-start:1px solid}.dim::after{border-inline-end:1px solid}
+
+/* סרגל עליון */
+.top{background:var(--paper)}
+.top::after{height:9px;bottom:-9px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 40px) 0 0/100% 9px no-repeat,repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 8px) 0 0/100% 5px no-repeat,linear-gradient(var(--line),var(--line)) 0 0/100% 1px no-repeat;opacity:.75}
+.brand{font:500 24px/1 var(--display)}
+.brand b{font-weight:500;color:var(--blue)!important}
+.theme{border:1px solid var(--line)}
+
+/* פתיח: כל אות בטור שלה */
+.ana-hero{padding-top:34px}
+.logo{letter-spacing:0;text-align:start}
+.logo .w1{display:grid;grid-template-columns:repeat(7,1fr);font-size:clamp(76px,23vw,190px);line-height:.92}
+.logo .w1 i{-webkit-text-stroke:0;text-shadow:none;transform:none;text-align:center;font-weight:700;color:#2b45e8;border-inline-start:1px solid var(--rule)}
+.logo .w1 i:last-child{border-inline-end:1px solid var(--rule)}
+.logo .w1 i:nth-child(5n+2){color:#c4164d}.logo .w1 i:nth-child(5n+3){color:#06857d}.logo .w1 i:nth-child(5n+4){color:#c98a00}.logo .w1 i:nth-child(5n+5){color:#7a2fd0}
+:root[data-theme=dark] .logo .w1 i{filter:brightness(1.55) saturate(.85)}
+.logo .w2{display:block;margin:0;padding:0;background:none;border:0;box-shadow:none;border-radius:0;transform:none;color:var(--ink);font-size:clamp(50px,15vw,112px);font-weight:300;line-height:1}
+.stage{overflow:visible;border-radius:0;box-shadow:none;background:var(--card);border:1px solid var(--blue);width:min(66%,260px);margin-top:22px;--h:var(--blue)}
+.stage::before{inset:0;filter:none;opacity:1;animation:none;background:repeating-linear-gradient(0deg,var(--rule) 0 1px,transparent 1px 20px),repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 20px)}
+.buddy .bub{display:none}
+.stage .up{position:absolute;inset-inline-start:calc(100% + 12px);inset-block:0;width:9px;border-block:1px solid var(--red);background:linear-gradient(var(--red),var(--red)) center/1px 100% no-repeat}
+.ana-hero>.dim{width:min(66%,260px);margin:12px auto 14px}
+.ana-stamp{display:none}
+.ana-intro{font-size:18px;text-align:start;max-width:36ch;margin:0 0 16px}
+.search{border:1px solid var(--line);box-shadow:none}
+.search:focus{border-color:var(--blue)}
+
+/* מסך הפתיחה */
+.splash{background:var(--paper);color:var(--ink)}
+.splash::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,var(--rule) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 28px)}
+.splash .logo{text-align:center;width:min(92vw,460px)}
+.splash .logo .w1{font-size:clamp(70px,20vw,110px)}
+.splash .logo .w2{font-size:clamp(46px,13vw,76px)}
+.splash button{background:#2b45e8;border-radius:0;box-shadow:none}
+
+/* כרטיסים */
+.today,.bybody,.install,.donebtn,.ana-quiz,.quiz details,details.more,.goals,.recap,.quizapp .panel,.band,.modes,.reading button,.choice,.quizapp button,.quizapp .chip>span,.letters a,.picker select,.ana-button{border-width:1px}
+.today .week li{border-width:1px}
+.today .week li:last-child{outline:2px solid var(--blue)}
+.today .go{background:#2b45e8;color:#fff}
+.today h2{color:var(--ink);font-size:28px}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.dictlink{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:132px;margin:0;padding:12px 14px;box-shadow:none;border:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 1px,transparent 1px 16.6667%),var(--c);font-size:14px;line-height:1.45}
+.dictlink strong{font:500 27px/1.04 var(--display);margin-bottom:6px}
+.shelf .dictlink:first-child{grid-column:1/-1}
+.shelf .dictlink:first-child strong{font-size:38px}
+.sectionhead{border-top:1px solid var(--line)}
+.sectionhead h2{font-size:52px}
+.ana-grid{gap:26px 18px}
+.ana-unit{background:var(--card);border:1px solid var(--c);box-shadow:none}
+.ana-unit>img{border-bottom:0;margin-bottom:0}
+.ana-unit .dim{margin:10px 0 12px}
+.ana-unit h3{font:500 35px/1.05 var(--display)}
+.ana-unit .num{background:none;color:var(--ct);padding:0}
+.ana-unit .ana-button{background:none;color:var(--ct);border:1px solid var(--c)}
+.lessonlink span{border-width:1px;font-weight:500}
+.lessoncard{position:relative;background:var(--card);border:1px solid var(--c);box-shadow:none}
+.lessoncard span{font:500 34px/1 var(--display)}
+.bybody{background:var(--card)}
+.band{border:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,transparent 1px 16.6667%),var(--yoga)}
+.band.quizband{background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,transparent 1px 16.6667%),#2b45e8}
+.band strong{font:500 36px/1.05 var(--display)}
+.band b{font:300 68px/1 var(--display);color:#fff}
+.band img{border-radius:0}
+
+/* לוחות: יחידה ושיעור */
+.banner{border-bottom:0;padding-top:28px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 1px,transparent 1px calc(16.6667% - 6px),rgba(255,255,255,.2) calc(16.6667% - 6px) calc(16.6667% - 5px),transparent calc(16.6667% - 5px) calc(16.6667% + 1px)),var(--c)}
+.banner h1{font-size:clamp(46px,13vw,84px);line-height:1}
+.banner .plate{display:block;max-width:460px;margin:0 auto;border:1px solid #fff;--h:#fff;--card:var(--c)}
+.banner .plate img{max-width:none}
+.banner .dim{color:#fff;max-width:460px;margin:12px auto 0}
+.stepping .plate,.stepping .banner .dim{display:none}
+.stepping .banner h1{font-size:44px}
+.steps a[aria-current]{background:#fff}
+.steps a{height:4px;border-radius:0}
+.wrap>h1{font-size:58px;font-weight:500}
+.wrap h2{font-size:40px}
+.wrap .simple h2{font-size:30px}
+.simple{box-shadow:none;border:1px solid #15161c;--h:#15161c}
+.hook{box-shadow:none;border:1px solid var(--c)}
+.goals,.recap{border-radius:0}
+.point{border:1px solid #15161c;--h:#2b45e8;--card:#fff}
+.point figcaption{border-top-width:1px}
+#read h3,.more h3{font-family:var(--display);font-weight:600;font-size:24px;line-height:1.2}
+#read,.intro,.goals,.today .sum{position:relative}
+.explore,.game,.table{border:1px solid var(--c)}
+.result,.flash{font-family:var(--display);font-weight:500}
+.quiz details:nth-of-type(n){border-inline-start-width:4px}
+.modes button[aria-pressed=true],.reading button[aria-pressed=true],.next,.donebtn,.ana-button.primary,.ana-button[aria-pressed=true],.quizapp button.primary{background:#2b45e8;color:#fff;border-color:#2b45e8}
+.donebtn[aria-pressed=true]{background:var(--card);color:var(--ink);border-color:var(--line)}
+.quizapp .chip input:checked+span{background:#2b45e8;border-color:#2b45e8;color:#fff}
+.quizapp .bar i{background:#2b45e8}
+.quizapp .opt.sel{background:rgba(43,69,232,.16)}
+.letters a:nth-child(n){background:var(--card);color:var(--ink);font:500 22px/1 var(--display)}
+.letter>h2{font-size:64px;font-weight:300}
+
+/* ניווט */
+.tabs{border-top:1px solid var(--line);background:var(--paper)}
+.tabs a:nth-child(n) svg{color:currentColor;stroke-width:1.5}
+.tabs a[aria-current]{background:none;border:1px solid var(--blue);color:var(--blue)}
+.tabs a[aria-current]:nth-child(n) svg{color:var(--blue)}
+
+/* צעד אחר צעד */
+body.app-learn{--crs:#2b45e8;--crsInk:#fff;background:var(--paper)}
+.app-learn .wrap::before{inset:0 16px}
+.app-learn .ahead{border-bottom:0}
+.app-learn .hand,.app-learn .hero h1,.app-learn .tile .n,.app-learn .stats b,.app-learn .top .ttl{font-weight:500;letter-spacing:-.01em;line-height:1.02}
+.app-learn .hero{border:0;box-shadow:none;margin-inline:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 1px,transparent 1px 16.6667%),var(--crs)}
+.app-learn .hero h1{font-size:clamp(50px,13vw,88px)}
+.app-learn .big2{font-size:46px;border-bottom-width:1px}
+.app-learn .card{box-shadow:none;margin-inline:0;border-width:1px}
+.app-learn .stop.next .tx,.app-learn .stop:hover .tx,.app-learn .tile:hover,.app-learn .opt:hover:not(:disabled),.app-learn .btn:hover:not(:disabled),.app-learn .btn.pri:hover:not(:disabled){box-shadow:none;transform:none}
+.app-learn .stop .tx,.app-learn .tile,.app-learn .opt,.app-learn .btn,.app-learn .chip,.app-learn .stats,.app-learn .fb,.app-learn .themebtn{border-width:1px}
+.app-learn .stats div{border-inline-start-width:1px}
+.app-learn .btn.pri{background:#2b45e8;border-color:#2b45e8;color:#fff}
+.journey button{border-width:1px;border-inline-start-width:5px}
+.app-learn .st{border-radius:0;box-shadow:none;transform:none}
+
+@media (min-width:700px){.banner{border-radius:0}}
+@media screen and (min-width:960px){
+  body.home .wrap::before,body.inner .wrap::before{inset-inline:clamp(24px,3.3vw,56px)}
+  .ana-hero{grid-template-areas:'wordmark figure' 'intro dim' 'search dim'}
+  .ana-hero .logo .w1{font-size:clamp(96px,10.6vw,168px)}
+  .ana-hero .logo .w2{font-size:clamp(62px,6.6vw,104px)}
+  .ana-hero>.dim{grid-area:dim;align-self:start;width:min(90%,275px)}
+  .ana-hero .stage{width:min(90%,275px)}
+  body.home #content>.shelf{grid-template-columns:repeat(6,1fr)}
+  body.home #content>.shelf .dictlink{grid-column:span 2}
+  body.home #content>.shelf .dictlink:nth-child(-n+2){grid-column:span 3}
+  body.home #content>.shelf strong{font-size:32px}
+  body>nav.tabs{border-inline-end-width:1px;inset-block-start:66px}
+}
+@media print{.wrap::before,.top::after{display:none}}
+.band b{font-size:54px;white-space:nowrap;overflow-wrap:normal}
+.today,.quizapp .panel{--h:var(--blue)}
+.app-learn .st,.app-learn .st.bite{border-width:1px}
+.app-learn .top .back{border-width:1px}

@@ -149,7 +149,7 @@ def head(path, title, description):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="{up}manifest.webmanifest">
-<meta name="theme-color" content="#f0ede4">
+<meta name="theme-color" content="#efeee9">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="אנטומיה בתנועה">
@@ -188,6 +188,7 @@ def page(path, title, main, home=False, color=None, scripts=False, description=A
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="stylesheet" href="{up}assets/fonts.css">
 <link rel="stylesheet" href="{up}assets/style.css">
+<link rel="stylesheet" href="{up}assets/grid.css">
 </head>
 <body{style} class="{"home" if home else "inner"}">
 <a class="skip" href="#content">לדלג לתוכן</a>
@@ -659,7 +660,7 @@ for (i, n), data in LESSONS.items():
     page(f"units/lesson-{i:02}-{n}.html", data["title"],
          f'<div class="progress" aria-hidden="true"></div><header class="banner"><div class="steps">{steps}</div>'
          f'<p class="kicker">שיעור {n} מתוך {last}, כ-{minutes} דקות קריאה</p>'
-         f'<h1>{data["title"]}</h1><img src="../assets/art/{art(i)}" alt="" width="800" height="620"></header>'
+         f'<h1>{data["title"]}</h1><span class="plate"><img src="../assets/art/{art(i)}" alt="" width="800" height="620"></span></header>'
          f'<div class="reading"><button type="button" class="bigger">אותיות גדולות</button><button type="button" class="speak">להקריא לי</button></div><p class="speaknote" role="status"></p><div class="modes" role="group" aria-label="דרך הלמידה"><button type="button" data-mode="all" aria-pressed="true">קריאה רציפה</button><button type="button" data-mode="steps" aria-pressed="false">צעד אחר צעד</button></div>'
          f'{intro(f"{i}-{n}", headings=headings_of(text, "###"))}<aside class="simple"><h2>בשתי מילים</h2><p>{INTRO[i, n]}</p></aside>{goals(i, n)}{explainer_video(i, n)}{audio_overview(i, n)}'
          f'{hook(f"{i}-{n}")}<div id="read">{pointing(videos(md(with_life(f"{i}-{n}", text, "###"))), set(), "../")}</div>{what_moves(f"{i}-{n}", "../")}{lesson_media(data, text)}{recap(i, n, text)}{KNEE_CHECK if (i, n) == (3, 3) else ""}'
@@ -677,7 +678,7 @@ for i, title, body in UNITS:
     more = md((ROOT / "content" / f"more-{i:02}.md").read_text(encoding="utf-8"))
     page(f"units/unit-{i:02}.html", title,
          f'<header class="banner"><p class="kicker">יחידה {i} מתוך {N}</p><h1>{title}</h1>'
-         f'<img src="../assets/art/{art(i)}" alt="{'איור' if i == 11 else 'הדמיה אנטומית'}: {title}" width="800" height="620"></header>'
+         f'<span class="plate"><img src="../assets/art/{art(i)}" alt="{'איור' if i == 11 else 'הדמיה אנטומית'}: {title}" width="800" height="620"></span></header>'
          f'{intro(f"u{i}", "מבוא ליחידה")}<h2>{WORD[len(lessons_of(i))]} שיעורים</h2><p><a class="ana-button primary" href="../learn.html#learn/u{jid(i)}">ללמוד את הנושא צעד אחר צעד</a></p><div class="lessons">{cards_}</div>'
          f'<details class="more" id="more"><summary>דף סיכום וטבלאות של היחידה</summary>{more}</details>'
          f'<section class="explore"><h2>חקירה בתנועה</h2><p><strong>{idea}.</strong> {move}.</p>'
@@ -925,6 +926,7 @@ def journey():
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/learn.css">
+<link rel="stylesheet" href="assets/grid.css">
 </head>
 <body class="app app-learn c-ktiva">
 <header class="ahead slim"><div class="ahd"><div class="strip"><a href="index.html">→ {SITE}</a><span></span></div></div></header>
@@ -947,7 +949,7 @@ journey()
                   **{f"c-{i}": [q for n in lessons_of(i) for q in HARD[i, n]] for i in range(1, N + 1)}}, ensure_ascii=False) + ";\n", encoding="utf-8")
 cards_ = "".join(f'<a class="lessoncard" href="yoga-{n}.html"><span>{n}</span><div>{d["title"]}<small>שיעור {n}</small></div></a>' for n, d in YOGA.items())
 page("yoga.html", YOGA_TITLE,
-     f'<header class="banner"><p class="kicker">קורס נוסף, 9 שיעורים</p><h1>{YOGA_TITLE}</h1><img src="assets/art/yoga-tree.webp" alt="" width="800" height="620"></header>'
+     f'<header class="banner"><p class="kicker">קורס נוסף, 9 שיעורים</p><h1>{YOGA_TITLE}</h1><span class="plate"><img src="assets/art/yoga-tree.webp" alt="" width="800" height="620"></span></header>'
      '<p>שיעורים שמחברים את כל מה שלמדנו אל המזרן. לא צריך ניסיון ביוגה. המטרה היא להבין מה קורה בגוף בכל תנוחה, כדי להתאים את התנוחה לגוף ולא את הגוף לתנוחה.</p>'
      f'<p><a class="ana-button primary" href="learn.html#learn/u11">ללמוד את היוגה צעד אחר צעד</a></p><div class="lessons">{cards_}</div>'
      '<section class="practice" id="practice"><h2>מתרגלים</h2><p><a href="practice.html#p=11&d=0">שאלות יוגה במאגר השאלות</a></p>'
@@ -1000,7 +1002,7 @@ def card(i, t, body):
     lessons = "".join(
         f'<li><a class="lessonlink" data-lesson="{i}-{n}" href="units/lesson-{i:02}-{n}.html"><span>{n}</span>{LESSONS[i, n]["title"]}</a></li>' for n in lessons_of(i))
     return (f'<article class="ana-unit" style="{paint(i)}" data-unit="{i}" data-search="{html.escape(search)}">'
-            f'<img src="assets/art/{art(i)}" alt="" width="800" height="620" loading="lazy">'
+            f'<img src="assets/art/{art(i)}" alt="" width="800" height="620" loading="lazy"><p class="dim">{len(lessons_of(i))} שיעורים</p>'
             f'<p class="meta"><span class="num">יחידה {i}</span><span class="best"></span></p>'
             f'<h3><a href="units/unit-{i:02}.html">{t}</a></h3><ol>{lessons}</ol>'
             f'<a class="ana-button" href="learn.html#learn/u{jid(i)}">צעד אחר צעד</a></article>')
@@ -1026,18 +1028,20 @@ page("index.html", "חדר הלימוד", f"""<div class="splash" id="splash" hi
 }})();
 </script>
 <header class="ana-hero">
-<p class="ana-stamp">{len(LESSON_KEYS)}<br>שיעורים</p>
 <h1 class="logo" aria-label="{SITE}">{wordmark()}</h1>
-<div class="stage"><svg class="buddy" viewBox="0 0 200 260" role="img" aria-label="דמות מצוירת שמרימה ומורידה ידיים ורגליים לאט"><g class="bub"><circle cx="30" cy="60" r="9" fill="#ffffff" opacity=".7"/><circle cx="170" cy="90" r="13" fill="#ffffff" opacity=".6"/><circle cx="24" cy="190" r="14" fill="#ffffff" opacity=".55"/><circle cx="176" cy="200" r="8" fill="#ffffff" opacity=".7"/></g><g class="bd"><g class="lg l"><line x1="92" y1="150" x2="92" y2="222" stroke="#2b45e8" stroke-width="20" stroke-linecap="round"/><ellipse cx="86" cy="230" rx="16" ry="8" fill="#171613"/></g><g class="lg r"><line x1="108" y1="150" x2="108" y2="222" stroke="#2b45e8" stroke-width="20" stroke-linecap="round"/><ellipse cx="114" cy="230" rx="16" ry="8" fill="#171613"/></g><line x1="100" y1="104" x2="100" y2="146" stroke="#8a5cf0" stroke-width="44" stroke-linecap="round"/><g class="am l"><line x1="82" y1="106" x2="82" y2="166" stroke="#1fb5a8" stroke-width="16" stroke-linecap="round"/><circle cx="82" cy="170" r="9" fill="#ff8fb7"/></g><g class="am r"><line x1="118" y1="106" x2="118" y2="166" stroke="#1fb5a8" stroke-width="16" stroke-linecap="round"/><circle cx="118" cy="170" r="9" fill="#ff8fb7"/></g><circle cx="100" cy="64" r="24" fill="#ff8fb7"/><path d="M82 60c2-16 34-18 38 0-10-7-26-8-38 0z" fill="#171613"/><circle cx="92" cy="68" r="2.6" fill="#171613"/><circle cx="108" cy="68" r="2.6" fill="#171613"/><path d="M93 77q7 6 14 0" fill="none" stroke="#171613" stroke-width="2.6" stroke-linecap="round"/></g></svg></div>
+<div class="stage"><svg class="buddy" viewBox="0 0 200 260" role="img" aria-label="דמות מצוירת שמרימה ומורידה ידיים ורגליים לאט"><g class="bub"><circle cx="30" cy="60" r="9" fill="#ffffff" opacity=".7"/><circle cx="170" cy="90" r="13" fill="#ffffff" opacity=".6"/><circle cx="24" cy="190" r="14" fill="#ffffff" opacity=".55"/><circle cx="176" cy="200" r="8" fill="#ffffff" opacity=".7"/></g><g class="bd"><g class="lg l"><line x1="92" y1="150" x2="92" y2="222" stroke="#2b45e8" stroke-width="20" stroke-linecap="round"/><ellipse cx="86" cy="230" rx="16" ry="8" fill="#171613"/></g><g class="lg r"><line x1="108" y1="150" x2="108" y2="222" stroke="#2b45e8" stroke-width="20" stroke-linecap="round"/><ellipse cx="114" cy="230" rx="16" ry="8" fill="#171613"/></g><line x1="100" y1="104" x2="100" y2="146" stroke="#8a5cf0" stroke-width="44" stroke-linecap="round"/><g class="am l"><line x1="82" y1="106" x2="82" y2="166" stroke="#1fb5a8" stroke-width="16" stroke-linecap="round"/><circle cx="82" cy="170" r="9" fill="#ff8fb7"/></g><g class="am r"><line x1="118" y1="106" x2="118" y2="166" stroke="#1fb5a8" stroke-width="16" stroke-linecap="round"/><circle cx="118" cy="170" r="9" fill="#ff8fb7"/></g><circle cx="100" cy="64" r="24" fill="#ff8fb7"/><path d="M82 60c2-16 34-18 38 0-10-7-26-8-38 0z" fill="#171613"/><circle cx="92" cy="68" r="2.6" fill="#171613"/><circle cx="108" cy="68" r="2.6" fill="#171613"/><path d="M93 77q7 6 14 0" fill="none" stroke="#171613" stroke-width="2.6" stroke-linecap="round"/></g></svg><i class="up" aria-hidden="true"></i></div>
+<p class="dim">{len(LESSON_KEYS)} שיעורים</p>
 <p class="ana-intro">{UNIT_WORDS.get(N, N)} יחידות, שלושה שיעורים בכל אחת, ובשרירי הצוואר שיעור רביעי. אפשר לקרוא ברצף או להתקדם צעד אחר צעד.</p>
 <input class="search" id="q" type="search" aria-label="חיפוש בנושאי הלימוד" placeholder="מה לחפש? למשל ברך או נשימה">
 </header>
 <section class="today" id="today" hidden></section>
-<a class="dictlink" href="videos.html"><strong>סרטונים בתנועה</strong><span>מחליקים בין סרטוני ההסבר לפי סדר השיעורים</span></a>
-<a class="dictlink" href="movement.html"><strong>שרירים בתנועה</strong><span>רואים מה מתקצר ומה מתארך</span></a>
-<a class="dictlink" href="what.html"><strong>מה זה אנטומיה בתנועה?</strong><span>מי הגה את זה, מי חוקר ולמה זה עוזר</span></a>
-<a class="dictlink" href="pictures.html"><strong>מילון בתמונות</strong><span>תמונה תלת מימדית עם חץ: זה כאן</span></a>
-<a class="dictlink" href="glossary.html"><strong>מילון מונחים</strong><span>לא מבינים מילה? כל המושגים עם הסבר</span></a>
+<nav class="shelf" aria-label="דרכים ללמוד">
+<a class="dictlink" style="{paint(2)}" href="videos.html"><strong>סרטונים בתנועה</strong><span>מחליקים בין סרטוני ההסבר לפי סדר השיעורים</span></a>
+<a class="dictlink" style="{paint(4)}" href="movement.html"><strong>שרירים בתנועה</strong><span>רואים מה מתקצר ומה מתארך</span></a>
+<a class="dictlink" style="{paint(5)}" href="what.html"><strong>מה זה אנטומיה בתנועה?</strong><span>מי הגה את זה, מי חוקר ולמה זה עוזר</span></a>
+<a class="dictlink" style="{paint(3)}" href="pictures.html"><strong>מילון בתמונות</strong><span>תמונה תלת מימדית עם חץ: זה כאן</span></a>
+<a class="dictlink" style="{paint(1)}" href="glossary.html"><strong>מילון מונחים</strong><span>לא מבינים מילה? כל המושגים עם הסבר</span></a>
+</nav>
 <section id="units"><div class="sectionhead"><h2>השיעורים</h2><p role="status" id="count"></p></div><div class="ana-grid">{cards}</div></section>
 <details class="bybody" open><summary>ללמוד לפי אזור בגוף</summary>
 <div class="layers" role="group" aria-label="שכבה בתמונת הגוף"><button type="button" data-show="bones" aria-pressed="true">עצמות</button><button type="button" data-show="muscles" aria-pressed="false">שרירים</button></div>
@@ -1213,7 +1217,7 @@ explainer_feed()
 
 
 files = sorted(str(f.relative_to(ROOT)).replace("\\", "/") for pattern in ("*.html", "units/*.html", "assets/*.css", "assets/*.js",
-               "assets/art/*.svg", "assets/art/*.webp", "assets/point/*.svg", "assets/point/*.webp", "assets/*.png", "assets/bank.json", "manifest.webmanifest") for f in ROOT.glob(pattern))
+               "assets/art/*.svg", "assets/art/*.webp", "assets/point/*.svg", "assets/point/*.webp", "assets/type/*.woff2", "assets/*.png", "assets/bank.json", "manifest.webmanifest") for f in ROOT.glob(pattern))
 version = hashlib.sha1(b"".join((ROOT / f).read_bytes() for f in files)).hexdigest()[:10]
 (ROOT / "sw.js").write_text(f"""// Written by build.py. Network first, cached copy when offline.
 const CACHE = "anatomy-{version}";

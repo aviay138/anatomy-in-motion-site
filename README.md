@@ -27,7 +27,7 @@ python build.py
 
 ## עיצוב
 
-`assets/style.css` ו-`assets/fonts.css` הם קבצי העיצוב בשימוש. `bodymap.py` מצייר את מפת הגוף בדף הבית. הצבע מסמן מערכת: ירוק ליסודות ולתנועה, כחול לעצמות, ארגמן לשרירים, סגול ליוגה.
+`assets/style.css` ו-`assets/fonts.css` הם קבצי העיצוב בשימוש. `assets/grid.css` נטען אחריהם ומכיל את העיצוב הנוכחי (רשת גלויה, קווי מידה, גופן Frank Ruhl Libre מ-`assets/type/`). `bodymap.py` מצייר את מפת הגוף בדף הבית. הצבע מסמן מערכת: ירוק ליסודות ולתנועה, כחול לעצמות, ארגמן לשרירים, סגול ליוגה.
 
 איורי היחידות (`assets/art/unit-*.webp`) מרונדרים ממודלים של BodyParts3D (CC BY-SA 2.1 JP) בעזרת `tools/render/`.
 
