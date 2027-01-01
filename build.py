@@ -196,7 +196,7 @@ def page(path, title, main, home=False, color=None, scripts=False, description=A
 <main class="wrap" id="content">
 {main}
 </main>
-<footer><p class="updated">עודכן לאחרונה: {datetime.date.today():%d.%m.%Y}</p><p class="credit">איורי העצמות והשרירים: <a href="https://github.com/Kevin-Mattheus-Moerman/BodyParts3D">BodyParts3D</a>, © Database Center for Life Science, ברישיון <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 JP</a>, בצביעה שלנו.</p><a href="{up}start.html">מתחילים כאן</a><a href="{up}explorations.html">חקירות בתנועה</a><a href="{up}what.html">מה זה אנטומיה בתנועה</a><a href="{up}about.html">על האתר והמקורות</a></footer>
+<footer><p class="updated">עודכן לאחרונה: {datetime.date.today():%d.%m.%Y}</p><p class="credit">איורי העצמות והשרירים: <a href="https://github.com/Kevin-Mattheus-Moerman/BodyParts3D">BodyParts3D</a>, © Database Center for Life Science, ברישיון <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en">CC BY-SA 2.1 JP</a>, בצביעה שלנו.</p><a href="{up}start.html">מתחילים כאן</a><a href="{up}explorations.html">חקירות בתנועה</a><a href="{up}what.html">מה זה אנטומיה בתנועה</a><a href="{up}about.html">על האתר והמקורות</a><a href="{up}legal.html">נגישות, פרטיות ותנאים</a></footer>
 <nav class="tabs" aria-label="ניווט ראשי">{tabs}</nav>
 {js}</body>
 </html>
